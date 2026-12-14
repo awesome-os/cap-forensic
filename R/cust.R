@@ -36,16 +36,146 @@
 #' One existing folder
 #' @noRd
 .custdir <- function(dir, fn, nm = "dir") {
-  if (!is.character(dir) || length(dir) != 1L || is.na(dir) ||
-        !dir.exists(dir)) {
+  if (!is.character(dir) || length(dir) != 1L || is.na(dir)) {
+    .ckstop(fn, "`%s` must be one folder that exists", nm)
+  }
+  if (.odlnk(dir)) {
+    .ckstop(fn, "`%s` must not be a symbolic link", nm)
+  }
+  if (!dir.exists(dir)) {
     .ckstop(fn, "`%s` must be one folder that exists", nm)
   }
   normalizePath(dir, winslash = "/")
 }
 
+#' The type of a path without opening it: 1 file, 2 directory, 3 link, 0 other
+#' @noRd
+.custtyp <- function(path) {
+  .Call(C_clab_r_custtyp, path)
+}
+
+#' The relative names in a case folder, refusing every symbolic link before
+#' a directory is followed or a file is read
+#' @noRd
+.custtree <- function(dir, fn) {
+  out <- character()
+  walk <- function(rel) {
+    at <- if (nzchar(rel)) file.path(dir, rel) else dir
+    es <- sort(list.files(at, all.files = TRUE, no.. = TRUE,
+                          include.dirs = TRUE))
+    for (e in es) {
+      r <- if (nzchar(rel)) file.path(rel, e) else e
+      p <- file.path(dir, r)
+      if (.odlnk(p)) {
+        .ckstop(fn, "the case folder contains a symbolic link: %s", r)
+      }
+      kind <- .custtyp(p)
+      if (is.na(kind)) {
+        .ckstop(fn, "the case folder entry cannot be inspected: %s", r)
+      }
+      if (kind == 3L) {
+        .ckstop(fn, "the case folder contains a symbolic link: %s", r)
+      }
+      if (kind == 2L) {
+        if (file.access(p, 5L) != 0L) {
+          .ckstop(fn, "the case folder has an unreadable directory: %s", r)
+        }
+        walk(r)
+      } else {
+        if (kind != 1L) {
+          .ckstop(fn, "the case folder entry is not a regular file: %s", r)
+        }
+        if (!file.exists(p) || file.access(p, 4L) != 0L) {
+          .ckstop(fn, "the case folder has an unreadable file: %s", r)
+        }
+        out <<- c(out, r)
+      }
+    }
+  }
+  walk("")
+  out
+}
+
+#' Rename a completed temporary file beside its destination
+#' @noRd
+.custrename <- function(from, to) {
+  base::file.rename(from, to)
+}
+
+#' Write through a new temporary file beside the destination, preserving the
+#' destination and closing the connection if writing or replacement fails
+#' @noRd
+.custwrite <- function(path, lines, fn) {
+  tmp <- tempfile(".crimlab-", tmpdir = dirname(path))
+  con <- file(tmp, "wb")
+  open <- TRUE
+  done <- FALSE
+  on.exit({
+    if (open) try(close(con), silent = TRUE)
+    if (!done) unlink(tmp)
+  }, add = TRUE)
+  writeLines(enc2utf8(lines), con, useBytes = TRUE)
+  close(con)
+  open <- FALSE
+  if (!.custrename(tmp, path)) {
+    .ckstop(fn, "could not write or replace %s", path)
+  }
+  done <- TRUE
+  invisible(path)
+}
+
+#' A hash for a check, NA rather than an abort when a replacement is unreadable
+#' @noRd
+.custhash <- function(path, fn) {
+  if (!identical(.custtyp(path), 1L)) return(NA_character_)
+  tryCatch(.odhash(path, fn), error = function(e) NA_character_)
+}
+
 #' A field of the record, quoted as CSV
 #' @noRd
 .custq <- function(x) paste0("\"", gsub("\"", "\"\"", x, fixed = TRUE), "\"")
+
+#' Whether x is one safe relative file name, with no parent traversal
+#' @noRd
+.custrel <- function(x) {
+  vapply(x, function(p) {
+    if (!is.character(p) || length(p) != 1L || is.na(p) || !nzchar(p) ||
+          startsWith(p, "/") || endsWith(p, "/") ||
+          grepl("^[A-Za-z]:", p) ||
+          (.Platform$OS.type == "windows" && grepl("\\", p, fixed = TRUE))) {
+      return(FALSE)
+    }
+    part <- strsplit(p, "/", fixed = TRUE)[[1L]]
+    all(nzchar(part)) && !any(part %in% c(".", ".."))
+  }, NA)
+}
+
+#' Whether a parsed custody record has the fields and scalar values check needs
+#' @noRd
+.custrecok <- function(rec) {
+  fields <- c("kind", "name", "sha256", "bytes", "source", "reader", "rows")
+  if (!is.data.frame(rec) || !identical(names(rec), fields)) return(FALSE)
+  if (!nrow(rec)) return(TRUE)
+  text <- c("kind", "name", "sha256", "source", "reader")
+  good <- vapply(rec[text], function(x) {
+    is.character(x) && !anyNA(x) && all(nzchar(x))
+  }, NA)
+  if (!all(good) || !all(rec$kind %in% c("table", "input")) ||
+        !all(.custrel(rec$name)) ||
+        !all(grepl("^[0-9a-f]{64}$", rec$sha256))) {
+    return(FALSE)
+  }
+  if (any(rec$kind == "input" & !rec$source %in% unname(.custools))) {
+    return(FALSE)
+  }
+  if (!is.numeric(rec$bytes) || anyNA(rec$bytes) ||
+        any(!is.finite(rec$bytes) | rec$bytes < 0)) {
+    return(FALSE)
+  }
+  (is.numeric(rec$rows) || all(is.na(rec$rows))) &&
+    all(is.na(rec$rows) | (is.finite(rec$rows) & rec$rows >= 0)) &&
+    !any(rec$kind == "table" & is.na(rec$rows))
+}
 
 #' The seal file of a folder: its package, or NA when there is none
 #' @noRd
@@ -53,6 +183,21 @@
   i <- file.exists(file.path(dir, .custools))
   if (sum(i) > 1L) return("both")
   if (any(i)) names(.custools)[i] else NA_character_
+}
+
+#' Verify with the package that made the seal, as one result for custchk()
+#' @noRd
+.custverify <- function(w, dir, pub) {
+  if (w == "noqtis") {
+    i <- seq(1L, nchar(pub), by = 2L)
+    pk <- as.raw(strtoi(substring(pub, i, i + 1L), 16L))
+    v <- noqtis::nqcheck(dir, pk)
+    list(ok = isTRUE(attr(v, "ok")), rows = v)
+  } else {
+    v <- rmoriebricklayer::cpsbndlvrf(file.path(dir, .custools[[w]]), dir,
+                                      keyexp = pub)
+    list(ok = isTRUE(v$ok), rows = v$checks)
+  }
 }
 
 #' Seal the folder of a case and check it
@@ -75,9 +220,13 @@
 #' seal already. Later work goes into a new folder that names the sealed one
 #' in `inputs`.
 #'
-#' A passed check shows that the files are those the holder of the key signed.
-#' A seal carries no proof of time; both packages support timestamps from an
-#' external authority. Custody of physical items is outside its scope.
+#' Each recorded input is checked recursively with that same public key. Every
+#' generation must be among `inputs`; a missing, ambiguous or cyclic lineage
+#' fails the check. A passed check shows that the files are those the holder of
+#' the key signed. A seal carries no proof of time; both packages support
+#' timestamps from an external authority. Custody of physical items is outside
+#' its scope. The HTML report is informational only: it is not itself signed or
+#' authenticated unless separately protected.
 #'
 #' @param tool `NULL` for the first that is installed, or `"noqtis"` or
 #'   `"rmoriebricklayer"`.
@@ -87,8 +236,9 @@
 #' @param tables `NULL`, or a list of tables that carry the record of what was
 #'   read (the attribute `"prov"`).
 #' @param inputs `NULL`, or the paths of the sealed folders this one was made
-#'   from. For `custchk()`, where they are now: those named in the record and
-#'   not given here are reported as not checked, which fails the check.
+#'   from. For `custchk()`, the current locations of every folder in the
+#'   lineage. Each is matched to a record by basename and seal hash; one that
+#'   is not given is reported as not checked, which fails the check.
 #' @param pub the public key the seal must be by: `key$pub`, or the key. It
 #'   is given to the verifier separately from the folder.
 #' @param path the file to write, outside the folder.
@@ -145,6 +295,7 @@ print.crimlab_key <- function(x, ...) {
 custseal <- function(dir, key, tables = NULL, inputs = NULL) {
   fn <- "custseal"
   dir <- .custdir(dir, fn)
+  files <- .custtree(dir, fn)
   if (!inherits(key, "crimlab_key")) {
     .ckstop(fn, "`key` must be a key of custkey()")
   }
@@ -153,11 +304,15 @@ custseal <- function(dir, key, tables = NULL, inputs = NULL) {
     .ckstop(fn, paste("the folder has a seal already: put what is new in",
                       "another folder, with this one among its `inputs`"))
   }
+  f <- file.path(dir, "crimlab.csv")
+  if (file.exists(f) || .odlnk(f)) {
+    .ckstop(fn, paste("the folder already has crimlab.csv: keep it, or use",
+                      "another folder; an existing record is never replaced"))
+  }
   if (is.data.frame(tables)) tables <- list(tables)
   rec <- "kind,name,sha256,bytes,source,reader,rows"
   if (length(tables)) {
-    fs <- setdiff(list.files(dir, recursive = TRUE, all.files = TRUE),
-                  "crimlab.csv")
+    fs <- setdiff(files, "crimlab.csv")
     sha <- vapply(file.path(dir, fs), .odhash, "", fn = fn)
     for (i in seq_along(tables)) {
       p <- attr(tables[[i]], "prov")
@@ -178,6 +333,7 @@ custseal <- function(dir, key, tables = NULL, inputs = NULL) {
   }
   for (d in inputs) {
     d <- .custdir(d, fn, "inputs")
+    .custtree(d, fn)
     w <- .custwho(d)
     if (is.na(w) || w == "both") {
       .ckstop(fn, "the input %s does not have one seal", basename(d))
@@ -188,12 +344,7 @@ custseal <- function(dir, key, tables = NULL, inputs = NULL) {
       file.size(file.path(d, s)), s, w, ""
     )), collapse = ","))
   }
-  f <- file.path(dir, "crimlab.csv")
-  done <- FALSE
-  on.exit(if (!done) unlink(f), add = TRUE)
-  con <- file(f, "wb")
-  writeLines(enc2utf8(rec), con, useBytes = TRUE)
-  close(con)
+  .custwrite(f, rec, fn)
   if (key$tool == "noqtis") {
     noqtis::nqseal(dir, key$secret$sk, key$secret$pk, "ML-DSA-65")
   } else {
@@ -202,7 +353,6 @@ custseal <- function(dir, key, tables = NULL, inputs = NULL) {
       key$secret
     )
   }
-  done <- TRUE
   out <- c("crimlab.csv", "noqtis.json", unname(.custools))
   out <- file.path(dir, out)
   invisible(out[file.exists(out)])
@@ -221,55 +371,95 @@ custchk <- function(dir, pub, inputs = NULL) {
   row <- function(check, ok, detail) {
     data.frame(check = check, ok = ok, detail = as.character(detail))
   }
-  w <- .custwho(dir)
-  if (is.na(w) || w == "both") {
-    r <- row("seal", FALSE, if (is.na(w)) "the folder has no seal" else
-      "the folder has the seals of two packages")
-    return(structure(r, ok = FALSE))
-  }
-  .custool(w, fn)
-  if (w == "noqtis") {
-    i <- seq(1L, nchar(pub), by = 2L)
-    pk <- as.raw(strtoi(substring(pub, i, i + 1L), 16L))
-    v <- noqtis::nqcheck(dir, pk)
-    ok <- isTRUE(attr(v, "ok"))
-  } else {
-    v <- rmoriebricklayer::cpsbndlvrf(file.path(dir, .custools[[w]]), dir,
-                                      keyexp = pub)
-    ok <- isTRUE(v$ok)
-    v <- v$checks
-  }
-  r <- row(paste0(w, ":", v$check), v$ok, v$detail)
-  f <- file.path(dir, "crimlab.csv")
-  if (!file.exists(f)) {
-    r <- rbind(r, row("record", FALSE, "crimlab.csv is not in the folder"))
-    return(structure(r, ok = FALSE))
-  }
-  rec <- tryCatch(ingcsv(f), error = function(e) NULL)
-  if (!identical(names(rec)[1:3], c("kind", "name", "sha256"))) {
-    r <- rbind(r, row("record", FALSE, "crimlab.csv cannot be read"))
-    return(structure(r, ok = FALSE))
-  }
-  at <- vapply(as.character(inputs), .custdir, "", fn = fn, nm = "inputs")
-  for (i in seq_len(nrow(rec))) {
-    nm <- rec$name[i]
-    if (rec$kind[i] == "table") {
-      p <- file.path(dir, nm)
-      good <- file.exists(p) && .odhash(p, fn) == rec$sha256[i]
-      r <- rbind(r, row(paste0("table:", nm), good, if (good)
-        paste("read from", rec$source[i]) else
-          "the file is not the one the table was read from"))
-    } else {
-      s <- file.path(at, rec$source[i])
-      s <- s[file.exists(s)]
-      good <- any(vapply(s, .odhash, "", fn = fn) == rec$sha256[i])
-      r <- rbind(r, row(paste0("input:", nm), good, if (good)
-        "its seal is the one recorded; check that folder too" else
-          "not checked: no folder in `inputs` has the seal recorded"))
+  at <- unique(vapply(as.character(inputs), .custdir, "", fn = fn,
+                      nm = "inputs"))
+  walk <- function(dir, ancestors) {
+    if (dir %in% ancestors) {
+      r <- row("cycle", FALSE, paste("custody cycle returns to", basename(dir)))
+      return(structure(r, ok = FALSE))
     }
+    ancestors <- c(ancestors, dir)
+    bad <- tryCatch({
+      .custtree(dir, fn)
+      NULL
+    }, error = .tlerr(identity))
+    if (inherits(bad, "condition")) {
+      r <- row("tree", FALSE, conditionMessage(bad))
+      return(structure(r, ok = FALSE))
+    }
+    w <- .custwho(dir)
+    if (is.na(w) || w == "both") {
+      r <- row("seal", FALSE, if (is.na(w)) "the folder has no seal" else
+        "the folder has the seals of two packages")
+      return(structure(r, ok = FALSE))
+    }
+    .custool(w, fn)
+    v <- tryCatch(.custverify(w, dir, pub), error = .tlerr(identity))
+    if (inherits(v, "condition")) {
+      r <- row("seal", FALSE, paste("the backend could not check the seal:",
+                                    conditionMessage(v)))
+      return(structure(r, ok = FALSE))
+    }
+    ok <- v$ok
+    v <- v$rows
+    r <- row(paste0(w, ":", v$check), v$ok, v$detail)
+    f <- file.path(dir, "crimlab.csv")
+    if (!file.exists(f)) {
+      r <- rbind(r, row("record", FALSE, "crimlab.csv is not in the folder"))
+      return(structure(r, ok = FALSE))
+    }
+    rec <- tryCatch(ingcsv(f), error = function(e) NULL)
+    if (!.custrecok(rec)) {
+      r <- rbind(r, row("record", FALSE,
+                        "crimlab.csv is invalid or cannot be read"))
+      return(structure(r, ok = FALSE))
+    }
+    for (i in seq_len(nrow(rec))) {
+      nm <- rec$name[i]
+      if (rec$kind[i] == "table") {
+        p <- file.path(dir, nm)
+        good <- file.exists(p) && isTRUE(.custhash(p, fn) == rec$sha256[i])
+        r <- rbind(r, row(paste0("table:", nm), good, if (good)
+          paste("read from", rec$source[i]) else
+            "the file is not the one the table was read from"))
+      } else {
+        hit <- vapply(at, function(d) {
+          basename(d) == nm &&
+            isTRUE(.custhash(file.path(d, rec$source[i]), fn) == rec$sha256[i])
+        }, NA)
+        found <- at[hit]
+        good <- FALSE
+        detail <- "not checked: no folder in `inputs` has the seal recorded"
+        if (length(found) > 1L) {
+          detail <- paste("not checked: more than one supplied folder has",
+                          "the seal recorded")
+        } else if (length(found) == 1L) {
+          child <- tryCatch(walk(found, ancestors), error = .tlerr(identity))
+          if (inherits(child, "condition")) {
+            detail <- paste("input check failed:", conditionMessage(child))
+          } else {
+            good <- isTRUE(attr(child, "ok"))
+            if (good) {
+              detail <- "its seal and folder passed the same-key custody check"
+            } else {
+              failed <- !child$ok
+              detail <- if (any(failed)) {
+                msg <- paste(child$check[failed], child$detail[failed],
+                             sep = ": ")
+                paste("input failed:", paste(msg, collapse = "; "))
+              } else {
+                "input failed: the backend rejected its seal"
+              }
+            }
+          }
+        }
+        r <- rbind(r, row(paste0("input:", nm), good, detail))
+      }
+    }
+    # the backend verdict counts as well as its rows
+    structure(r, ok = ok && all(r$ok), row.names = seq_len(nrow(r)))
   }
-  # the package's own verdict counts as well as its rows
-  structure(r, ok = ok && all(r$ok), row.names = seq_len(nrow(r)))
+  walk(dir, character())
 }
 
 #' @rdname custkey
@@ -280,6 +470,9 @@ custrep <- function(path, dir, pub, inputs = NULL, title = "Record of a case") {
   if (!is.character(path) || length(path) != 1L || is.na(path) ||
         !dir.exists(dirname(path))) {
     .ckstop(fn, "`path` must be one file in a folder that exists")
+  }
+  if (.odlnk(path)) {
+    .ckstop(fn, "`path` must not be a symbolic link")
   }
   in_dir <- paste0(normalizePath(dirname(path), winslash = "/"), "/")
   if (startsWith(in_dir, paste0(dir, "/"))) {
@@ -312,10 +505,11 @@ custrep <- function(path, dir, pub, inputs = NULL, title = "Record of a case") {
            "</td><td>", h(r$detail), "</td></tr>"),
     "</table>",
     paste("<p>The checks cover the files of the folder. Custody of physical",
-          "items is not covered.</p>"), "</body>", "</html>"
+          "items is not covered.</p>"),
+    paste("<p>This HTML report is informational only; it is not signed or",
+          "authenticated unless separately protected.</p>"),
+    "</body>", "</html>"
   )
-  con <- file(path, "wb")
-  on.exit(close(con), add = TRUE)
-  writeLines(enc2utf8(out), con, useBytes = TRUE)
+  .custwrite(path, out, fn)
   invisible(r)
 }

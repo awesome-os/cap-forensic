@@ -28,8 +28,9 @@ folder.}
 read (the attribute \code{"prov"}).}
 
 \item{inputs}{\code{NULL}, or the paths of the sealed folders this one was made
-from. For \code{custchk()}, where they are now: those named in the record and
-not given here are reported as not checked, which fails the check.}
+from. For \code{custchk()}, the current locations of every folder in the
+lineage. Each is matched to a record by basename and seal hash; one that
+is not given is reported as not checked, which fails the check.}
 
 \item{pub}{the public key the seal must be by: \code{key$pub}, or the key. It
 is given to the verifier separately from the folder.}
@@ -66,9 +67,13 @@ It refuses a table whose file is not in the folder, and a folder that has a
 seal already. Later work goes into a new folder that names the sealed one
 in \code{inputs}.
 
-A passed check shows that the files are those the holder of the key signed.
-A seal carries no proof of time; both packages support timestamps from an
-external authority. Custody of physical items is outside its scope.
+Each recorded input is checked recursively with that same public key. Every
+generation must be among \code{inputs}; a missing, ambiguous or cyclic lineage
+fails the check. A passed check shows that the files are those the holder of
+the key signed. A seal carries no proof of time; both packages support
+timestamps from an external authority. Custody of physical items is outside
+its scope. The HTML report is informational only: it is not itself signed or
+authenticated unless separately protected.
 }
 \references{
 National Institute of Standards and Technology (2024).

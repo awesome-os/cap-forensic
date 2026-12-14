@@ -91,6 +91,82 @@ for (tool in names(.custools)) {
                    "does not have one seal|has a seal already")
     })
 
+    test_that(paste(tool, "checks the whole input lineage"), {
+      need()
+      k <- custkey(tool)
+      a <- case(k)
+      b <- case(k, c("id,score", "9,1"), inputs = a)
+      d <- case(k, c("id,score", "10,2"), inputs = b)
+      expect_true(good(d, k, inputs = c(a, b)))
+      # every generation must be supplied, not only the immediate parent
+      expect_false(good(d, k, inputs = b))
+      writeLines(c("id,score", "1,0.5", "2,0.9"),
+                 file.path(a, "raw", "a.csv"))
+      expect_false(good(d, k, inputs = c(a, b)))
+    })
+
+    test_that(paste(tool, "rejects an invalid input seal"), {
+      need()
+      k <- custkey(tool)
+      a <- tempfile("input")
+      dir.create(a)
+      writeLines("evidence", file.path(a, "a.txt"))
+      writeLines("not a seal", file.path(a, .custools[[tool]]))
+      d <- tempfile("case")
+      dir.create(d)
+      writeLines("derived", file.path(d, "b.txt"))
+      custseal(d, k, inputs = a)
+      expect_no_error(r <- custchk(d, k, inputs = a))
+      expect_false(attr(r, "ok"))
+      expect_false(r$ok[r$check == paste0("input:", basename(a))])
+    })
+
+    test_that(paste(tool, "requires the parent key for every input"), {
+      need()
+      k <- custkey(tool)
+      other <- custkey(tool)
+      a <- case(other)
+      d <- case(k, c("id,score", "9,1"), inputs = a)
+      expect_true(good(a, other))
+      expect_false(good(d, k, inputs = a))
+    })
+
+    test_that(paste(tool, "refuses a cyclic input lineage"), {
+      need()
+      a <- tempfile("cycle-a")
+      b <- tempfile("cycle-b")
+      dir.create(a)
+      dir.create(b)
+      seal <- .custools[[tool]]
+      writeLines("a", file.path(a, seal))
+      writeLines("b", file.path(b, seal))
+      record <- function(d, parent) {
+        sf <- file.path(parent, seal)
+        line <- paste(.custq(c(
+          "input", basename(parent), .odhash(sf, "custchk"), file.size(sf),
+          seal, tool, ""
+        )), collapse = ",")
+        writeLines(c("kind,name,sha256,bytes,source,reader,rows", line),
+                   file.path(d, "crimlab.csv"))
+      }
+      record(a, b)
+      record(b, a)
+      calls <- 0L
+      # Only the cryptographic verdict is stubbed: ordinary sealing cannot make
+      # two seal hashes depend on each other, but the graph walk must terminate.
+      local_mocked_bindings(.custverify = function(...) {
+        calls <<- calls + 1L
+        if (calls > 8L) stop("recursion limit")
+        list(ok = TRUE,
+             rows = data.frame(check = "test", ok = TRUE, detail = ""))
+      })
+      expect_no_error(r <- custchk(a, "ab", inputs = c(a, b)))
+      expect_false(attr(r, "ok"))
+      expect_match(paste(r$detail, collapse = " "), "custody cycle",
+                   fixed = TRUE)
+      expect_identical(calls, 2L)
+    })
+
     test_that(paste(tool, "has its check written as a page"), {
       need()
       k <- custkey(tool)
@@ -101,6 +177,9 @@ for (tool in names(.custools)) {
       expect_identical(readBin(p[1L], "raw", 1e6), readBin(p[2L], "raw", 1e6))
       h <- paste(readLines(p[1L]), collapse = "\n")
       expect_match(h, "Every check passed.", fixed = TRUE)
+      expect_match(h, paste("informational only; it is not signed or",
+                            "authenticated unless separately protected"),
+                   fixed = TRUE)
       expect_match(h, "R v &lt;A&gt; &amp; &quot;B&quot;", fixed = TRUE)
       expect_error(custrep(file.path(d, "r.html"), d, k), "break the seal")
       expect_error(custrep(file.path(d, "raw", "r.html"), d, k), "break the")
@@ -156,4 +235,203 @@ test_that("arguments that are no folder or key are refused", {
   expect_error(custchk(tempfile(), "ab"), "one folder that exists")
   expect_error(custchk(tempdir(), "xyz"), "public key")
   expect_error(custseal(tempdir(), "key"), "custkey\\(\\)")
+})
+
+
+test_that("custseal refuses a linked record and preserves its target", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  d <- tempfile("case")
+  dir.create(d)
+  outside <- tempfile("outside")
+  writeLines("outside sentinel", outside)
+  record <- file.path(d, "crimlab.csv")
+  expect_true(file.symlink(outside, record))
+  k <- custkey("rmoriebricklayer")
+  expect_error(custseal(d, k), "symbolic link|link")
+  expect_identical(readLines(outside), "outside sentinel")
+  expect_true(.odlnk(record))
+  expect_false(file.exists(file.path(d, "capsule_bundle.json")))
+})
+
+
+test_that("custchk reports a linked case entry without reading it", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  d <- tempfile("case")
+  dir.create(file.path(d, "raw"), recursive = TRUE)
+  f <- file.path(d, "raw", "a.csv")
+  writeLines(c("id,score", "1,0.5"), f)
+  k <- custkey("rmoriebricklayer")
+  custseal(d, k, tables = ingcsv(f))
+  outside <- tempfile("outside")
+  writeLines(c("id,score", "9,9"), outside)
+  expect_true(file.symlink(outside, file.path(d, "raw", "leak.csv")))
+  expect_no_error(r <- custchk(d, k))
+  expect_false(attr(r, "ok"))
+  expect_true("tree" %in% r$check)
+  expect_match(r$detail[r$check == "tree"], "symbolic link")
+  expect_false("table:raw/leak.csv" %in% r$check)
+  expect_identical(readLines(outside), c("id,score", "9,9"))
+})
+
+
+test_that("custchk turns a malformed record into a failed check", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  d <- tempfile("case")
+  dir.create(d)
+  writeLines("evidence", file.path(d, "a.txt"))
+  k <- custkey("rmoriebricklayer")
+  custseal(d, k)
+  writeLines(c("kind,name,sha256,bytes,source,reader,rows", ",,,,,,"),
+             file.path(d, "crimlab.csv"))
+  expect_no_error(r <- custchk(d, k))
+  expect_false(attr(r, "ok"))
+  expect_true("record" %in% r$check)
+  expect_match(r$detail[r$check == "record"], "invalid|cannot be read")
+})
+
+
+test_that("custchk refuses a table name that escapes the case", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  outside <- tempfile("outside", fileext = ".csv")
+  writeLines(c("id,score", "1,0.5"), outside)
+  d <- tempfile("case")
+  dir.create(d)
+  file.copy(outside, file.path(d, "a.csv"))
+  k <- custkey("rmoriebricklayer")
+  custseal(d, k, tables = ingcsv(file.path(d, "a.csv")))
+  f <- file.path(d, "crimlab.csv")
+  rec <- readLines(f)
+  rec[2L] <- sub("\"a.csv\"", "\"../outside.csv\"", rec[2L], fixed = TRUE)
+  writeLines(rec, f)
+  expect_no_error(r <- custchk(d, k))
+  expect_false(attr(r, "ok"))
+  expect_match(r$detail[r$check == "record"], "invalid")
+  expect_false("table:../outside.csv" %in% r$check)
+  expect_identical(readLines(outside), c("id,score", "1,0.5"))
+})
+
+
+test_that("custchk refuses an input seal source outside its folder", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  k <- custkey("rmoriebricklayer")
+  a <- tempfile("input")
+  dir.create(a)
+  writeLines("evidence", file.path(a, "a.txt"))
+  custseal(a, k)
+  b <- tempfile("case")
+  dir.create(b)
+  writeLines("derived", file.path(b, "b.txt"))
+  custseal(b, k, inputs = a)
+  expect_true(attr(custchk(b, k, inputs = a), "ok"))
+  outside <- tempfile("outside-seal")
+  file.copy(file.path(a, "capsule_bundle.json"), outside)
+  was <- readBin(outside, "raw", file.size(outside))
+  f <- file.path(b, "crimlab.csv")
+  rec <- readLines(f)
+  rec[2L] <- sub("\"capsule_bundle.json\"",
+                 paste0("\"../", basename(outside), "\""),
+                 rec[2L], fixed = TRUE)
+  writeLines(rec, f)
+  expect_no_error(r <- custchk(b, k, inputs = a))
+  expect_false(attr(r, "ok"))
+  expect_match(r$detail[r$check == "record"], "invalid")
+  expect_false(paste0("input:", basename(a)) %in% r$check)
+  expect_identical(readBin(outside, "raw", file.size(outside)), was)
+})
+
+
+test_that("custrep refuses a linked report and preserves its target", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  d <- tempfile("case")
+  dir.create(d)
+  f <- file.path(d, "sealed.txt")
+  writeLines("sealed sentinel", f)
+  k <- custkey("rmoriebricklayer")
+  custseal(d, k)
+  path <- tempfile("report", fileext = ".html")
+  expect_true(file.symlink(f, path))
+  expect_error(custrep(path, d, k), "symbolic link|link")
+  expect_identical(readLines(f), "sealed sentinel")
+  expect_true(.odlnk(path))
+  expect_true(attr(custchk(d, k), "ok"))
+})
+
+
+test_that("a failed report replacement preserves the old file", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  d <- tempfile("case")
+  dir.create(d)
+  writeLines("evidence", file.path(d, "a.txt"))
+  k <- custkey("rmoriebricklayer")
+  custseal(d, k)
+  path <- tempfile("report", fileext = ".html")
+  writeLines("old report", path)
+  before <- showConnections(all = TRUE)
+  parts <- list.files(dirname(path), "^\\.crimlab-", all.files = TRUE)
+  local_mocked_bindings(.custrename = function(...) FALSE)
+  expect_error(custrep(path, d, k), "write|rename|replace")
+  expect_identical(readLines(path), "old report")
+  expect_identical(showConnections(all = TRUE), before)
+  expect_identical(list.files(dirname(path), "^\\.crimlab-", all.files = TRUE),
+                   parts)
+})
+
+
+test_that("an existing record is preserved rather than replaced", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  d <- tempfile("case")
+  dir.create(d)
+  f <- file.path(d, "crimlab.csv")
+  writeLines("pre-existing record", f)
+  k <- custkey("rmoriebricklayer")
+  expect_error(custseal(d, k), "already has crimlab.csv")
+  expect_identical(readLines(f), "pre-existing record")
+})
+
+
+test_that("a backend exception becomes a failed check", {
+  skip_if_not(.custhas("rmoriebricklayer"), "rmoriebricklayer is missing")
+  d <- tempfile("case")
+  dir.create(d)
+  writeLines("not a bundle", file.path(d, "capsule_bundle.json"))
+  local_mocked_bindings(.custverify = function(...) stop("backend broke"))
+  expect_no_error(r <- custchk(d, "ab"))
+  expect_false(attr(r, "ok"))
+  expect_match(r$detail, "backend broke")
+})
+
+
+test_that("custody refuses a FIFO before a key, backend, or file read", {
+  skip_if(.Platform$OS.type == "windows", "FIFO test needs Unix")
+  skip_if(Sys.which("mkfifo") == "", "mkfifo is missing")
+  d <- tempfile("case")
+  dir.create(d)
+  fifo <- file.path(d, "evidence.fifo")
+  expect_identical(system2("mkfifo", fifo), 0L)
+  expect_error(custseal(d, "key"), "not a regular file|special file")
+  expect_no_error(r <- custchk(d, "ab"))
+  expect_false(attr(r, "ok"))
+  expect_true("tree" %in% r$check)
+  expect_match(r$detail[r$check == "tree"],
+               "not a regular file|special file")
+  expect_false(file.exists(file.path(d, "crimlab.csv")))
+  expect_identical(list.files(d), "evidence.fifo")
+})
+
+
+test_that("a custody hash refuses a FIFO without opening it", {
+  skip_if(.Platform$OS.type == "windows", "FIFO test needs Unix")
+  skip_if(Sys.which("mkfifo") == "", "mkfifo is missing")
+  d <- tempfile("case")
+  dir.create(d)
+  fifo <- file.path(d, "input.fifo")
+  expect_identical(system2("mkfifo", fifo), 0L)
+  opened <- FALSE
+  local_mocked_bindings(.odhash = function(...) {
+    opened <<- TRUE
+    stop("the FIFO reader was called")
+  })
+  expect_identical(.custhash(fifo, "custchk"), NA_character_)
+  expect_false(opened)
+  expect_identical(list.files(d), "input.fifo")
 })

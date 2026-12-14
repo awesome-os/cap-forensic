@@ -8,6 +8,7 @@
 // the R build for the other builds, which take each source by itself.
 #include <R_ext/Visibility.h>
 
+#include "bcust.cpp"
 #include "bmnd.cpp"
 #include "bmtr.cpp"
 #include "bncv.cpp"
