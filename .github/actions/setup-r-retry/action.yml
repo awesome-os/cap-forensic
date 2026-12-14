@@ -81,9 +81,32 @@ runs:
         install-r: ${{ inputs.install-r }}
 
     - name: Setup R (retry 4)
+      id: retry4
       if: steps.retry3.outcome == 'failure'
       uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
       with:
         r-version: ${{ inputs.r-version }}
         use-public-rspm: ${{ inputs.use-public-rspm }}
         install-r: ${{ inputs.install-r }}
+
+    - name: Ensure pak is installed
+      if: steps.primary.outcome == 'success' || steps.retry1.outcome == 'success' || steps.retry2.outcome == 'success' || steps.retry3.outcome == 'success' || steps.retry4.outcome == 'success'
+      shell: bash
+      run: |
+        # shellcheck shell=bash
+        set -euo pipefail
+        script="$RUNNER_TEMP/ensure-pak.R"
+        cat > "$script" <<'RS'
+        if (!requireNamespace("pak", quietly = TRUE)) {
+          install.packages("pak", repos = "https://cloud.r-project.org")
+        }
+        quit(status = as.integer(!requireNamespace("pak", quietly = TRUE)))
+        RS
+        for attempt in 1 2 3 4 5; do
+          if Rscript "$script"; then
+            exit 0
+          fi
+          echo "pak install attempt ${attempt} failed" >&2
+          sleep $((attempt * 10))
+        done
+        exit 1
