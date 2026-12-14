@@ -42,6 +42,20 @@ jobs:
           mkdir -p .pkgcheck
           cat > .pkgcheck/run.R <<'RSCRIPT'
           pkgstats::ctags_install(sudo = TRUE)
+          # pkgcheck 0.3.4.6 calls the GitHub API without its token. On a
+          # shared runner that can rate-limit, which pkgcheck reports as
+          # "no CI". Authenticate only api.github.com requests.
+          token <- Sys.getenv("GITHUB_TOKEN")
+          if (nzchar(token)) {
+            orig_perform <- httr2::req_perform
+            authed_perform <- function(req, ...) {
+              if (grepl("^https://api[.]github[.]com/", req$url)) {
+                req <- httr2::req_auth_bearer_token(req, token)
+              }
+              orig_perform(req, ...)
+            }
+            assignInNamespace("req_perform", authed_perform, ns = "httr2")
+          }
           x <- pkgcheck::pkgcheck(".", goodpractice = FALSE)
           s <- capture.output(summary(x), type = "message")
           writeLines(s)
