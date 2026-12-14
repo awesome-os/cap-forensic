@@ -925,14 +925,25 @@ bool dtamet(Ctx &c, Val &out) {
   // the ratios' intervals: the delta method on the log scale (.dtlr())
   const double na = std::numeric_limits<double>::quiet_NaN();
   double lr[4] = {na, na, na, na};
-  if (se > 0 && se < 1 && sp > 0 && sp < 1) {
+  // .dtlr()'s Cholesky check: positive g'Vg alone does not prove V is PD.
+  bool pd = std::isfinite(v[0]) && std::isfinite(v[1]) && std::isfinite(v[2]) &&
+            std::isfinite(v[3]) && v[1] == v[2] && v[0] > 0 && v[3] > 0;
+  if (pd) {
+    const double l = v[2] / std::sqrt(v[0]);
+    const double d = v[3] - l * l;
+    pd = std::isfinite(l) && std::isfinite(d) && d > 0;
+  }
+  if (pd && se > 0 && se < 1 && sp > 0 && sp < 1) {
     const double est[2] = {se / (1 - sp), (1 - se) / sp};
     const double g[2][2] = {{1 / se, 1 / (1 - sp)}, {-1 / (1 - se), -1 / sp}};
     for (int j = 0; j < 2; ++j) {
       const double q = g[j][0] * (v[0] * g[j][0] + v[2] * g[j][1]) + g[j][1] * (v[1] * g[j][0] + v[3] * g[j][1]);
-      if (!(q > 0)) continue;
-      lr[2 * j] = std::exp(std::log(est[j]) - z * std::sqrt(q));
-      lr[2 * j + 1] = std::exp(std::log(est[j]) + z * std::sqrt(q));
+      if (!(q > 0) || !std::isfinite(q)) continue;
+      const double b = z * std::sqrt(q);
+      const double lo = std::exp(std::log(est[j]) - b), hi = std::exp(std::log(est[j]) + b);
+      if (!(lo > 0) || !(hi > 0) || !std::isfinite(lo) || !std::isfinite(hi)) continue;
+      lr[2 * j] = lo;
+      lr[2 * j + 1] = hi;
     }
   }
   static const char *const ln[] = {"lrposlo", "lrposhi", "lrneglo", "lrneghi"};

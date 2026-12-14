@@ -190,9 +190,17 @@ dtamet <- function(tp, fn, tn, fp, method = c("ml", "np"), level = 0.95,
 .dtlr <- function(se, sp, vc, z, logit) {
   na <- matrix(NA_real_, 2L, 2L, dimnames = list(c("pos", "neg"),
                                                  c("lo", "hi")))
-  if (!all(is.finite(vc)) || se <= 0 || se >= 1 || sp <= 0 || sp >= 1) {
+  if (!all(is.finite(vc)) || !isSymmetric(vc) ||
+      se <= 0 || se >= 1 || sp <= 0 || sp >= 1) {
     return(na)
   }
+  # Positive directional quadratic forms do not make an indefinite covariance
+  # positive definite: a different direction can still have negative variance.
+  pd <- tryCatch({
+    ch <- chol(vc)
+    all(is.finite(ch))
+  }, error = function(e) FALSE)
+  if (!pd) return(na)
   # on the logit scale, d plogis/d mu = p(1-p), so the chain rule gives
   # (1 - se, sp) for LR+ and (-se, -(1 - sp)) for LR-
   gpos <- if (logit) c(1 - se, sp) else c(1 / se, 1 / (1 - sp))
@@ -200,9 +208,20 @@ dtamet <- function(tp, fn, tn, fp, method = c("ml", "np"), level = 0.95,
   band <- function(g, est) {
     v <- as.numeric(crossprod(g, vc %*% g))
     if (!is.finite(v) || v <= 0) return(c(NA_real_, NA_real_))
-    c(exp(log(est) - z * sqrt(v)), exp(log(est) + z * sqrt(v)))
+    b <- exp(log(est) + c(-1, 1) * z * sqrt(v))
+    if (any(!is.finite(b)) || any(b <= 0)) return(c(NA_real_, NA_real_))
+    b
   }
   rbind(band(gpos, se / (1 - sp)), band(gneg, (1 - se) / sp))
+}
+
+#' Coverage and Monte Carlo standard errors from dev/dtcov.R's summed counts.
+#' s is LR+/LR- coverage, LR+/LR- missing intervals, then replicates.
+#' @noRd
+.dtcvr <- function(s) {
+  n <- s[5L] - s[3:4]
+  p <- s[1:2] / n
+  list(p = p, mcse = sqrt(p * (1 - p) / n), n = n, miss = s[3:4])
 }
 
 #' Zapf et al.'s nonparametric estimator and its sandwich covariance.

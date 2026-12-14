@@ -18,12 +18,13 @@ test_that("both fits report bounds that bracket the ratio", {
   }
 })
 
-test_that("the bounds are the variance the fit reports, transformed", {
-  # an independent path to the same number: finite differences of log(LR) to
-  # get the gradient, rather than the closed form the kernel uses
+test_that("both bounds use finite-difference gradients on the fit scale", {
+  # An independent path to both numbers: perturb the fitted parameters, not
+  # the probabilities after a logit fit; include the covariance off-diagonal.
   for (m in c("ml", "np")) {
     r <- dtamet(dt_tp, dt_fn, dt_tn, dt_fp, method = m)
     vc <- r$vcov
+    expect_gt(abs(vc[1L, 2L]), 0)
     if (m == "ml") {
       # the fit holds its covariance on the logit scale
       se <- function(d) stats::plogis(r$coef[["muA"]] + d[1L])
@@ -32,16 +33,25 @@ test_that("the bounds are the variance the fit reports, transformed", {
       se <- function(d) r$se[["est"]] + d[1L]
       sp <- function(d) r$sp[["est"]] + d[2L]
     }
-    f <- function(d) log(se(d) / (1 - sp(d)))
-    h <- 1e-6
-    g <- c(
-      (f(c(h, 0)) - f(c(-h, 0))) / (2 * h),
-      (f(c(0, h)) - f(c(0, -h))) / (2 * h)
+    fs <- list(
+      pos = function(d) log(se(d) / (1 - sp(d))),
+      neg = function(d) log((1 - se(d)) / sp(d))
     )
-    v <- as.numeric(crossprod(g, vc %*% g))
-    z <- stats::qnorm(0.975)
-    expect_equal(exp(log(r$lrpos) - z * sqrt(v)), r$lrposlo, tolerance = 1e-6)
-    expect_equal(exp(log(r$lrpos) + z * sqrt(v)), r$lrposhi, tolerance = 1e-6)
+    for (side in names(fs)) {
+      f <- fs[[side]]
+      h <- 1e-6
+      g <- c(
+        (f(c(h, 0)) - f(c(-h, 0))) / (2 * h),
+        (f(c(0, h)) - f(c(0, -h))) / (2 * h)
+      )
+      v <- as.numeric(crossprod(g, vc %*% g))
+      z <- stats::qnorm(0.975)
+      est <- r[[paste0("lr", side)]]
+      expect_equal(exp(log(est) - z * sqrt(v)),
+                   r[[paste0("lr", side, "lo")]], tolerance = 1e-6)
+      expect_equal(exp(log(est) + z * sqrt(v)),
+                   r[[paste0("lr", side, "hi")]], tolerance = 1e-6)
+    }
   }
 })
 
@@ -59,12 +69,43 @@ test_that("a ratio at the edge of the unit interval has no interval", {
   expect_true(all(is.na(c(r$lrposlo, r$lrposhi, r$lrneglo, r$lrneghi))))
 })
 
-test_that(".dtlr() refuses a covariance that is not positive definite", {
-  bad <- matrix(c(1, NA_real_, NA_real_, 1), 2L, 2L)
-  expect_true(all(is.na(.dtlr(0.8, 0.9, bad, 1.96, logit = FALSE))))
+test_that(".dtlr() refuses missing and non-positive-definite covariances", {
+  missing <- matrix(c(1, NA_real_, NA_real_, 1), 2L, 2L)
+  # Eigenvalues 3 and -1, although both LR gradients have positive quadratic
+  # forms on either parameter scale. Checking only g'Vg would accept this.
+  indefinite <- matrix(c(1, 2, 2, 1), 2L, 2L)
+  zero <- matrix(0, 2L, 2L)
+  for (logit in c(FALSE, TRUE)) {
+    expect_true(all(is.na(.dtlr(0.8, 0.9, missing, 1.96, logit))))
+    expect_true(all(is.na(.dtlr(0.8, 0.9, indefinite, 1.96, logit))))
+    expect_true(all(is.na(.dtlr(0.8, 0.9, zero, 1.96, logit))))
+  }
 
-  ok <- matrix(c(0.01, 0, 0, 0.01), 2L, 2L)
+  ok <- matrix(c(0.01, 0.002, 0.002, 0.01), 2L, 2L)
   p <- .dtlr(0.8, 0.9, ok, 1.96, logit = FALSE)
   expect_true(p[1L, 1L] < 0.8 / (1 - 0.9))
   expect_true(p[1L, 2L] > 0.8 / (1 - 0.9))
+  expect_true(p[2L, 1L] < (1 - 0.8) / 0.9)
+  expect_true(p[2L, 2L] > (1 - 0.8) / 0.9)
+})
+
+test_that(".dtlr() returns NA when finite variance gives non-finite bounds", {
+  # Both directional quadratic forms are finite and positive, but their
+  # exponential lower and upper bounds underflow and overflow respectively.
+  large <- diag(1e300, 2L)
+  for (logit in c(FALSE, TRUE)) {
+    lr <- .dtlr(0.8, 0.9, large, 1.96, logit)
+    expect_true(all(is.na(lr)))
+  }
+  # The quadratic-form overflow path is distinct from the exp() path.
+  expect_true(all(is.na(.dtlr(0.8, 0.9, diag(1e308, 2L), 1.96, FALSE))))
+})
+
+test_that("coverage uses each ratio's denominator and Monte Carlo SE", {
+  # LR+: 7 covered of 12 - 2 available intervals; LR-: 8 of 12 - 1.
+  r <- .dtcvr(c(7, 8, 2, 1, 12))
+  expect_equal(r$n, c(10, 11))
+  expect_equal(r$p, c(7 / 10, 8 / 11))
+  expect_equal(r$mcse, sqrt(r$p * (1 - r$p) / r$n))
+  expect_equal(r$miss, c(2, 1))
 })

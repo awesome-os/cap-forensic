@@ -18,7 +18,7 @@ one <- function(k, reps, meth, seed) {
     c(z$lrposlo <= 8.5 && 8.5 <= z$lrposhi,
       z$lrneglo <= 1 / 6 && 1 / 6 <= z$lrneghi)
   })
-  c(colSums(t(r), na.rm = TRUE), sum(is.na(r[1L, ])), reps)
+  c(rowSums(r, na.rm = TRUE), rowSums(is.na(r)), reps)
 }
 for (meth in c("np", "ml")) {
   for (k in c(5, 10)) {
@@ -26,8 +26,10 @@ for (meth in c("np", "ml")) {
     s <- Reduce(`+`, parallel::mclapply(101:105, function(q) {
       one(k, reps, meth, q)
     }, mc.cores = 5))
-    cat(sprintf("%s, %d studies: LR+ %.3f, LR- %.3f of %d (no interval %d)\n",
-                meth, k, s[1L] / (s[4L] - s[3L]), s[2L] / (s[4L] - s[3L]),
-                s[4L], s[3L]))
+    e <- .dtcvr(s)
+    cat(sprintf(paste0("%s, %d studies: LR+ %.3f of %d (MCSE %.3f), ",
+                       "LR- %.3f of %d (MCSE %.3f); no interval %d/%d\n"),
+                meth, k, e$p[1L], e$n[1L], e$mcse[1L],
+                e$p[2L], e$n[2L], e$mcse[2L], e$miss[1L], e$miss[2L]))
   }
 }
