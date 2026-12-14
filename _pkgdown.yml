@@ -62,6 +62,16 @@ reference:
       - dspbm
       - dyadrt
       - vodprp
+  - title: Reading files
+    desc: A table or a spectrum read from a file, carrying the record of the
+      bytes it came from.
+    contents:
+      - ingcsv
+      - ingjdx
+  - title: Case folders
+    desc: Seal the files of a case with a signature, and check them.
+    contents:
+      - custkey
   - title: Forensics
     desc: DNA match statistics, the weight and calibration of likelihood
       ratios, kinship, paternity, pedigrees with mutation, mixtures (by the

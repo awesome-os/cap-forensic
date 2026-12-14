@@ -922,6 +922,21 @@ bool dtamet(Ctx &c, Val &out) {
   put(out, "sp", ci(sp, std::sqrt(v[3])));
   put(out, "lrpos", vnum(se / (1 - sp)));
   put(out, "lrneg", vnum((1 - se) / sp));
+  // the ratios' intervals: the delta method on the log scale (.dtlr())
+  const double na = std::numeric_limits<double>::quiet_NaN();
+  double lr[4] = {na, na, na, na};
+  if (se > 0 && se < 1 && sp > 0 && sp < 1) {
+    const double est[2] = {se / (1 - sp), (1 - se) / sp};
+    const double g[2][2] = {{1 / se, 1 / (1 - sp)}, {-1 / (1 - se), -1 / sp}};
+    for (int j = 0; j < 2; ++j) {
+      const double q = g[j][0] * (v[0] * g[j][0] + v[2] * g[j][1]) + g[j][1] * (v[1] * g[j][0] + v[3] * g[j][1]);
+      if (!(q > 0)) continue;
+      lr[2 * j] = std::exp(std::log(est[j]) - z * std::sqrt(q));
+      lr[2 * j + 1] = std::exp(std::log(est[j]) + z * std::sqrt(q));
+    }
+  }
+  static const char *const ln[] = {"lrposlo", "lrposhi", "lrneglo", "lrneghi"};
+  for (int j = 0; j < 4; ++j) put(out, ln[j], vnum(lr[j]));
   put(out, "m", vnum(dm));
   put(out, "vcov", vmat(v, 2, 2));
   return true;

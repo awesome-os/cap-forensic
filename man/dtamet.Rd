@@ -22,10 +22,11 @@ to 50. Default \code{11}.}
 \value{
 A list: \code{se} and \code{sp}, each a named vector \code{est}, \code{lo}, \code{hi},
 \code{sterr} (the standard error of the logit for \code{"ml"}, of the proportion
-for \code{"np"}); \code{lrpos}, \code{lrneg}; \code{m}. For \code{"ml"} also \code{coef} (named
-\code{muA}, \code{muB}, \code{sA2}, \code{sB2}, \code{rho}), \code{vcov} (of \code{muA}, \code{muB}), \code{loglik},
-\code{conv} (\code{TRUE} when BFGS reported convergence); for \code{"np"} \code{vcov},
-\eqn{\hat V / m}{V^ / m}.
+for \code{"np"}); \code{lrpos}, \code{lrneg} and their bounds \code{lrposlo}, \code{lrposhi},
+\code{lrneglo}, \code{lrneghi} (\code{NA} where there is no finite interval); \code{m}. For
+\code{"ml"} also \code{coef} (named \code{muA}, \code{muB}, \code{sA2}, \code{sB2}, \code{rho}), \code{vcov} (of
+\code{muA}, \code{muB}), \code{loglik}, \code{conv} (\code{TRUE} when BFGS reported convergence);
+for \code{"np"} \code{vcov}, \eqn{\hat V / m}{V^ / m}.
 
 Errors: counts that are not whole numbers at least 0 or of different
 lengths; a study with no positive or no negative cases; fewer than 3
@@ -83,7 +84,20 @@ study-level values (not their means), with Wald intervals
 \mathrm{se})}{expit(mu^ +/- qnorm((1 + level) / 2) se)}. The likelihood
 ratios are \eqn{\mathrm{LR}^+ = \mathrm{Se} / (1 - \mathrm{Sp})}{LR+ =
 Se / (1 - Sp)} and \eqn{\mathrm{LR}^- = (1 - \mathrm{Se}) /
-\mathrm{Sp}}{LR- = (1 - Se) / Sp} at the summary point (no interval).
+\mathrm{Sp}}{LR- = (1 - Se) / Sp} at the summary point, each with an interval
+by the delta method on the log scale: the bounds are the ratio times and
+divided by
+\code{exp(z * v)}, where \code{v} is the standard error of the ratio's logarithm,
+computed from the gradient \code{g} of the logarithm and the covariance \code{V} as
+\verb{sqrt(g' V g)}. The gradient is taken on the scale the covariance is held in,
+which differs between the two fits here: the logit scale for \code{"ml"}, the
+probability scale for \code{"np"}. A ratio whose sensitivity or specificity sits
+at the edge of the unit interval has no finite interval, and its bounds are
+\code{NA}. With few studies these intervals are too short: where sensitivity and
+specificity differed between studies (standard deviation 0.4 on the logit
+scale), intervals at 0.95 held the true ratio in 0.89 to 0.93 of simulated
+analyses of 5 studies and 0.91 to 0.93 of 10 for \code{"ml"}, and in 0.86 and 0.88
+for \code{"np"}, which assumes that studies do not differ (dev/dtcov.R).
 The composite likelihood of Chen et al. (eq. 21.9-21.10), covariates,
 prediction regions and summary ROC curves are not provided.
 }

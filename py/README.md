@@ -20,7 +20,7 @@ Documentation, guides and every function: <https://crimlab.dev/>.
 
 Statistical Toolkit for Criminology and Sociolegal Research: the Python package binds the same
 compiled kernels as the R package crimlab (`../src`), with the same
-function names (but four in R only), the same argument names and the
+function names (but ten in R only), the same argument names and the
 same results. Every number in the parity tests (`tests/data/ref.json`, written by
 `dev/pyref.R` from the R package) is bit-for-bit what R returns; the
 functions that reach the kernels through `clab_jrun()`, the JSON entry of

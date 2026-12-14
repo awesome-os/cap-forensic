@@ -730,8 +730,9 @@ License, version 3 or later; see `COPYING`. The SPDX identifier is
 
 `py/` holds a Python package, also named crimlab, that compiles the same
 kernels from `src/` and gives the same functions, argument names and
-results, but for four functions that are in R only: `frmdl()`, `lrmdl()`,
-`gaopt()` and `rfimp()`. Its tests check every number against the R
+results, but for functions that are in R only: `frmdl()`, `lrmdl()`,
+`gaopt()`, `rfimp()`, `ingcsv()`, `ingjdx()` and those that seal a case folder
+(`custkey()` and its page). Its tests check every number against the R
 package. It has no runtime dependencies. Install it with `pip install
 crimlab`, or from a clone with `pip install ./py`; see `py/README.md` for
 how inputs are matched by name and the few differences from R.

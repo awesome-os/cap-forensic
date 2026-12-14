@@ -35,7 +35,9 @@ gzip file; \code{NA} where the manifest does not say), \code{sha256} (character,
 checked) and \code{columns}, a list of character vectors of the column
 names. \code{odtab()} the table as a data frame, its columns character,
 integer or double as described above, in the file's order (or in the
-order of \code{cols}).
+order of \code{cols}). The table carries the record of what was read as the
+attribute \code{"prov"}: the address, size and SHA-256 of the file, the reader
+and its version, the columns and the rows (\code{\link[=custseal]{custseal()}} uses it).
 Without the internet, or when the publisher does not answer, a
 message saying why and an invisible \code{NULL} (no error).
 }

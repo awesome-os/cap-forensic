@@ -22,6 +22,10 @@ test_that("every exported function answers one valid call in its shape", {
   set.seed(21)
   sv_v <- matrix(rbinom(48, 1, plogis(outer(rnorm(8), rnorm(6), "*") * 3)), 8)
   sv_v[2, 3] <- NA
+  # a JCAMP-DX spectrum, for the call that reads one
+  jx_f <- tempfile(fileext = ".jdx")
+  writeLines(c("##TITLE= t", "##FIRSTX= 1", "##LASTX= 2", "##NPOINTS= 2",
+               "##XYDATA= (X++(Y..Y))", "1 5", "2 6", "##END="), jx_f)
   sv_d <- as.matrix(dist(cbind(c(0, 1, 3, 4, 2), c(0, 2, 1, 3, 4))))
   sv_z <- rbind(c(1, 3, 5, 6), c(2, 3, 4, 7), c(1, 2, 6, 6), c(3, 4, 5, 7),
     c(2, 4, 4, 6), c(1, 3, 6, 7))
@@ -2645,7 +2649,8 @@ test_that("every exported function answers one valid call in its shape", {
     list(
       quote(dtamet(tp = c(10, 0, 5), fn = c(0, 6, 2), tn = c(20,
         15, 9), fp = c(1, 0, 3), method = "np", level = 0.9)),
-      c("se", "sp", "lrpos", "lrneg", "m", "vcov")
+      c("se", "sp", "lrpos", "lrneg", "lrposlo", "lrposhi", "lrneglo",
+        "lrneghi", "m", "vcov")
     ),
     list(
       quote(gelbd(y = c(1, 0, 1, 1, 0, 1, 1, 1, 0, 1), grp = c(0,
@@ -11121,10 +11126,17 @@ test_that("every exported function answers one valid call in its shape", {
         " y=\"56\" text-anchor=\"middle\" font-size=\"10\">Rate</",
         "text></svg>"))),
       NULL
-    )
+    ),
+    list(quote(ingcsv(test_path("fixtures", "prov", "basic.csv"))),
+         c("id", "score")),
+    list(quote(ingjdx(jx_f)), c("x", "y"))
   )
   fns <- vapply(calls, function(x) as.character(x[[1L]][[1L]]), "")
-  expect_setequal(unique(fns), setdiff(getNamespaceExports("crimlab"), spx))
+  expect_setequal(unique(fns), setdiff(
+    getNamespaceExports("crimlab"),
+    # these need a sealing package (test-custody.R)
+    c(spx, "custkey", "custseal", "custchk", "custrep")
+  ))
   for (k in seq_along(calls)) {
     # the smallest valid calls may stop short of convergence (warned)
     expect_named(suppressWarnings(eval(calls[[k]][[1L]])), calls[[k]][[2L]],

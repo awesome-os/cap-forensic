@@ -5,3 +5,4 @@ cli/*.inc linguist-language=C++
 # the exposure files of the vrfpol() cases: their bytes (a byte-order
 # mark, CRLF) are part of the case
 cli/vp/** -text
+tests/testthat/fixtures/prov/*.csv -text

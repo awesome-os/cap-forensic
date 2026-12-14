@@ -67,8 +67,11 @@ Imports:
     stats
 Suggests:
     knitr,
+    noqtis (>= 0.3.0),
     rmarkdown,
+    rmoriebricklayer (>= 1.1.0),
     testthat (>= 3.1.5)
+Additional_repositories: https://rootcoder007.r-universe.dev
 VignetteBuilder: knitr
 SystemRequirements: C++17
 Config/testthat/edition: 3

@@ -265,8 +265,9 @@ test_that("odtab() gives the values the file holds", {
     expect_identical(x$neg, c(-0.25, -1, 0))
     expect_identical(x$miss, rep(NA_character_, 3))
     expect_identical(x$txt, c(NA, "a", "b"))
-    expect_identical(odtab("db1/t1", cols = c("n", "id")),
-                     x[c("n", "id")])
+    y <- odtab("db1/t1", cols = c("n", "id"))
+    attr(y, "prov") <- NULL
+    expect_identical(y, x[c("n", "id")])
   })
   d <- odone(c("w,v", "1,3000000000", "2,1.0", "3,2.5e2"))
   odrun(d, {
@@ -484,4 +485,20 @@ test_that("a download that fails gives a message and NULL, not an error", {
   expect_match(m, "^otpyr: ")
   # a refusal of the arguments is still an error
   expect_error(odls(base = "ftp://x"), "^odls: `base`")
+})
+
+test_that("a loaded table carries the record of what was read", {
+  d <- odfix()
+  odrun(d, {
+    x <- odtab("db1/t1")
+    p <- attr(x, "prov")
+    served <- file.path(d, "db1", "t1.csv.gz")
+    expect_identical(p$sha256, .odhash(served, "odtab"))
+    expect_identical(p$bytes, as.integer(file.size(served)))
+    expect_match(p$source_uri, "/db1/t1.csv.gz$")
+    expect_identical(p$rows, 2L)
+    expect_identical(p$columns, c("Case_ID", "offence type", "year"))
+    # from the cache the same table and the same record
+    expect_identical(odtab("db1/t1"), x)
+  })
 })

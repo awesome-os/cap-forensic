@@ -48,7 +48,20 @@
 #' \mathrm{se})}{expit(mu^ +/- qnorm((1 + level) / 2) se)}. The likelihood
 #' ratios are \eqn{\mathrm{LR}^+ = \mathrm{Se} / (1 - \mathrm{Sp})}{LR+ =
 #' Se / (1 - Sp)} and \eqn{\mathrm{LR}^- = (1 - \mathrm{Se}) /
-#' \mathrm{Sp}}{LR- = (1 - Se) / Sp} at the summary point (no interval).
+#' \mathrm{Sp}}{LR- = (1 - Se) / Sp} at the summary point, each with an interval
+#' by the delta method on the log scale: the bounds are the ratio times and
+#' divided by
+#' `exp(z * v)`, where `v` is the standard error of the ratio's logarithm,
+#' computed from the gradient `g` of the logarithm and the covariance `V` as
+#' `sqrt(g' V g)`. The gradient is taken on the scale the covariance is held in,
+#' which differs between the two fits here: the logit scale for `"ml"`, the
+#' probability scale for `"np"`. A ratio whose sensitivity or specificity sits
+#' at the edge of the unit interval has no finite interval, and its bounds are
+#' `NA`. With few studies these intervals are too short: where sensitivity and
+#' specificity differed between studies (standard deviation 0.4 on the logit
+#' scale), intervals at 0.95 held the true ratio in 0.89 to 0.93 of simulated
+#' analyses of 5 studies and 0.91 to 0.93 of 10 for `"ml"`, and in 0.86 and 0.88
+#' for `"np"`, which assumes that studies do not differ (dev/dtcov.R).
 #' The composite likelihood of Chen et al. (eq. 21.9-21.10), covariates,
 #' prediction regions and summary ROC curves are not provided.
 #'
@@ -79,10 +92,11 @@
 #'   to 50. Default `11`.
 #' @return A list: `se` and `sp`, each a named vector `est`, `lo`, `hi`,
 #'   `sterr` (the standard error of the logit for `"ml"`, of the proportion
-#'   for `"np"`); `lrpos`, `lrneg`; `m`. For `"ml"` also `coef` (named
-#'   `muA`, `muB`, `sA2`, `sB2`, `rho`), `vcov` (of `muA`, `muB`), `loglik`,
-#'   `conv` (`TRUE` when BFGS reported convergence); for `"np"` `vcov`,
-#'   \eqn{\hat V / m}{V^ / m}.
+#'   for `"np"`); `lrpos`, `lrneg` and their bounds `lrposlo`, `lrposhi`,
+#'   `lrneglo`, `lrneghi` (`NA` where there is no finite interval); `m`. For
+#'   `"ml"` also `coef` (named `muA`, `muB`, `sA2`, `sB2`, `rho`), `vcov` (of
+#'   `muA`, `muB`), `loglik`, `conv` (`TRUE` when BFGS reported convergence);
+#'   for `"np"` `vcov`, \eqn{\hat V / m}{V^ / m}.
 #'
 #'   Errors: counts that are not whole numbers at least 0 or of different
 #'   lengths; a study with no positive or no negative cases; fewer than 3
@@ -152,6 +166,45 @@ dtamet <- function(tp, fn, tn, fp, method = c("ml", "np"), level = 0.95,
   .dtml(d$tp, n1, d$tn, n0, level, nq)
 }
 
+#' The interval of a likelihood ratio, by the delta method on the log scale
+#'
+#' A ratio is positive and skewed, so its interval is built where it behaves:
+#' `log(LR) +/- z * sqrt(g' V g)`, with `g` the gradient of `log(LR)` taken on
+#' the scale the covariance is held in. The two fits differ there: `.dtml` holds
+#' its covariance on the logit scale (`muA`, `muB`) and `.dtnp` on the
+#' probability scale (`se`, `sp`), so the gradient is formed to suit each rather
+#' than one being used for both.
+#'
+#' With `se` and `sp` on the probability scale the gradients are
+#' `(1/se, 1/(1-sp))` for `LR+` and `(-1/(1-se), -1/sp)` for `LR-`; on the logit
+#' scale they are `(1-se, sp)` and `(-se, -(1-sp))`, the chain rule
+#' through `plogis`.
+#'
+#' A ratio with `se` or `sp` at the edge of the unit interval has no finite
+#' interval, and one whose covariance is missing or not positive definite has
+#' none either. Both come back `NA` rather than `Inf`: an unprintable bound in a
+#' report is worse than an admitted gap.
+#'
+#' @return A 2 by 2 matrix: a row per ratio, `lo` and `hi`.
+#' @noRd
+.dtlr <- function(se, sp, vc, z, logit) {
+  na <- matrix(NA_real_, 2L, 2L, dimnames = list(c("pos", "neg"),
+                                                 c("lo", "hi")))
+  if (!all(is.finite(vc)) || se <= 0 || se >= 1 || sp <= 0 || sp >= 1) {
+    return(na)
+  }
+  # on the logit scale, d plogis/d mu = p(1-p), so the chain rule gives
+  # (1 - se, sp) for LR+ and (-se, -(1 - sp)) for LR-
+  gpos <- if (logit) c(1 - se, sp) else c(1 / se, 1 / (1 - sp))
+  gneg <- if (logit) c(-se, -(1 - sp)) else c(-1 / (1 - se), -1 / sp)
+  band <- function(g, est) {
+    v <- as.numeric(crossprod(g, vc %*% g))
+    if (!is.finite(v) || v <= 0) return(c(NA_real_, NA_real_))
+    c(exp(log(est) - z * sqrt(v)), exp(log(est) + z * sqrt(v)))
+  }
+  rbind(band(gpos, se / (1 - sp)), band(gneg, (1 - se) / sp))
+}
+
 #' Zapf et al.'s nonparametric estimator and its sandwich covariance.
 #' @noRd
 .dtnp <- function(tp, n1, tn, n0, level) {
@@ -170,8 +223,11 @@ dtamet <- function(tp, fn, tn, fp, method = c("ml", "np"), level = 0.95,
     c(est = p, lo = max(0, p - z * s), hi = min(1, p + z * s), sterr = s)
   }
   dimnames(vc) <- list(c("se", "sp"), c("se", "sp"))
+  lr <- .dtlr(se, sp, vc, z, logit = FALSE)
   list(se = ci(se, sqrt(vc[1L, 1L])), sp = ci(sp, sqrt(vc[2L, 2L])),
-       lrpos = se / (1 - sp), lrneg = (1 - se) / sp, m = m, vcov = vc)
+       lrpos = se / (1 - sp), lrneg = (1 - se) / sp,
+       lrposlo = lr[1L, 1L], lrposhi = lr[1L, 2L],
+       lrneglo = lr[2L, 1L], lrneghi = lr[2L, 2L], m = m, vcov = vc)
 }
 
 #' Gauss-Hermite nodes and weights for weight exp(-x^2) (Golub-Welsch).
@@ -270,8 +326,11 @@ dtamet <- function(tp, fn, tn, fp, method = c("ml", "np"), level = 0.95,
   }
   se <- stats::plogis(th[1L])
   sp <- stats::plogis(th[2L])
+  lr <- .dtlr(se, sp, vc, z, logit = TRUE)
   list(se = ci(th[1L], sqrt(vc[1L, 1L])), sp = ci(th[2L], sqrt(vc[2L, 2L])),
-       lrpos = se / (1 - sp), lrneg = (1 - se) / sp, m = length(tp),
+       lrpos = se / (1 - sp), lrneg = (1 - se) / sp,
+       lrposlo = lr[1L, 1L], lrposhi = lr[1L, 2L],
+       lrneglo = lr[2L, 1L], lrneghi = lr[2L, 2L], m = length(tp),
        coef = c(muA = th[1L], muB = th[2L], sA2 = exp(2 * th[3L]),
                 sB2 = exp(2 * th[4L]), rho = tanh(th[5L])),
        vcov = vc, loglik = -o$value, conv = o$convergence == 0L)

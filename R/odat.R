@@ -133,7 +133,9 @@
 #'   checked) and `columns`, a list of character vectors of the column
 #'   names. `odtab()` the table as a data frame, its columns character,
 #'   integer or double as described above, in the file's order (or in the
-#'   order of `cols`).
+#'   order of `cols`). The table carries the record of what was read as the
+#'   attribute `"prov"`: the address, size and SHA-256 of the file, the reader
+#'   and its version, the columns and the rows ([custseal()] uses it).
 #'   Without the internet, or when the publisher does not answer, a
 #'   message saying why and an invisible `NULL` (no error).
 #' @references
@@ -202,8 +204,17 @@ odtab <- function(
     if (is.null(b) || .odsum(b) != want) {
       b <- .odfetch(d, want, base, dir, path, fn)
     }
-    .odread(b, cols, d, fn)
+    o <- .odread(b, cols, d, fn)
+    # beside the table, not in it: the record is no column
+    attr(o, "prov") <- .prov(.odurl(d, base), b, o)
+    o
   })
+}
+
+#' The address of a table's file
+#' @noRd
+.odurl <- function(d, base) {
+  sprintf("%s/%s/%s.csv.gz", base, d[["db"]], d[["table"]])
 }
 
 #' @rdname odtab
@@ -473,7 +484,7 @@ odls <- function(
   }
   tmp <- file.path(pd, "part")
   key <- d[["key"]]
-  url <- sprintf("%s/%s/%s.csv.gz", base, d[["db"]], d[["table"]])
+  url <- .odurl(d, base)
   .odget(url, tmp, 600, sprintf("`%s`", key), fn,
          size = .odfld(list(d), "bytes_gz", NA_real_))
   b <- .odraw(tmp, fn)
