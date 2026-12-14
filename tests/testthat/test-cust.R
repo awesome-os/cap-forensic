@@ -151,12 +151,13 @@ for (tool in names(.custools)) {
       }
       record(a, b)
       record(b, a)
-      calls <- 0L
+      calls <- new.env(parent = emptyenv())
+      calls$n <- 0L
       # Only the cryptographic verdict is stubbed: ordinary sealing cannot make
       # two seal hashes depend on each other, but the graph walk must terminate.
       local_mocked_bindings(.custverify = function(...) {
-        calls <<- calls + 1L
-        if (calls > 8L) stop("recursion limit")
+        calls$n <- calls$n + 1L
+        if (calls$n > 8L) stop("recursion limit")
         list(ok = TRUE,
              rows = data.frame(check = "test", ok = TRUE, detail = ""))
       })
@@ -164,7 +165,7 @@ for (tool in names(.custools)) {
       expect_false(attr(r, "ok"))
       expect_match(paste(r$detail, collapse = " "), "custody cycle",
                    fixed = TRUE)
-      expect_identical(calls, 2L)
+      expect_identical(calls$n, 2L)
     })
 
     test_that(paste(tool, "has its check written as a page"), {
@@ -426,12 +427,13 @@ test_that("a custody hash refuses a FIFO without opening it", {
   dir.create(d)
   fifo <- file.path(d, "input.fifo")
   expect_identical(system2("mkfifo", fifo), 0L)
-  opened <- FALSE
+  state <- new.env(parent = emptyenv())
+  state$opened <- FALSE
   local_mocked_bindings(.odhash = function(...) {
-    opened <<- TRUE
+    state$opened <- TRUE
     stop("the FIFO reader was called")
   })
   expect_identical(.custhash(fifo, "custchk"), NA_character_)
-  expect_false(opened)
+  expect_false(state$opened)
   expect_identical(list.files(d), "input.fifo")
 })

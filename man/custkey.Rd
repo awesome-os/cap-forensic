@@ -29,8 +29,8 @@ read (the attribute \code{"prov"}).}
 
 \item{inputs}{\code{NULL}, or the paths of the sealed folders this one was made
 from. For \code{custchk()}, the current locations of every folder in the
-lineage. Each is matched to a record by basename and seal hash; one that
-is not given is reported as not checked, which fails the check.}
+lineage. Each is matched to a record by basename and seal hash; one
+that is not given is reported as not checked, which fails the check.}
 
 \item{pub}{the public key the seal must be by: \code{key$pub}, or the key. It
 is given to the verifier separately from the folder.}
@@ -74,6 +74,24 @@ the key signed. A seal carries no proof of time; both packages support
 timestamps from an external authority. Custody of physical items is outside
 its scope. The HTML report is informational only: it is not itself signed or
 authenticated unless separately protected.
+}
+\examples{
+\dontshow{if (isTRUE(getOption("crimlab.examples"))) withAutoprint(\{ # examplesIf}
+if (requireNamespace("rmoriebricklayer", quietly = TRUE)) {
+d <- tempfile("case")
+dir.create(d)
+f <- file.path(d, "scores.csv")
+writeLines(c("id,score", "1,0.5", "2,0.7"), f)
+x <- ingcsv(f)
+k <- custkey()
+custseal(d, k, tables = list(x))
+attr(custchk(d, k$pub), "ok")
+# a changed file fails the check
+writeLines(c("id,score", "1,0.5", "2,0.9"), f)
+r <- custchk(d, k$pub)
+r[!r$ok, ]
+}
+\dontshow{\}) # examplesIf}
 }
 \references{
 National Institute of Standards and Technology (2024).
