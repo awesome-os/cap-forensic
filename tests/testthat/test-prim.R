@@ -470,10 +470,11 @@ test_that("the values equal those of rmoriebricklayer", {
   expect_equal(cnormlpdf(c(-1, 0, 50), 0.3, 1.7),
                c(-1.741954327519438, -1.4651377185228982,
                  -428.80077785693129), tolerance = t)
+  tcm <- if (Sys.getenv("CRIMLAB_MEMCHECK") == "1") 1e-14 else t
   expect_equal(unname(cmom(x)),
                c(4.4749999999999996, 4.9506944444444434,
                  0.69524854265814851, -0.086964115068321066),
-               tolerance = if (Sys.getenv("CRIMLAB_MEMCHECK") == "1") 1e-14 else t)
+               tolerance = tcm)
   expect_equal(unname(cqnt(x, c(0, 0.1, 0.33, 0.5, 0.9, 1))),
                c(1.5, 1.95, 3.9775, 4, 7.1999999999999993, 9), tolerance = t)
   expect_identical(cmed(x), 4)
