@@ -38,7 +38,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq tk-dev xvfb
           Xvfb :99 -screen 0 1024x768x24 > /dev/null 2>&1 &
           echo "DISPLAY=:99" >> "$GITHUB_ENV"
-      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@273b38e20fe6f457dbaf715331a307b8b68ada2c
+      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@b384de1db2ba349173c43dfdf5d19c13a8b9e93b
         with:
           r-version: release
           use-public-rspm: true

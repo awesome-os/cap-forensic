@@ -161,7 +161,7 @@ jobs:
             sleep 30
           done
           brew list --versions qpdf pkgconfig checkbashisms ghostscript
-      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@273b38e20fe6f457dbaf715331a307b8b68ada2c
+      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@b384de1db2ba349173c43dfdf5d19c13a8b9e93b
         with:
           r-version: ${{ matrix.r }}
           install-r: ${{ matrix.os != 'macos-15-intel' }}
