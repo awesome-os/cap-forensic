@@ -128,7 +128,7 @@ jobs:
           test "$(command -v qpdf)" = "$tools/qpdf/bin/qpdf"
           test -x /opt/gfortran/bin/gfortran
           # shellcheck disable=SC2016
-          Rscript -e 'stopifnot(as.character(getRversion()) == "4.6.2", R.version$arch == "x86_64", normalizePath(R.home()) == "/Library/Frameworks/R.framework/Resources"); cat(R.version.string, "\n"); cat(R.home(), "\n")'
+          Rscript -e 'stopifnot(as.character(getRversion()) == "4.6.2", R.version$arch == "x86_64", normalizePath(R.home()) == "/Library/Frameworks/R.framework/Versions/4.6-x86_64/Resources"); cat(R.version.string, "\n"); cat(R.home(), "\n")'
           qpdf --version
           test "$(gs --version)" = "10.08.1"
           gs --version
