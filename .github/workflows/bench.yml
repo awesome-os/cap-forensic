@@ -47,6 +47,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         timeout-minutes: 25
         with:
+          install-pandoc: false
           extra-packages: >-
             any::bench, any::comparison, any::Familias, any::forrel,
             any::pedtools, any::paramlink, any::relSim,
