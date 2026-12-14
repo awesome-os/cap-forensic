@@ -2,19 +2,6 @@
 # that of odtab() (src/csvrd.cpp, through C_clab_r_csv), which also inflates
 # gzip. The bytes are read once: those hashed are those parsed.
 
-#' The bytes of one file, read once: what is hashed is what is parsed
-#' @noRd
-.ingraw <- function(path, fn) {
-  if (!is.character(path) || length(path) != 1L || is.na(path) ||
-        !nzchar(path)) {
-    .ckstop(fn, "`path` must be one file")
-  }
-  if (!file.exists(path) || dir.exists(path)) {
-    .ckstop(fn, "%s is not a file that exists", path)
-  }
-  .odraw(path, fn)
-}
-
 #' Read a delimited table from a file, with its record
 #'
 #' `ingcsv()` reads a delimited table (comma separated, RFC 4180, or gzip of
@@ -57,4 +44,17 @@ ingcsv <- function(path, cols = NULL) {
                  row.names = .set_row_names(nr))
   attr(d, "prov") <- .prov(path, b, d)
   d
+}
+
+#' The bytes of one file, read once: what is hashed is what is parsed
+#' @noRd
+.ingraw <- function(path, fn) {
+  if (!is.character(path) || length(path) != 1L || is.na(path) ||
+        !nzchar(path)) {
+    .ckstop(fn, "`path` must be one file")
+  }
+  if (!file.exists(path) || dir.exists(path)) {
+    .ckstop(fn, "%s is not a file that exists", path)
+  }
+  .odraw(path, fn)
 }

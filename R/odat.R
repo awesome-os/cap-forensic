@@ -213,12 +213,6 @@ odtab <- function(
   })
 }
 
-#' The address of a table's file
-#' @noRd
-.odurl <- function(d, base) {
-  sprintf("%s/%s/%s.csv.gz", base, d[["db"]], d[["table"]])
-}
-
 #' @rdname odtab
 #' @export
 odls <- function(
@@ -238,6 +232,12 @@ odls <- function(
     out$columns <- lapply(ds, function(d) as.character(unlist(d[["columns"]])))
     out
   })
+}
+
+#' The address of a table's file
+#' @noRd
+.odurl <- function(d, base) {
+  sprintf("%s/%s/%s.csv.gz", base, d[["db"]], d[["table"]])
 }
 
 #' The manifest's entry for one table key and its SHA-256, refused when
