@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup-r-retry
+      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@273b38e20fe6f457dbaf715331a307b8b68ada2c
         with:
           r-version: release
           use-public-rspm: true

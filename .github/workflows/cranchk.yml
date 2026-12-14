@@ -23,7 +23,7 @@ jobs:
       - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
           pandoc-version: "3.6.4"
-      - uses: ./.github/actions/setup-r-retry
+      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@273b38e20fe6f457dbaf715331a307b8b68ada2c
         with:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
@@ -66,7 +66,7 @@ jobs:
         run: tar -xzf crimlab_*.tar.gz crimlab/DESCRIPTION && cp crimlab/DESCRIPTION .
       - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
       - uses: r-lib/actions/setup-tinytex@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
-      - uses: ./.github/actions/setup-r-retry
+      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@273b38e20fe6f457dbaf715331a307b8b68ada2c
         with:
           r-version: ${{ matrix.r }}
           use-public-rspm: true

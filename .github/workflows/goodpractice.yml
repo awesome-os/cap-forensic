@@ -39,7 +39,7 @@ jobs:
           sudo mkswap /swapfile2
           sudo swapon /swapfile2
           free -h
-      - uses: ./.github/actions/setup-r-retry
+      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@273b38e20fe6f457dbaf715331a307b8b68ada2c
         with:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
