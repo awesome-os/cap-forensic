@@ -1,0 +1,5 @@
+##TITLE= malformed peak count
+##NPOINTS= many
+##PEAK TABLE= (XY..XY)
+1 2
+##END=

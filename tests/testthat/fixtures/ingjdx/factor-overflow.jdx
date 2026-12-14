@@ -1,0 +1,8 @@
+##TITLE= overflowing factor product
+##FIRSTX= 1
+##LASTX= 1
+##NPOINTS= 1
+##YFACTOR= 10
+##XYDATA= (X++(Y..Y))
+1 1E+308
+##END=

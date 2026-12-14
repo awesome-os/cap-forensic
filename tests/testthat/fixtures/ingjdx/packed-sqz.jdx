@@ -1,0 +1,8 @@
+##TITLE= fixed SQZ spectrum
+##FIRSTX= 10
+##LASTX= 18
+##NPOINTS= 9
+##XYDATA= (X++(Y..Y))
+10A0A1A3A3A3
+15A2A2A2A6
+##END=

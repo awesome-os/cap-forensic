@@ -33,13 +33,24 @@ for (f in fs) {
   } else {
     a <- as.matrix(d)
     b <- as.matrix(q[[1L]])
-    top <- apply(abs(a), 2L, max, na.rm = TRUE)
-    ok <- identical(dim(a), dim(b)) &&
-      all(abs(a - b) <= rep(1e-6 * top, each = nrow(a)), na.rm = TRUE)
+    ok <- FALSE
+    if (identical(dim(a), dim(b)) &&
+        identical(as.vector(is.na(a)), as.vector(is.na(b))) &&
+        !any(is.infinite(a)) && !any(is.infinite(b)) && any(!is.na(a))) {
+      use <- !is.na(a)
+      top <- vapply(seq_len(ncol(a)), function(j) {
+        z <- abs(a[, j])
+        if (any(!is.na(z))) max(z, na.rm = TRUE) else 0
+      }, numeric(1))
+      ok <- all(abs(a - b)[use] <= rep(1e-6 * top, each = nrow(a))[use])
+    }
     if (ok) "same" else "differ"
   }
   if (how == "differ") cat("differs ", f, "\n", sep = "")
   tally[how] <- tally[how] + 1
 }
 print(tally)
-quit(status = as.integer(tally[["differ"]] > 0))
+if (tally[["same"]] == 0 && tally[["differ"]] == 0) {
+  cat("no genuine comparisons\n")
+}
+quit(status = as.integer(tally[["differ"]] > 0 || tally[["same"]] == 0))

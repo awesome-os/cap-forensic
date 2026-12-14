@@ -40,7 +40,7 @@
 #' The value of tokens: the letter of SQZ, DIF and DUP forms is the first
 #' digit, with its sign
 #' @noRd
-.jdxval <- function(t) {
+.jdxval <- function(t, what, fn) {
   t <- sub("^@", "0", sub("^%", "0", t))
   a <- substr(t, 1L, 1L)
   up <- a %in% c(LETTERS[1:18])
@@ -51,7 +51,22 @@
   r <- substring(t, 2L)
   z <- ifelse(up | dp, paste0(d, r), ifelse(lo, paste0("-", d, r), t))
   z[t == "?"] <- NA
-  as.numeric(z)
+  v <- suppressWarnings(as.numeric(z))
+  if (any(is.nan(v) | is.infinite(v))) {
+    .ckstop(fn, "%s: a number in its data is not finite", what)
+  }
+  v
+}
+
+# The place value of the last digit printed in each numeric token
+# @noRd
+.jdxres <- function(t) {
+  e <- rep(0, length(t))
+  has <- grepl("[Ee][+-][0-9]+$", t)
+  e[has] <- as.integer(sub("^.*[Ee]([+-][0-9]+)$", "\\1", t[has]))
+  t <- sub("[Ee][+-][0-9]+$", "", t)
+  f <- ifelse(grepl(".", t, fixed = TRUE), nchar(sub("^.*\\.", "", t)), 0L)
+  10^(e - f)
 }
 
 #' The ordinates of an (X++(Y..Y)) table and, for each line, its abscissa and
@@ -76,8 +91,9 @@
   if (any(kind[first] != "abs" | t[first] == "?")) {
     .ckstop(fn, "%s: a line of its data does not begin with an abscissa", what)
   }
-  v <- .jdxval(t)
+  v <- .jdxval(t, what, fn)
   lx <- v[first]
+  lr <- .jdxres(t[first])
   ll <- l[first]
   t <- t[!first]
   l <- l[!first]
@@ -110,6 +126,9 @@
   } else {
     y <- v
   }
+  if (any(is.nan(y) | is.infinite(y))) {
+    .ckstop(fn, "%s: a decoded ordinate is not finite", what)
+  }
   # after a line that ends in DIF form the first ordinate is the check value
   n <- length(y)
   chk <- which(lead & c(FALSE, kind[-n] == "dif"))
@@ -125,7 +144,7 @@
   }
   keep <- !(seq_len(n) %in% chk)
   at <- cumsum(keep)[lead]
-  list(y = y[keep], lx = lx[ll %in% l], at = at)
+  list(y = y[keep], lx = lx[ll %in% l], lr = lr[ll %in% l], at = at)
 }
 
 #' The pairs of an (XY..XY) table
@@ -139,7 +158,7 @@
   if (length(t) %% 2L) {
     .ckstop(fn, "%s: its pairs hold an odd number of values", what)
   }
-  m <- matrix(.jdxval(t), 2L)
+  m <- matrix(.jdxval(t, what, fn), 2L)
   list(x = m[1L, ], y = m[2L, ])
 }
 
@@ -238,13 +257,31 @@
     r <- txt(c("XFACTOR", "YFACTOR")[j], "FACTOR", j)
     if (!nzchar(r)) return(1)
     r <- suppressWarnings(as.numeric(r))
-    if (is.na(r) || r == 0) .ckstop(fn, "%s: a factor is not a number", what)
+    if (!is.finite(r) || r == 0) {
+      .ckstop(fn, "%s: a factor is not a number", what)
+    }
     r
   }
   xf <- fac(1L)
   yf <- fac(2L)
-  np <- suppressWarnings(as.numeric(tab$lab[["NPOINTS"]]))
-  if (tab$page && !length(np)) np <- num("", "VARDIM", 2L)
+  nptext <- tab$lab[["NPOINTS"]]
+  np <- suppressWarnings(as.numeric(nptext))
+  if (length(nptext) && (length(np) != 1L || !is.finite(np) ||
+        np < 0 || np != floor(np))) {
+    .ckstop(fn, "%s: ##NPOINTS= is not a non-negative whole number", what)
+  }
+  vd <- NULL
+  if (tab$page) {
+    vd <- c(num("", "VARDIM", 1L), num("", "VARDIM", 2L))
+    if (any(!is.finite(vd)) || any(vd < 0 | vd != floor(vd))) {
+      .ckstop(fn, "%s: ##VAR_DIM= is not a non-negative whole number", what)
+    }
+    if (vd[1L] != vd[2L]) {
+      .ckstop(fn, "%s: ##VAR_DIM= must give the same X and ordinate dimensions",
+              what)
+    }
+    if (!length(np)) np <- vd[2L]
+  }
   np <- if (length(np) == 1L) np else NA_real_
   if (pairs) {
     d <- .jdxpair(tab$body, what, fn)
@@ -262,10 +299,15 @@
   if (!is.na(np) && np != n) {
     .ckstop(fn, "%s declares %s points and holds %d", what, format(np), n)
   }
+  if (tab$page && vd[2L] != n) {
+    .ckstop(fn, "%s: ##VAR_DIM= declares %s ordinates and holds %d", what,
+            format(vd[2L]), n)
+  }
   if (is.null(x)) {
     x0 <- num("FIRSTX", "FIRST", 1L)
     x1 <- num("LASTX", "LAST", 1L)
     dx <- suppressWarnings(as.numeric(tab$lab[["DELTAX"]]))
+    deltax <- dx
     # LASTX first: a rounded DELTAX drifts over thousands of points
     dx <- if (n > 1L && !is.na(x1)) (x1 - x0) / (n - 1) else dx
     if (n == 1L) dx <- 0
@@ -274,9 +316,17 @@
     }
     x <- x0 + (seq_len(n) - 1) * dx
     if (n > 1L && !is.na(x1)) x[n] <- x1
-    # a line's abscissa is rounded as printed: it must lie within two steps
+    # account for printed rounding, not a multiple of the abscissa step
+    tol <- 0.5 * d$lr * abs(xf) + 16 * .Machine$double.eps *
+      pmax(1, abs(d$lx * xf), abs(x[d$at]))
+    if (n > 1L && !is.na(x1) && length(deltax) == 1L && is.finite(deltax)) {
+      # printed line positions may accumulate rounded steps as well
+      drift <- (d$at - 1) * abs(deltax - dx)
+      roundoff <- (seq_along(d$at) - 1) * 0.5 * d$lr * abs(xf)
+      tol <- tol + drift + pmin(drift, roundoff)
+    }
     off <- abs(d$lx * xf - x[d$at])
-    bad <- off > 2 * abs(dx) + abs(xf) + 1e-4 * max(abs(x))
+    bad <- !is.finite(off) | off > tol
     if (any(bad)) {
       i <- which(bad)[1L]
       .ckstop(fn, paste("%s: a line of its data stands at %s, where",
@@ -284,6 +334,9 @@
               format(d$lx[i] * xf, digits = 10),
               format(x[d$at[i]], digits = 10))
     }
+  }
+  if (any(!is.finite(x)) || any(is.nan(y) | is.infinite(y))) {
+    .ckstop(fn, "%s: a scaled value is not finite", what)
   }
   y0 <- num("FIRSTY", "FIRST", 2L)
   if (!pairs && is.finite(y0) && !is.na(y[1L]) &&

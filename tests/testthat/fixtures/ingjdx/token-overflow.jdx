@@ -1,0 +1,7 @@
+##TITLE= overflowing token
+##FIRSTX= 1
+##LASTX= 1
+##NPOINTS= 1
+##XYDATA= (X++(Y..Y))
+1 1E+999
+##END=

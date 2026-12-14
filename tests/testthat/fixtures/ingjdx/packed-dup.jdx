@@ -1,0 +1,8 @@
+##TITLE= fixed DUP spectrum
+##FIRSTX= 10
+##LASTX= 18
+##NPOINTS= 9
+##XYDATA= (X++(Y..Y))
+10A0JK%T
+14A3A2%TM
+##END=

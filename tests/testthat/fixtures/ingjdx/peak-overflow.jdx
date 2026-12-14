@@ -1,0 +1,4 @@
+##TITLE= overflowing peak token
+##PEAK TABLE= (XY..XY)
+1 1E+999
+##END=

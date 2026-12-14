@@ -1,0 +1,8 @@
+##TITLE= infinite factor
+##FIRSTX= 1
+##LASTX= 1
+##NPOINTS= 1
+##YFACTOR= 1E+999
+##XYDATA= (X++(Y..Y))
+1 2
+##END=

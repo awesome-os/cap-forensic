@@ -1,0 +1,9 @@
+##TITLE= contradictory line abscissa
+##FIRSTX= 1
+##LASTX= 6
+##NPOINTS= 6
+##DELTAX= 1
+##XYDATA= (X++(Y..Y))
+1 10 20 30
+5 40 50 60
+##END=

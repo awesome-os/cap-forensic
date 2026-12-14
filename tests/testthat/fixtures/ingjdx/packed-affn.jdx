@@ -1,0 +1,8 @@
+##TITLE= fixed AFFN spectrum
+##FIRSTX= 10
+##LASTX= 18
+##NPOINTS= 9
+##XYDATA= (X++(Y..Y))
+10 10 11 13 13 13
+15 12 12 12 16
+##END=

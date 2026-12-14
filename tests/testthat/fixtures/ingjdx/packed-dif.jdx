@@ -1,0 +1,8 @@
+##TITLE= fixed DIF spectrum
+##FIRSTX= 10
+##LASTX= 18
+##NPOINTS= 9
+##XYDATA= (X++(Y..Y))
+10A0JK%%
+14A3A2%%M
+##END=

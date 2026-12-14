@@ -1,0 +1,6 @@
+##TITLE= reference comparison fixture
+##NPOINTS= 2
+##PEAK TABLE= (XY..XY)
+1 10
+2 20
+##END=

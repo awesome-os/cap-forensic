@@ -8,6 +8,8 @@ jx <- function(...) {
   f
 }
 
+jxfix <- function(name) test_path("fixtures", "ingjdx", name)
+
 # whole numbers as data lines of k ordinates in one of the forms
 jxenc <- function(y, x, form, k = 7L) {
   sqz <- function(v, up, lo, zero) {
@@ -73,6 +75,15 @@ test_that("the five forms of one spectrum are read as that spectrum", {
   expect_identical(p$columns, c("x", "y"))
 })
 
+test_that("fixed AFFN and packed fixtures agree across line boundaries", {
+  y <- c(10, 11, 13, 13, 13, 12, 12, 12, 16)
+  for (form in c("affn", "pac", "sqz", "dif", "dup")) {
+    d <- ingjdx(jxfix(paste0("packed-", form, ".jdx")))
+    expect_identical(d$x, as.numeric(10:18), info = form)
+    expect_identical(d$y, y, info = form)
+  }
+})
+
 test_that("the worked lines of the standard's forms are decoded by hand", {
   # J = +1, K = +2, %T = twice a difference of 0, A16 = 16 repeated as check
   d <- ingjdx(jx(jxhead(6, 1, 6), "##XYDATA= (X++(Y..Y))", "1A0JK%TL",
@@ -129,6 +140,15 @@ test_that("the abscissa is the file's, or the file is refused", {
   expect_identical(c(d$x, d$y), c(7, 3))
 })
 
+test_that("line abscissas agree to the precision printed", {
+  expect_error(ingjdx(jxfix("abscissa-bad.jdx")), "stands at 5")
+  expect_error(ingjdx(jxfix("abscissa-deltax-bad.jdx")), "stands at 5")
+  expect_error(ingjdx(jxfix("abscissa-decimal-bad.jdx")), "stands at 4.01")
+  d <- ingjdx(jxfix("abscissa-rounded.jdx"))
+  expect_equal(d$x, c(1.001, 2.002, 3.003, 4.004, 5.005, 6.006))
+  expect_identical(d$y, c(10, 20, 30, 40, 50, 60))
+})
+
 test_that("pairs are read under each of their labels and separators", {
   for (lab in c("##PEAK TABLE=", "##PEAKTABLE=", "##XYPOINTS=", "##XY_DATA=")) {
     d <- ingjdx(jx("##TITLE= t", "##XFACTOR= 2", "##NPOINTS= 3",
@@ -141,6 +161,10 @@ test_that("pairs are read under each of their labels and separators", {
   expect_error(ingjdx(jx(h, "1 2 3", "##END=")), "odd number")
   expect_error(ingjdx(jx(h, "1 A2", "##END=")), "not a number")
   expect_error(ingjdx(jx(h, "##END=")), "holds no data")
+})
+
+test_that("a declared NPOINTS is a valid count even for peak pairs", {
+  expect_error(ingjdx(jxfix("peak-npoints-bad.jdx")), "NPOINTS.*whole number")
 })
 
 test_that("several tables in a file are never mixed", {
@@ -185,11 +209,26 @@ test_that("the pages of an NTUPLES record keep their own variables", {
                "does not name R")
 })
 
+test_that("NTUPLES abscissa and ordinate dimensions agree", {
+  expect_error(ingjdx(jxfix("ntuples-vardim-bad.jdx")),
+               "VAR_DIM.*same|VAR_DIM.*equal")
+  d <- ingjdx(jxfix("ntuples-valid.jdx"))
+  expect_identical(d$x, c(2, 4, 6))
+  expect_identical(d$y, c(30, 60, 90))
+})
+
 test_that("a header that contradicts the data is told of", {
   h <- jxhead(3, 1, 3, "##FIRSTY= 0.19")
   f <- jx(h, "##XYDATA= (X++(Y..Y))", "1 -6 5 7", "##END=")
   expect_warning(d <- ingjdx(f), "FIRSTY= says 0.19 and the first ordinate")
   expect_identical(d$y, c(-6, 5, 7))
+})
+
+test_that("non-finite factors, tokens and decoded values are refused", {
+  for (f in c("factor-inf.jdx", "token-overflow.jdx", "peak-overflow.jdx",
+              "factor-overflow.jdx", "dif-overflow.jdx")) {
+    expect_error(ingjdx(jxfix(f)), "finite|factor is not a number", info = f)
+  }
 })
 
 test_that("what vendors write beside the standard is read", {
