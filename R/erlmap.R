@@ -69,9 +69,11 @@ erlmap <- function(lbar, ra, mu, tgt, np = 24, plen = 1, days = 2) {
   mu <- .cknum(mu, "mu", fn, scalar = FALSE, positive = TRUE)
   tgt <- .cknum(tgt, "tgt", fn, positive = TRUE, max = 1)
   if (tgt >= 1) .ckstop(fn, "`tgt` must be below 1")
-  np <- .cknum(np, "np", fn, min = 2, whole = TRUE)
+  np <- .cknum(np, "np", fn, min = 2, max = .Machine$integer.max,
+               whole = TRUE)
   plen <- .cknum(plen, "plen", fn, positive = TRUE)
-  days <- .cknum(days, "days", fn, min = 1, whole = TRUE)
+  days <- .cknum(days, "days", fn, min = 1, max = .Machine$integer.max,
+                 whole = TRUE)
   r <- .Call(C_clab_r_svk, "erlmap",
              list(lbar = lbar, ra = as.double(ra), mu = as.double(mu),
                   tgt = tgt, np = np, plen = plen, days = days))

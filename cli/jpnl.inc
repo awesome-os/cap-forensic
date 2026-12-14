@@ -102,13 +102,15 @@ inline bool pnlnms(const Val &o, std::vector<std::string> &s) {
 inline bool pnlcol(Ctx &c, const Ptab &d, const std::vector<std::string> &nm, bool ok = true) {
   if (!ok) return ckstop(c, "column names must be text");
   std::string miss;
+  bool any = false;
   std::vector<std::string> seen;
   for (const std::string &k : nm) {
     if (d.at(k) >= 0 || std::find(seen.begin(), seen.end(), k) != seen.end()) continue;
     seen.push_back(k);
+    any = true;
     miss += (miss.empty() ? "" : ", ") + k;
   }
-  if (!miss.empty()) return ckstop(c, "no column named %s", miss.c_str());
+  if (any) return ckstop(c, "no column named %s", miss.c_str());
   return true;
 }
 
@@ -612,13 +614,15 @@ inline bool ncvtype(Ctx &c, std::vector<double> &cd, bool &pers) {
 inline bool ncvtab(Ctx &c, const char *what, const std::vector<std::string> &nm, Ptab &d) {
   CK(pnldf(c, c[what], what, d));
   std::string miss;
+  bool any = false;
   std::vector<std::string> seen;
   for (const std::string &k : nm) {
     if (d.at(k) >= 0 || std::find(seen.begin(), seen.end(), k) != seen.end()) continue;
     seen.push_back(k);
+    any = true;
     miss += (miss.empty() ? "" : ", ") + k;
   }
-  if (!miss.empty()) return ckstop(c, "`%s` has no column %s", what, miss.c_str());
+  if (any) return ckstop(c, "`%s` has no column %s", what, miss.c_str());
   return true;
 }
 

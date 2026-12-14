@@ -3,8 +3,8 @@
 # Copyright 2026 Vansh Singh Ruhela (rootcoder007)
 # Builds the fuzz target fuzz/fjrun.cpp with libFuzzer, AddressSanitizer and
 # UndefinedBehaviorSanitizer (clang), and its seed corpus from the
-# command-line test table: one file per row, the function name on the
-# first line and its JSON arguments after it.
+# command-line test table and the saved regressions in fuzz/corpus: one file
+# per row, the function name on the first line and its JSON arguments after it.
 #   fuzz/build.sh <dir>
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -22,4 +22,5 @@ mv "$here/cli/libcrimlab.a" "$out/libcrimlab.a"
 awk -F'\t' -v d="$out/corpus" '
   NF >= 2 { f = sprintf("%s/%05d", d, NR); printf "%s\n%s", $1, $2 > f; close(f) }
 ' "$here/cli/test.tsv"
-echo "fuzz/build.sh: $out/fjrun, $(ls "$out/corpus" | wc -l) seeds"
+cp "$here"/fuzz/corpus/* "$out/corpus/"
+echo "fuzz/build.sh: $out/fjrun, $(find "$out/corpus" -maxdepth 1 -type f | wc -l) seeds"

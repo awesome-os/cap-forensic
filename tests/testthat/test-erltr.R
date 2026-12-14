@@ -64,6 +64,8 @@ test_that("erltr reliability, warnings, refusals and plot", {
   expect_warning(erltr(c(5, 5), 1, c = 2, nmax = 4), "nmax")
   expect_error(erltr(1, 0, 1), "mu")
   expect_error(erltr(1, 1, 1, tgt = 2), "tgt")
+  expect_error(erltr(c(7, 6, 6, 6), 1, 7, days = 1e78),
+               "`days` must be between 1 and 2147483647", fixed = TRUE)
   pdf(NULL)
   on.exit(grDevices::dev.off())
   expect_named(plot(e), c("t", "pd", "lq"))

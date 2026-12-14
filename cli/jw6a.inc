@@ -604,10 +604,10 @@ bool jackcl(Ctx &c, Val &out) {
 // The transient core of erltr(): period means of P(N >= s) and Lq on the
 // last of `days` repeats, the path of that day, the largest P(N = nmax).
 inline void trcore(const std::vector<double> &lam, double mu, const std::vector<double> &c, double plen,
-                   std::size_t days, std::size_t nmax, std::vector<double> &pd, std::vector<double> &lq,
+                   int days, std::size_t nmax, std::vector<double> &pd, std::vector<double> &lq,
                    double &big, std::vector<double> &pt, std::vector<double> &pp, std::vector<double> &pl) {
   erk::Tr o;
-  erk::erltr(lam, mu, c, plen, static_cast<int>(days), nmax, 0, o);
+  erk::erltr(lam, mu, c, plen, days, nmax, 0, o);
   pd = o.pd;
   lq = o.lq;
   big = o.big;
@@ -681,6 +681,8 @@ bool erltr(Ctx &c, Val &out) {
     tgt = d[0];
   }
   CK(one(c, "days", 2, false, days, 1, false, true));
+  if (days > INT_MAX) return c.fail("`days` must be between 1 and 2147483647.");
+  const int ndays = static_cast<int>(days);
   std::vector<double> cc(np);
   for (std::size_t j = 0; j < np; ++j) cc[j] = cv[j % cv.n()];
   const double ml = *std::max_element(lv.v.begin(), lv.v.end()), mc = *std::max_element(cc.begin(), cc.end());
@@ -696,7 +698,7 @@ bool erltr(Ctx &c, Val &out) {
   }
   std::vector<double> pd, lq, pt, pp, pl;
   double big;
-  trcore(lv.v, mu, cc, plen, static_cast<std::size_t>(days), static_cast<std::size_t>(nmax), pd, lq, big, pt, pp, pl);
+  trcore(lv.v, mu, cc, plen, ndays, static_cast<std::size_t>(nmax), pd, lq, big, pt, pp, pl);
   trout(c, lv.v, mu, cc, pd, lq, hast, tgt, big, pt, pp, pl, out);
   return true;
 }
@@ -714,8 +716,11 @@ bool erlmap(Ctx &c, Val &out) {
   }
   if (tgt >= 1) return ckstop(c, "`tgt` must be below 1");
   CK(one(c, "np", 24, false, np, 2, false, true));
+  if (np > INT_MAX) return c.fail("`np` must be between 2 and 2147483647.");
   CK(one(c, "plen", 1, false, plen, -HUGE_VAL, true));
   CK(one(c, "days", 2, false, days, 1, false, true));
+  if (days > INT_MAX) return c.fail("`days` must be between 1 and 2147483647.");
+  const int ndays = static_cast<int>(days);
   const std::size_t J = static_cast<std::size_t>(np);
   std::vector<double> sh(J);
   const double pi = 3.14159265358979323846;
@@ -740,7 +745,7 @@ bool erlmap(Ctx &c, Val &out) {
       const std::size_t nmax = static_cast<std::size_t>(mc + std::ceil(10 * std::sqrt(ml / mu)) + 60);
       std::vector<double> pd, lq, pt, pp, pl;
       double big;
-      trcore(lam, mu, s, plen, static_cast<std::size_t>(days), nmax, pd, lq, big, pt, pp, pl);
+      trcore(lam, mu, s, plen, ndays, nmax, pd, lq, big, pt, pp, pl);
       Val e;
       trout(c, lam, mu, s, pd, lq, true, tgt, big, pt, pp, pl, e);
       double nok = 0, mx = -HUGE_VAL;

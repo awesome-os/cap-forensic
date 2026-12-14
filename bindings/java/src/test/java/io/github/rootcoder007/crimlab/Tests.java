@@ -148,6 +148,10 @@ public final class Tests {
     ck("jfns", Crimlab.jfns().contains("\"kinidx\":[\"g1\",\"g2\",\"freq\",\"rel?\",\"theta?\"]"));
     ck("refused", err("orrisk", "{\"or\": 2, \"rate\": 1, \"share\": 0.3}")
         .equals("orrisk: `rate` must be one number strictly between 0 and 1."));
+    ck("count past int", err("erltr", "{\"lam\":[7,6,6,6],\"mu\":1,\"c\":7,\"days\":1e78}")
+        .equals("erltr: `days` must be between 1 and 2147483647."));
+    ck("grid past int", err("erlmap", "{\"lbar\":6,\"ra\":0.5,\"mu\":1,\"tgt\":0.2,\"np\":1e78}")
+        .equals("erlmap: `np` must be between 2 and 2147483647."));
     ck("no function", err("nope", "{}").contains("no function nope"));
     r = Crimlab.jrun("ntdeg", "{\"from\": [\"a\", \"a\"], \"to\": [\"b\", \"c\"]}");
     ck("ntdeg " + r, r.startsWith("{\"node\":[\"a\",\"b\",\"c\"],\"deg\":[2,1,1]"));

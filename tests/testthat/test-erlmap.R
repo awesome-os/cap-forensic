@@ -29,4 +29,9 @@ test_that("erlmap refuses impossible inputs", {
   expect_error(erlmap(10, ra = 1.5, mu = 1, tgt = 0.2), "ra")
   expect_error(erlmap(10, ra = 0.5, mu = 1, tgt = 1), "tgt")
   expect_error(erlmap(10, ra = 0.5, mu = 1, tgt = 0.2, np = 1), "np")
+  expect_error(erlmap(6, ra = 0.5, mu = 1, tgt = 0.2,
+                      days = .Machine$integer.max + 1),
+               "`days` must be between 1 and 2147483647", fixed = TRUE)
+  expect_error(erlmap(6, ra = 0.5, mu = 1, tgt = 0.2, np = 1e78),
+               "`np` must be between 2 and 2147483647", fixed = TRUE)
 })

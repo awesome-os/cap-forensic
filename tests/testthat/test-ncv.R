@@ -143,6 +143,12 @@ test_that("ncvrt() refuses what it cannot estimate", {
   expect_error(ncvrt(s$inc, s$pop, level = 2), "^ncvrt: ")
 })
 
+test_that("ncvpc() refuses an empty characteristic column name", {
+  s <- survey()
+  expect_error(ncvpc(s$inc, s$pop, chr = ""),
+               "`inc` has no column .", fixed = TRUE)
+})
+
 # A design of 2 strata of 2 first-stage units, 2 people each, in each of
 # the years given, every year the same units: weights and victimisations
 # by hand.

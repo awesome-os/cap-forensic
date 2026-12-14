@@ -102,7 +102,8 @@ erltr <- function(lam, mu, c, plen = 1, tgt = NULL, days = 2,
   if (!is.null(tgt)) {
     tgt <- .cknum(tgt, "tgt", fn, positive = TRUE, max = 1)
   }
-  days <- .cknum(days, "days", fn, min = 1, whole = TRUE)
+  days <- .cknum(days, "days", fn, min = 1, max = .Machine$integer.max,
+                 whole = TRUE)
   nmax <- if (is.null(nmax)) {
     max(c) + ceiling(10 * sqrt(max(lam) / mu)) + 60
   } else {

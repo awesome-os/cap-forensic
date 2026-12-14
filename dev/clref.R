@@ -3324,6 +3324,7 @@ ok("ncvpc", inc = ni2, pop = np, chr = "V4399", var = "brr", fay = 0.3, pool = l
 ok("ncvpc", inc = ni2, pop = np, chr = "V4399", type = "aggasl", by = "V3018")
 ok("ncvpc", inc = ni2, pop = np, chr = "V4399", type = "rsa", year = 2022)
 bad("ncvpc", inc = ni2, pop = np, chr = "V9")
+bad("ncvpc", inc = ni2, pop = np, chr = "")
 bad("ncvpc", inc = ni2, pop = np, chr = "V4399", cvmax = 0)
 ok("ncvdf", inc = ni, pop = np, a = 2021, b = 2022, ygrp = c(2016, 2026))
 ok("ncvdf", inc = ni, pop = np, a = 2021, b = 2022, by = "V3018", est = "total", ygrp = c(2016, 2022, 2026))
@@ -3480,6 +3481,7 @@ ok("gbtrj", d = transform(p4, y = as.numeric(y > 1)), id = "id", y = "y", time =
 ok("gbtrj", d = p4, id = "id", y = "y", time = "t", k = 2, deg = 1, model = "cnorm", lo = 0, hi = 5)
 ok("gbtrj", d = p4, id = "id", y = "y", time = "t", k = 1, deg = 0, maxit = 1)
 bad("gbtrj", d = p4, id = "id", y = "y", time = "t", deg = 3)
+bad("gbtrj", d = p4, id = "id", y = "y", time = "", deg = 3)
 bad("gbtrj", d = p4, id = "id", y = "y", time = "t", model = "logit")
 ok("gbtrj", d = transform(p4, y = as.numeric(y > 1)), id = "id", y = "y", time = "t", k = 2, deg = 1,
    model = "logit", maxit = 2)
@@ -5408,8 +5410,12 @@ ok("erltr", lam = c(6, 6, 6, 6), mu = 1, c = 8, days = 1)
 ok("erltr", lam = c(1, 3), mu = 1, c = c(2, 3), days = 1, nmax = 40, tgt = 0.3)
 ok("erltr", lam = c(1, 3), mu = 1, c = c(2, 3), days = 2, nmax = 40, tgt = 0.3)
 bad("erltr", lam = 1, mu = 0, c = 1)
+bad("erltr", lam = c(7, 6, 6, 6), mu = 1, c = 7, days = 1e78)
 ok("erlmap", lbar = 6, ra = c(0, 0.6), mu = 1, tgt = 0.2, np = 6, plen = 2)
 bad("erlmap", lbar = 10, ra = 1.5, mu = 1, tgt = 0.2)
+bad("erlmap", lbar = 6, ra = c(0, 0.6), mu = 1, tgt = 0.2, np = 6, plen = 2,
+    days = .Machine$integer.max + 1)
+bad("erlmap", lbar = 6, ra = 0.6, mu = 1, tgt = 0.2, np = 1e78)
 
 # ediv()
 ok("ediv", x = c(0.1, -0.3, 0.2, 0.4, -0.1, 0, 0.3, -0.2, 3.1, 2.8, 3.3, 2.9, 3, 3.2, 2.7, 3.1),

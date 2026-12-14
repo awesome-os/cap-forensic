@@ -53,6 +53,10 @@ fn results() {
 
 #[test]
 fn errors() {
+    let er = crimlab::jrun("erltr", r#"{"lam":[7,6,6,6],"mu":1,"c":7,"days":1e78}"#).unwrap_err();
+    assert_eq!(er.0, "erltr: `days` must be between 1 and 2147483647.");
+    let en = crimlab::jrun("erlmap", r#"{"lbar":6,"ra":0.5,"mu":1,"tgt":0.2,"np":1e78}"#).unwrap_err();
+    assert_eq!(en.0, "erlmap: `np` must be between 2 and 2147483647.");
     let e = crimlab::orrisk(r#"{"or": 2, "rate": 1, "share": 0.3}"#).unwrap_err();
     assert_eq!(e.0, "orrisk: `rate` must be one number strictly between 0 and 1.");
     assert!(crimlab::jrun("nope", "{}").unwrap_err().0.contains("no function nope"));

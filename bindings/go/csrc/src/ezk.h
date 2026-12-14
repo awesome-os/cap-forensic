@@ -85,11 +85,12 @@ bool k_erlcost(const Node &a, Node &out, std::string &err) {
 // ra fastest, the SIPP staffing on delay run through erltr(): rel,
 // pdmax, pdavg, need and big (the probability at nmax).
 bool k_erlmap(const Node &a, Node &out, std::string &err) {
-  double lbar = 0, tgt = 0, np = 0, plen = 0, days = 0;
+  double lbar = 0, tgt = 0, plen = 0;
+  int np = 0, days = 0;
   std::vector<double> ra, mu;
   if (!getd(a, "lbar", lbar, err, 0, HUGE_VAL) || !getv(a, "ra", ra, err) || !getv(a, "mu", mu, err) ||
-      !getd(a, "tgt", tgt, err, 0, 1) || !getd(a, "np", np, err, 2, HUGE_VAL) ||
-      !getd(a, "plen", plen, err, 0, HUGE_VAL) || !getd(a, "days", days, err, 1, HUGE_VAL)) {
+      !getd(a, "tgt", tgt, err, 0, 1) || !geti(a, "np", np, err, 2) ||
+      !getd(a, "plen", plen, err, 0, HUGE_VAL) || !geti(a, "days", days, err, 1)) {
     return false;
   }
   const std::size_t J = static_cast<std::size_t>(np);
@@ -111,7 +112,7 @@ bool k_erlmap(const Node &a, Node &out, std::string &err) {
       const double ml = *std::max_element(lam.begin(), lam.end()), mc = *std::max_element(s.begin(), s.end());
       const double nmax = mc + std::ceil(10 * std::sqrt(ml / m)) + 60;
       erk::Tr o;
-      if (!erk::erltr(lam, m, s, plen, static_cast<int>(days), static_cast<std::size_t>(nmax), tgt, o)) {
+      if (!erk::erltr(lam, m, s, plen, days, static_cast<std::size_t>(nmax), tgt, o)) {
         err = msg("the rates are too large for the transient solver.");
         return false;
       }
@@ -355,14 +356,15 @@ bool k_erltv(const Node &a, Node &out, std::string &err) {
 // table columns pd lq pst ok, rel pdmax pdavg, the path pt pp pl and big.
 bool k_erltr(const Node &a, Node &out, std::string &err) {
   std::vector<double> lam, c;
-  double mu = 0, plen = 0, tgt = 0, days = 0, nmax = 0;
+  double mu = 0, plen = 0, tgt = 0, nmax = 0;
+  int days = 0;
   if (!getv(a, "lam", lam, err) || !getv(a, "c", c, err) || !getd(a, "mu", mu, err, 0, HUGE_VAL) ||
       !getd(a, "plen", plen, err, 0, HUGE_VAL) || !getd(a, "tgt", tgt, err, 0, 1) ||
-      !getd(a, "days", days, err, 1, HUGE_VAL) || !getd(a, "nmax", nmax, err, 1, HUGE_VAL)) {
+      !geti(a, "days", days, err, 1) || !getd(a, "nmax", nmax, err, 1, HUGE_VAL)) {
     return false;
   }
   erk::Tr o;
-  if (!erk::erltr(lam, mu, c, plen, static_cast<int>(days), static_cast<std::size_t>(nmax), tgt, o)) {
+  if (!erk::erltr(lam, mu, c, plen, days, static_cast<std::size_t>(nmax), tgt, o)) {
     err = msg("the rates are too large for the transient solver.");
     return false;
   }

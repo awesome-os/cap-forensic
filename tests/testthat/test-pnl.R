@@ -205,6 +205,11 @@ pois4 <- function() {
              y = c(0, 0, 1, 0, 1, 0, 2, 3, 4, 5, 3, 4))
 }
 
+test_that("gbtrj() refuses an empty time column name", {
+  expect_error(gbtrj(pois4(), "id", "y", time = "", deg = 3),
+               "no column named .", fixed = TRUE)
+})
+
 test_that("gbtrj() makes one EM step as written by hand", {
   expect_warning(r <- gbtrj(pois4(), "id", "y", "t", k = 2, deg = 0,
                             maxit = 1),
