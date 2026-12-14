@@ -30,6 +30,12 @@
   b
 }
 
+.skip_memcheck_search <- function() {
+  if (Sys.getenv("CRIMLAB_MEMCHECK") == "1") {
+    testthat::skip("brute-force search is too slow under memcheck")
+  }
+}
+
 X0 <- cbind(c(0, 1, 3, 0.5, 2), c(0, 2, 1, -1, 3))
 Dn <- matrix(c(0, 2.1, 3.3, 1.2, 3.9,
                2.1, 0, 2.6, 2.7, 1.8,
@@ -49,12 +55,14 @@ test_that("smacf recovers error-free Minkowski p = 3 and dominance data", {
 })
 
 test_that("smacf p = 3 reaches the brute-force minimum with smoothing", {
+  .skip_memcheck_search()
   r <- smacf(Dn, p = 3, nstart = 10, smooth = 20, maxit = 3000, tol = 1e-12)
   expect_equal(r$stress, .rst(r$coords, Dn, 3), tolerance = 1e-8)
   expect_lt(r$stress, .bf(Dn, 3) + 1e-4)
 })
 
 test_that("smacf p = Inf: the global minimum is a fixed point", {
+  .skip_memcheck_search()
   # brute force (Nelder-Mead, 40 starts) finds 0.0981818; the majorisation
   # returns to it from a perturbed start, but smoothed random starts do not
   # reach its narrow basin on these data (best 0.30375)
@@ -102,6 +110,7 @@ test_that("each start of smacf p > 2 is a descent from its start", {
 })
 
 test_that("distance smoothing with p <= 2 gives a consistent fit", {
+  .skip_memcheck_search()
   for (p in c(1, 1.5, 2)) {
     r <- smacf(Dn, p = p, smooth = 10, maxit = 1000, tol = 1e-12)
     expect_equal(r$stress, .rst(r$coords, Dn, p), tolerance = 1e-8)
