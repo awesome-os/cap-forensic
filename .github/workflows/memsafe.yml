@@ -60,8 +60,8 @@ jobs:
         # a test file takes some two minutes under memcheck, so a job runs
         # every 32nd file (about 21 files): two jobs on a push, eight on
         # the weekly run, which moves on by the week so that four weeks
-        # cover every file
-        part: ${{ fromJSON(github.event_name == 'schedule' && '[0, 4, 8, 12, 16, 20, 24, 28]' || '[0, 16]') }}
+        # cover every file, and all 32 jobs on a manual full-suite run
+        part: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]' || github.event_name == 'schedule' && '[0, 4, 8, 12, 16, 20, 24, 28]' || '[0, 16]') }}
     env:
       PART: ${{ matrix.part }}
       EVENT: ${{ github.event_name }}
