@@ -102486,8 +102486,9 @@ export interface Fns {
    * lists now; otherwise, or with 'refresh = TRUE', the table is
    * downloaded again. On POSIX, the cache folder is held open while a
    * table is read or written, so replacing its name does not redirect
-   * that work. Windows uses the previous path-based handling, without
-   * that protection against path swaps.
+   * that work. The bytes kept are the bytes whose SHA-256 was checked.
+   * Windows uses the previous path-based handling, without that
+   * protection against path swaps.
    *
    * The file is read as CSV (RFC 4180): fields separated by commas, a
    * field in double quotes may hold commas, line breaks and doubled
@@ -102667,8 +102668,9 @@ export interface Fns {
    * lists now; otherwise, or with 'refresh = TRUE', the table is
    * downloaded again. On POSIX, the cache folder is held open while a
    * table is read or written, so replacing its name does not redirect
-   * that work. Windows uses the previous path-based handling, without
-   * that protection against path swaps.
+   * that work. The bytes kept are the bytes whose SHA-256 was checked.
+   * Windows uses the previous path-based handling, without that
+   * protection against path swaps.
    *
    * The file is read as CSV (RFC 4180): fields separated by commas, a
    * field in double quotes may hold commas, line breaks and doubled

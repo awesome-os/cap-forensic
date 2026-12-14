@@ -60,8 +60,9 @@ Tables are kept in \verb{tools::R_user_dir("crimlab",} \verb{"cache")}. A kept
 file is used again only while its SHA-256 is the one the manifest lists
 now; otherwise, or with \code{refresh = TRUE}, the table is downloaded again.
 On POSIX, the cache folder is held open while a table is read or written,
-so replacing its name does not redirect that work. Windows uses the
-previous path-based handling, without that protection against path swaps.
+so replacing its name does not redirect that work. The bytes kept are the
+bytes whose SHA-256 was checked. Windows uses the previous path-based
+handling, without that protection against path swaps.
 
 The file is read as CSV (RFC 4180): fields separated by commas, a field
 in double quotes may hold commas, line breaks and doubled quotes, lines

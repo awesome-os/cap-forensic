@@ -7,10 +7,8 @@
 // The returned handle pins the parent and database directories. Reads, writes
 // and the final rename are relative to it, so later path swaps have no effect.
 // Downloads stay in R's private temporary folder; only verified bytes enter
-// the cache. Windows uses R's old file handling, without this race protection.
-#include <Rinternals.h>
-
-#include "rchk.h"
+// the cache, written from memory. Windows uses R's old file handling, without
+// this race protection.
 
 #ifndef _WIN32
 #include <cerrno>
@@ -22,7 +20,12 @@
 #include <string>
 #include <sys/stat.h>
 #include <unistd.h>
+#endif
 
+#include <Rinternals.h>
+#include "rchk.h"
+
+#ifndef _WIN32
 namespace {
 
 struct Fd {
@@ -184,35 +187,8 @@ bool readc(Cache &c, const std::string &name, std::string &bytes) {
   return true;
 }
 
-bool copy(int from, int to) {
-  char buf[65536];
-  for (;;) {
-    const ssize_t n = read(from, buf, sizeof buf);
-    if (n == 0) return true;
-    if (n < 0) {
-      if (errno == EINTR) continue;
-      return false;
-    }
-    ssize_t at = 0;
-    while (at < n) {
-      const ssize_t w = write(to, buf + at, static_cast<std::size_t>(n - at));
-      if (w > 0) {
-        at += w;
-      } else if (w < 0 && errno == EINTR) {
-        continue;
-      } else {
-        return false;
-      }
-    }
-  }
-}
-
-bool writec(Cache &c, const std::string &from, const std::string &name) {
-  Fd src(open(from.c_str(), O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK));
-  struct stat st;
-  if (src.fd < 0 || fstat(src.fd, &st) != 0 || !S_ISREG(st.st_mode)) {
-    return false;
-  }
+bool writec(Cache &c, const Rbyte *bytes, std::size_t size,
+            const std::string &name) {
   static unsigned long seq = 0;
   char tmp[80];
   Fd out;
@@ -225,7 +201,18 @@ bool writec(Cache &c, const std::string &from, const std::string &name) {
     if (out.fd < 0 && errno != EEXIST) return false;
   }
   if (out.fd < 0) return false;
-  bool ok = copy(src.fd, out.fd);
+  bool ok = true;
+  std::size_t at = 0;
+  while (ok && at < size) {
+    const ssize_t w = write(out.fd, bytes + at, size - at);
+    if (w > 0) {
+      at += static_cast<std::size_t>(w);
+    } else if (w < 0 && errno == EINTR) {
+      continue;
+    } else {
+      ok = false;
+    }
+  }
   if (out.close() != 0) ok = false;
   if (ok && renameat(c.dir.fd, tmp, c.dir.fd, name.c_str()) != 0) ok = false;
   if (!ok) unlinkat(c.dir.fd, tmp, 0);
@@ -288,18 +275,22 @@ SEXP C_clab_r_odcread(SEXP h, SEXP name) {
 #endif
 }
 
-SEXP C_clab_r_odcput(SEXP h, SEXP from, SEXP name) {
+SEXP C_clab_r_odcput(SEXP h, SEXP bytes, SEXP name) {
   clab::who = "odtab";
 #ifdef _WIN32
   (void)h;
-  (void)from;
+  (void)bytes;
   (void)name;
   clab::fail("native cache IO is only used on POSIX.");
 #else
   Cache *c = handle(h);
-  const std::string f = text(from), n = text(name);
+  const std::string n = text(name);
   leaf(n);
-  return Rf_ScalarLogical(writec(*c, f, n) ? TRUE : FALSE);
+  if (TYPEOF(bytes) != RAWSXP) {
+    clab::fail("verified cache bytes must be a raw vector.");
+  }
+  const std::size_t size = static_cast<std::size_t>(XLENGTH(bytes));
+  return Rf_ScalarLogical(writec(*c, RAW(bytes), size, n) ? TRUE : FALSE);
 #endif
 }
 

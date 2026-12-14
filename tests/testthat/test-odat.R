@@ -48,6 +48,24 @@ test_that("odtab() uses the bytes it checked, not the file read again", {
   })
 })
 
+test_that("odtab() caches the bytes verified for the current call", {
+  d <- odfix()
+  odrun(d, {
+    forged <- file.path(d, "forged.csv.gz")
+    odgz(forged, c("Case_ID,offence type,year", "9,forged,1999"))
+    put <- .odcput
+    local_mocked_bindings(.odcput = function(h, from, name, fn) {
+      # The path-based writer loses the verified bytes here.
+      if (is.character(from)) file.copy(forged, from, overwrite = TRUE)
+      put(h, from, name, fn)
+    }, .package = "crimlab")
+    x <- odtab("db1/t1")
+    kept <- file.path(tools::R_user_dir("crimlab", "cache"), "db1",
+                      "t1.csv.gz")
+    expect_identical(.odhash(kept, "odtab"), attr(x, "prov")$sha256)
+  })
+})
+
 # Run code while a canary symlink replaces an already-opened cache path.
 odcswap <- function(dir, canary, code) {
   moved <- paste0(dir, ".real")

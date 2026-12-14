@@ -23,8 +23,9 @@
 #' file is used again only while its SHA-256 is the one the manifest lists
 #' now; otherwise, or with `refresh = TRUE`, the table is downloaded again.
 #' On POSIX, the cache folder is held open while a table is read or written,
-#' so replacing its name does not redirect that work. Windows uses the
-#' previous path-based handling, without that protection against path swaps.
+#' so replacing its name does not redirect that work. The bytes kept are the
+#' bytes whose SHA-256 was checked. Windows uses the previous path-based
+#' handling, without that protection against path swaps.
 #'
 #' The file is read as CSV (RFC 4180): fields separated by commas, a field
 #' in double quotes may hold commas, line breaks and doubled quotes, lines
@@ -413,14 +414,17 @@ odls <- function(
   .odcread(h, name, fn)
 }
 
-#' The verified download from, kept as name in an open cache handle. POSIX
-#' copies and renames relative to that handle. Windows is not race-safe.
+#' The verified bytes, kept as name in an open cache handle. POSIX writes and
+#' renames relative to that handle. Windows is not race-safe.
 #' @noRd
-.odcput <- function(h, from, name, fn) {
+.odcput <- function(h, bytes, name, fn) {
   if (.Platform$OS.type != "windows") {
-    return(.Call(C_clab_r_odcput, h, from, name))
+    return(.Call(C_clab_r_odcput, h, bytes, name))
   }
-  .odput(from, file.path(h, name), fn)
+  f <- tempfile("crimlab-cache-")
+  on.exit(unlink(f), add = TRUE)
+  writeBin(bytes, f)
+  .odput(f, file.path(h, name), fn)
 }
 
 #' Release a cache handle; its native finalizer is also a backstop.
@@ -547,7 +551,7 @@ odls <- function(
       substr(if (is.na(want)) "none" else want, 1L, 12L)
     )
   }
-  if (!.odcput(h, tmp, basename(path), fn)) {
+  if (!.odcput(h, b, basename(path), fn)) {
     .ckstop(fn, "the download could not be kept in %s", dir)
   }
   invisible(b)

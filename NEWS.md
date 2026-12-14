@@ -21,8 +21,9 @@
 * An empty name for a missing panel column is refused by the JSON path,
   as R already does, instead of reaching an out-of-range lookup.
 * `odtab()` keeps its POSIX cache folder open while a verified table is read or
-  written, so replacing its name cannot redirect that work. Windows retains
-  the previous path-based handling.
+  written, so replacing its name cannot redirect that work, and caches the
+  exact bytes whose SHA-256 it checked. Windows retains the previous path-based
+  handling.
 
 # crimlab 0.1.0
 
