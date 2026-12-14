@@ -13,6 +13,8 @@
 set -u
 # the whole of each file, as the project's own checks run it
 export NOT_CRAN=true
+# Timing assertions are not meaningful under memcheck; safety assertions still run.
+export CRIMLAB_MEMCHECK=1
 # the leaks of the system's font and drawing libraries (dev/vg.supp)
 supp=$(cd "$(dirname "$0")" && pwd)/vg.supp
 cd "$(dirname "$0")/../tests/testthat" || exit 2

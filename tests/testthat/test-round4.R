@@ -168,7 +168,7 @@ test_that("a gzip bomb is bounded by its file whatever the manifest says", {
     tm <- system.time(m <- tryCatch(.odread(b, NULL, d, "odtab"),
                                     error = conditionMessage))
     expect_identical(m, msg)
-    expect_lt(tm[["elapsed"]], 30)
+    if (Sys.getenv("CRIMLAB_MEMCHECK") != "1") expect_lt(tm[["elapsed"]], 30)
   }
   # one endless line, and a quote never closed: held three times, refused
   b <- gz(c(charToRaw("a\n"), as.raw(rep(48L, 2^27))))
