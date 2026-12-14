@@ -10,7 +10,7 @@
 #include <unistd.h>
 #endif
 
-#include <Rinternals.h>
+#include "rchk.h"
 
 extern "C" {
 

@@ -22,7 +22,6 @@
 #include <unistd.h>
 #endif
 
-#include <Rinternals.h>
 #include "rchk.h"
 
 #ifndef _WIN32
