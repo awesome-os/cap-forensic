@@ -579,7 +579,7 @@ SEXP C_clab_r_stpcp(SEXP y, SEXP minseg, SEXP nperm, SEXP seed) {
   double st[12];
   std::vector<double> w(static_cast<std::size_t>(n));
   std::vector<int> iw(static_cast<std::size_t>(n));
-  clab_stpcp(REAL(yv), n, m, np, csp::seed(seed), st, w.data(), iw.data());
+  clab::ichk(clab_stpcp(REAL(yv), n, m, np, csp::seed(seed), st, w.data(), iw.data()));
   SEXP ts = p(Rf_allocVector(STRSXP, 2));
   SET_STRING_ELT(ts, 0, Rf_mkChar("step"));
   SET_STRING_ELT(ts, 1, Rf_mkChar("pettitt"));
