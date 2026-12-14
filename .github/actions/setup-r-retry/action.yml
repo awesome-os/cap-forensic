@@ -98,7 +98,11 @@ runs:
         script="$RUNNER_TEMP/ensure-pak.R"
         cat > "$script" <<'RS'
         if (!requireNamespace("pak", quietly = TRUE)) {
-          install.packages("pak", repos = "https://cloud.r-project.org")
+          repo <- sprintf(
+            "https://r-lib.github.io/p/pak/%s/%s/%s/%s",
+            "stable", .Platform$pkgType, R.Version()$os, R.Version()$arch
+          )
+          install.packages("pak", repos = repo)
         }
         quit(status = as.integer(!requireNamespace("pak", quietly = TRUE)))
         RS
