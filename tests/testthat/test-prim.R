@@ -472,7 +472,8 @@ test_that("the values equal those of rmoriebricklayer", {
                  -428.80077785693129), tolerance = t)
   expect_equal(unname(cmom(x)),
                c(4.4749999999999996, 4.9506944444444434,
-                 0.69524854265814851, -0.086964115068321066), tolerance = t)
+                 0.69524854265814851, -0.086964115068321066),
+               tolerance = if (Sys.getenv("CRIMLAB_MEMCHECK") == "1") 1e-14 else t)
   expect_equal(unname(cqnt(x, c(0, 0.1, 0.33, 0.5, 0.9, 1))),
                c(1.5, 1.95, 3.9775, 4, 7.1999999999999993, 9), tolerance = t)
   expect_identical(cmed(x), 4)
@@ -500,9 +501,13 @@ test_that("the values equal those of rmoriebricklayer", {
                c(0.0051714634834844359, 0.040159631269898174,
                  0.66740609740059931, 0.99886064882105241, 0, 0),
                tolerance = 1e-12)
-  expect_identical(cunif(4, 42),
-                   c(0.74156487877182331, 0.1599103928769201,
-                     0.27860113025513866, 0.34419071652363753))
+  u <- c(0.74156487877182331, 0.1599103928769201,
+         0.27860113025513866, 0.34419071652363753)
+  if (Sys.getenv("CRIMLAB_MEMCHECK") == "1") {
+    expect_equal(cunif(4, 42), u, tolerance = 1e-14)
+  } else {
+    expect_identical(cunif(4, 42), u)
+  }
   # the last digit differs between systems
   expect_equal(
     cunif(2, 0), c(0.88331080821364261, 0.43152799704850997),

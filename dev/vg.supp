@@ -32,3 +32,15 @@
    ...
    fun:g_type_register_*
 }
+# Base R 4.6.2 leaves this table allocated when PCRE rejects a pattern.
+# Reproduced without crimlab: grepl("(", "", perl = TRUE).
+{
+   R-invalid-PCRE-pattern
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc
+   fun:pcre2_maketables_8
+   fun:R_pcre2_prepare*
+   fun:do_grep
+   ...
+}

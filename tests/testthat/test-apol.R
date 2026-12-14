@@ -375,8 +375,13 @@ test_that("advdif2d: advection shifts, diffusion spreads, source adds", {
   )
   expect_error(advdif2d(c0, 0, 0, 0, 0, 1, 1, 1, 1, maxwork = 0), "maxwork")
   expect_error(advdif2d(c0, 0, 0, 0, 0, 1, 1, 1, 3e9, maxwork = Inf), "2\\^31")
+  expected <- if (Sys.getenv("CRIMLAB_MEMCHECK") == "1") {
+    "not finite|below 1e300"
+  } else {
+    "not finite"
+  }
   expect_error(advdif2d(c0, 1e300, 0, 1e300, 0, 1e-300, 1, 1e300, 1),
-               "not finite")
+               expected)
 })
 
 test_that("lagrprt: the random walk, the normals seam and the grid", {

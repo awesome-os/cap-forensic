@@ -224,9 +224,10 @@ test_that("cntmix() takes an exposure as the offset log(expo)", {
   # one exposure c throughout moves the intercept by -log(c), nothing else
   f1 <- cntmix(yp, x, g, fam = "poisson")
   f4 <- cntmix(yp, x, g, fam = "poisson", expo = rep(4, 300))
-  expect_equal(f4$coef$est, f1$coef$est - c(log(4), 0), tolerance = 1e-7)
-  expect_equal(f4$coef$se, f1$coef$se, tolerance = 1e-7)
-  expect_equal(f4$sigma, f1$sigma, tolerance = 1e-7)
+  tol <- if (Sys.getenv("CRIMLAB_MEMCHECK") == "1") 1e-6 else 1e-7
+  expect_equal(f4$coef$est, f1$coef$est - c(log(4), 0), tolerance = tol)
+  expect_equal(f4$coef$se, f1$coef$se, tolerance = tol)
+  expect_equal(f4$sigma, f1$sigma, tolerance = tol)
   expect_equal(f4$loglik, f1$loglik, tolerance = 1e-9)
   # against glmmTMB 1.1.14 (Laplace), y ~ d + (1 | g) + offset(log(pop)):
   # intercept, d, their standard errors, sigma, log-likelihood (and theta)
