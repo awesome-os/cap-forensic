@@ -19,7 +19,7 @@ jobs:
   check:
     name: ${{ matrix.os }} (${{ matrix.r }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    timeout-minutes: ${{ matrix.timeout || 120 }}
     strategy:
       fail-fast: false
       matrix:
@@ -36,13 +36,16 @@ jobs:
           # which changes the last bits of a result; macos-latest is arm64
           # too, but clang contracts only within an expression
           - {os: ubuntu-24.04-arm, r: release}
-          - {os: macos-latest, r: release}
-          - {os: macos-15-intel, r: release}
+          - {os: macos-latest, r: release, timeout: 250}
+          - {os: macos-15-intel, r: release, timeout: 250}
           - {os: windows-latest, r: release}
     env:
       R_KEEP_PKG_SOURCE: yes
       # the whole test suite (tests/testthat.R runs one file without it)
       NOT_CRAN: "true"
+      # setup-r uses Homebrew on macOS; do not update or clean up in CI.
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
