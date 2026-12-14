@@ -58,6 +58,7 @@ jobs:
             any::SuperLearner
             any::DRDID
             local::.
+            github::rootcoder007/noqtis/bindings/r@v0.3.0
       - name: Benchmark
         timeout-minutes: 260
         run: Rscript dev/bench-dml.R

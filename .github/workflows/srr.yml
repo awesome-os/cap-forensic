@@ -37,7 +37,9 @@ jobs:
       # srr 1.1.0 or later: 1.0.0.4 fails on the current standards
       - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
-          extra-packages: any::srr, any::roxygen2, any::rmarkdown, any::here
+          extra-packages: >-
+            any::srr, any::roxygen2, any::rmarkdown, any::here,
+            github::rootcoder007/noqtis/bindings/r@v0.3.0
           needs: srr
       - name: roxygen with the srr roclet changes nothing
         run: |

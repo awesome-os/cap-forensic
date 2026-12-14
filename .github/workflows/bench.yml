@@ -51,7 +51,8 @@ jobs:
             any::bench, any::comparison, any::Familias, any::forrel,
             any::pedtools, any::paramlink, any::relSim,
             any::idiolect, any::DasGuptR, any::DemoDecomp, any::igraph,
-            any::sna, any::tnet, any::netmem, local::.
+            any::sna, any::tnet, any::netmem, local::.,
+            github::rootcoder007/noqtis/bindings/r@v0.3.0
           needs: bench
       # the counterparts that may not install: where one does not, the
       # step fails with its limit or error, the job goes on, and dev/bench.R
