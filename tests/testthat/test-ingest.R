@@ -10,7 +10,7 @@ test_that("a table is read and carries the record of its bytes", {
   f <- test_path("fixtures", "prov", "basic.csv")
   x <- ingcsv(f)
 
-  expect_identical(names(x), c("id", "score"))
+  expect_named(x, c("id", "score"))
   expect_identical(x$id, 1:3)
   expect_identical(x$score, c(0.5, 0.7, 0.2))
 
@@ -28,8 +28,8 @@ test_that("a table is read and carries the record of its bytes", {
 
 test_that("cols picks columns as odtab() matches them", {
   f <- test_path("fixtures", "prov", "basic.csv")
-  x <- ingcsv(f, cols = c("SCORE"))
-  expect_identical(names(x), "score")
+  x <- ingcsv(f, cols = "SCORE")
+  expect_named(x, "score")
   expect_identical(nrow(x), 3L)
 })
 
@@ -40,7 +40,7 @@ test_that("a gzip file reads too", {
   close(con)
 
   x <- ingcsv(f)
-  expect_identical(names(x), c("a", "b"))
+  expect_named(x, c("a", "b"))
   expect_identical(x$a, 1L)
   expect_identical(attr(x, "prov")$bytes, as.integer(file.size(f)))
 })

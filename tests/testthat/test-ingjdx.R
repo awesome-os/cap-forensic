@@ -23,8 +23,8 @@ jxenc <- function(y, x, form, k = 7L) {
                 zero = "@")
     body <- switch(form,
       AFFN = paste0(" ", y[i], collapse = ""),
-      PAC = paste0(sprintf("%+d", as.integer(y[i])), collapse = ""),
-      SQZ = paste0(w, collapse = ""),
+      PAC = paste(sprintf("%+d", as.integer(y[i])), collapse = ""),
+      SQZ = paste(w, collapse = ""),
       {
         v <- y[i]
         # the line before ended in DIF form: its last ordinate comes first
@@ -36,7 +36,7 @@ jxenc <- function(y, x, form, k = 7L) {
           n <- c("", LETTERS[20:26], "s")[pmin(r$lengths, 9L)]
           d <- paste0(r$values, n)
         }
-        paste0(c(sqz(v[1L], LETTERS[1:9], letters[1:9], "@"), d),
+        paste(c(sqz(v[1L], LETTERS[1:9], letters[1:9], "@"), d),
                collapse = "")
       })
     j <- if (form %in% c("DIF", "DUP")) max(1L, i[1L] - 1L) else i[1L]
@@ -109,10 +109,11 @@ test_that("a line that fails a check of the format is refused, and named", {
   expect_error(ingjdx(jx(h, l[c(1, 2, 7, 4, 5, 6, 3, 8)], "##END=")),
                "line of its data stands at")
   expect_error(ingjdx(jx(h, l)), "cut short")
-  expect_error(ingjdx(jx(h, sub("130", "13x", l), "##END=")),
-               "is no number of the format")
+  bad <- sub("130", "13x", l, fixed = TRUE)
+  expect_error(ingjdx(jx(h, bad, "##END=")), "is no number of the format")
   # a letter O for a zero is a DIF form: one point too many
-  expect_error(ingjdx(jx(h, sub("130", "13O", l), "##END=")), "holds 54")
+  bad <- sub("130", "13O", l, fixed = TRUE)
+  expect_error(ingjdx(jx(h, bad, "##END=")), "holds 54")
 })
 
 test_that("the abscissa is the file's, or the file is refused", {
@@ -205,8 +206,8 @@ test_that("the pages of an NTUPLES record keep their own variables", {
   expect_identical(r$y, c(2, 4, 6, 8))
   expect_identical(i$y, c(30, 40, 50, 60))
   expect_identical(attr(i, "units"), c(x = "HZ", y = "ARBITRARY UNITS"))
-  expect_error(ingjdx(jx(sub("X, R, I, N", "X, Y, Z, N", nt)), block = 1),
-               "does not name R")
+  bad <- sub("X, R, I, N", "X, Y, Z, N", nt, fixed = TRUE)
+  expect_error(ingjdx(jx(bad), block = 1), "does not name R")
 })
 
 test_that("NTUPLES abscissa and ordinate dimensions agree", {
@@ -220,7 +221,9 @@ test_that("NTUPLES abscissa and ordinate dimensions agree", {
 test_that("a header that contradicts the data is told of", {
   h <- jxhead(3, 1, 3, "##FIRSTY= 0.19")
   f <- jx(h, "##XYDATA= (X++(Y..Y))", "1 -6 5 7", "##END=")
-  expect_warning(d <- ingjdx(f), "FIRSTY= says 0.19 and the first ordinate")
+  expect_warning({
+    d <- ingjdx(f)
+  }, "FIRSTY= says 0.19 and the first ordinate")
   expect_identical(d$y, c(-6, 5, 7))
 })
 

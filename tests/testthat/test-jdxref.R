@@ -48,10 +48,10 @@ test_that("reference comparisons check missing positions and real values", {
   for (mode in c("na", "nan", "none")) {
     r <- jxref(mode)
     expect_equal(r$status, 1L, info = paste(mode, r$output, collapse = " "))
-    expect_true(any(grepl("differs", r$output)), info = mode)
+    expect_true(any(grepl("differs", r$output, fixed = TRUE)), info = mode)
   }
 })
 
 test_that("an empty reference corpus is not a successful comparison", {
-  expect_equal(jxref("same", empty = TRUE)$status, 1L)
+  expect_identical(jxref("same", empty = TRUE)$status, 1L)
 })

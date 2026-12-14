@@ -8,6 +8,7 @@ ACFE
 ADEQU
 ADH
 ADPCM
+AFFN
 AFTE
 AIAA
 AICc
@@ -337,6 +338,7 @@ DP
 DPP
 DRDID
 DSWO
+DUP
 DW
 Da's
 Daganzo
@@ -727,6 +729,7 @@ Jackman
 Jacobians
 Jahn
 Jann
+JCAMP
 Jarque
 Jarup
 Jewell
@@ -854,6 +857,7 @@ Lakkaraju
 Lakner
 Lakner's
 Lambiotte
+Lampen
 Lampinen
 Lampugnani
 Lan
@@ -1068,10 +1072,12 @@ NIJ
 NIST
 NJ
 NLSY
+NMR
 NNM
 NOAA's
 NOx
 NPV
+NTUPLES
 NUL
 NVML
 Nagar
@@ -1258,6 +1264,7 @@ Raghavan
 Raghavan's
 Raissi
 Ramachandran
+Raman
 Ramaswamy
 Rambachan
 Ramdas
@@ -1323,6 +1330,7 @@ SP
 SPDX
 SPF's
 SPHA
+SQZ
 SRF
 SSRN
 STA
@@ -1612,6 +1620,7 @@ Widmark's
 Wiesner
 Wilcoxon's
 Wilenski
+Wilks
 Willmann
 Willumsen
 Windmeijer
@@ -1797,6 +1806,7 @@ doi
 dp
 dq
 dt
+dtcov
 du
 dx
 dyag
@@ -2107,6 +2117,7 @@ rOpenSci
 rOpenSci's
 randomForest
 rd
+readJDX
 recensement
 recomputation
 redistricting

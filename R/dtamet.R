@@ -209,19 +209,10 @@ dtamet <- function(tp, fn, tn, fp, method = c("ml", "np"), level = 0.95,
     v <- as.numeric(crossprod(g, vc %*% g))
     if (!is.finite(v) || v <= 0) return(c(NA_real_, NA_real_))
     b <- exp(log(est) + c(-1, 1) * z * sqrt(v))
-    if (any(!is.finite(b)) || any(b <= 0)) return(c(NA_real_, NA_real_))
+    if (!all(is.finite(b)) || any(b <= 0)) return(c(NA_real_, NA_real_))
     b
   }
   rbind(band(gpos, se / (1 - sp)), band(gneg, (1 - se) / sp))
-}
-
-#' Coverage and Monte Carlo standard errors from dev/dtcov.R's summed counts.
-#' s is LR+/LR- coverage, LR+/LR- missing intervals, then replicates.
-#' @noRd
-.dtcvr <- function(s) {
-  n <- s[5L] - s[3:4]
-  p <- s[1:2] / n
-  list(p = p, mcse = sqrt(p * (1 - p) / n), n = n, miss = s[3:4])
 }
 
 #' Zapf et al.'s nonparametric estimator and its sandwich covariance.

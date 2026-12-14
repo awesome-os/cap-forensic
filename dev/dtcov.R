@@ -4,6 +4,7 @@
 # many controls a study, medians 0.85 and 0.90. The figures stand in ?dtamet.
 #   Rscript dev/dtcov.R            (about 20 minutes on 5 cores)
 pkgload::load_all(".", quiet = TRUE)
+source("dev/dtcvr.R")
 one <- function(k, reps, meth, seed) {
   set.seed(seed)
   mu <- stats::qlogis(c(0.85, 0.9))
@@ -26,7 +27,7 @@ for (meth in c("np", "ml")) {
     s <- Reduce(`+`, parallel::mclapply(101:105, function(q) {
       one(k, reps, meth, q)
     }, mc.cores = 5))
-    e <- .dtcvr(s)
+    e <- dtcvr(s)
     cat(sprintf(paste0("%s, %d studies: LR+ %.3f of %d (MCSE %.3f), ",
                        "LR- %.3f of %d (MCSE %.3f); no interval %d/%d\n"),
                 meth, k, e$p[1L], e$n[1L], e$mcse[1L],
