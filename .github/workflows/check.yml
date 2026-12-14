@@ -52,6 +52,25 @@ jobs:
           persist-credentials: false
       # R CMD build renders the vignette with pandoc
       - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      # setup-r hides this Homebrew install's output; do it visibly with a
+      # deadline first, so setup-r's repeated install is a no-op.
+      - name: Pre-install macOS utilities
+        if: runner.os == 'macOS'
+        timeout-minutes: 20
+        run: |
+          export HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+          brew unlink pkg-config@0.29.2 || true
+          for attempt in 1 2 3; do
+            echo "Installing qpdf, pkgconfig, checkbashisms and ghostscript (attempt $attempt/3)"
+            if brew install qpdf pkgconfig checkbashisms ghostscript; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 30
+          done
+          brew list --versions qpdf pkgconfig checkbashisms ghostscript
       - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
           r-version: ${{ matrix.r }}
