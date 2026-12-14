@@ -190,7 +190,6 @@ Mathematical Statistics}, 33(2), 482-497. \doi{10.1214/aoms/1177704575}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=cemtch]{cemtch()}} to form matched blocks.

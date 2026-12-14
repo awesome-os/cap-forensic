@@ -937,8 +937,7 @@ def eqthr(score: Any, y: Any = None, grp: Any = None, crit: Any = "fpr", target:
     **References**
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org/
-    <https://fairmlbook.org/>`__, ch. 3 (separation, pp. 56-60).
+    Limitations and Opportunities*. MIT Press. Ch. 3 (separation, pp. 56-60).
 
     Berk, R. (2019). *Machine Learning Risk Assessments in Criminal Justice Settings*.
     Springer. `https://doi.org/10.1007/978-3-030-02272-3
@@ -1137,8 +1136,7 @@ def fairfr(score: Any, y: Any = None, grp: Any = None, crit: Any = "fpr", ratio:
     **References**
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org/
-    <https://fairmlbook.org/>`__, ch. 3 (credit scoring, pp. 67-71).
+    Limitations and Opportunities*. MIT Press. Ch. 3 (credit scoring, pp. 67-71).
 
     Berk, R. (2019). *Machine Learning Risk Assessments in Criminal Justice Settings*.
     Springer. `https://doi.org/10.1007/978-3-030-02272-3

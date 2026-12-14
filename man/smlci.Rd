@@ -199,7 +199,6 @@ Forensic Statistics}, chapter 2. Chapman and Hall/CRC, Boca Raton.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=grprr]{grprr()}} for rates and proportions of groups and their

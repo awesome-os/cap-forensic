@@ -199,7 +199,6 @@ social welfare. \emph{Proceedings of the National Academy of Sciences},
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and
 Machine Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org/}
 }
 \seealso{
 \code{\link[=fair]{fair()}}, \code{\link[=sellab]{sellab()}}, \code{\link[=cntrct]{cntrct()}}, \code{\link[=rernkr]{rernkr()}}.

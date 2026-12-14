@@ -237,7 +237,7 @@ eqthr(s, y, g, crit = "odds")$cost
 \references{
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness
 and Machine Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org/}, ch. 3 (separation, pp. 56-60).
+Ch. 3 (separation, pp. 56-60).
 
 Berk, R. (2019). \emph{Machine Learning Risk Assessments in
 Criminal Justice Settings}. Springer.

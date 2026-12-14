@@ -200,7 +200,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and
 #'   Machine Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [clrsmp()] for Kitagawa's split, [gelbd()], [dagcol()].
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' # Berkeley 1973, six largest departments (Barocas et al. 2023, Table 5.1)

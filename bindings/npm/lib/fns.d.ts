@@ -3567,7 +3567,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -5828,7 +5827,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -10254,7 +10252,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -12014,7 +12011,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -12564,7 +12560,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -12877,7 +12872,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -13145,7 +13139,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -13381,7 +13374,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -13643,7 +13635,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -14205,7 +14196,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -21465,7 +21455,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -23262,7 +23251,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -29357,7 +29345,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -29632,7 +29619,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -29923,7 +29909,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -33111,7 +33096,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -34588,7 +34572,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -37638,7 +37621,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -62952,7 +62934,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -70086,7 +70067,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -70708,7 +70688,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * The formulas in LaTeX:
    *
@@ -71281,7 +71260,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -75370,7 +75348,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -75500,7 +75477,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -88379,8 +88355,8 @@ export interface Fns {
    * References:
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
-   * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org/>, ch. 3 (separation, pp. 56-60).
+   * Machine Learning: Limitations and Opportunities_. MIT Press. Ch. 3
+   * (separation, pp. 56-60).
    *
    * Berk, R. (2019). _Machine Learning Risk Assessments in Criminal
    * Justice Settings_. Springer.
@@ -88604,8 +88580,8 @@ export interface Fns {
    * References:
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
-   * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org/>, ch. 3 (credit scoring, pp. 67-71).
+   * Machine Learning: Limitations and Opportunities_. MIT Press. Ch. 3
+   * (credit scoring, pp. 67-71).
    *
    * Berk, R. (2019). _Machine Learning Risk Assessments in Criminal
    * Justice Settings_. Springer.
@@ -91218,7 +91194,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org/>
    *
    * See Also:
    *
@@ -92404,7 +92379,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org/>
    *
    * See Also:
    *
@@ -97198,7 +97172,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -97466,7 +97439,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -97656,7 +97628,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -97817,7 +97788,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -97956,7 +97926,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -98093,7 +98062,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -98226,7 +98194,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -98357,7 +98324,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *
@@ -98449,7 +98415,6 @@ export interface Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * <https://fairmlbook.org>
    *
    * See Also:
    *

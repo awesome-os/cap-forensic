@@ -199,7 +199,6 @@ incapr <- function(lam, t0, s, r = 0) {
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' set.seed(4)
 #' risk <- runif(500)

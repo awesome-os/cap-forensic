@@ -209,7 +209,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' # stops, searches and hits of two groups in four areas
 #' d <- data.frame(

@@ -92,7 +92,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [cramerv()] for a table already counted.
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' # force type by weapon, one row per incident

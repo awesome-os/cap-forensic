@@ -183,7 +183,6 @@ Technologies}, 2015(1), 92-112. \doi{10.1515/popets-2015-0007}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and
 Machine Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org/}
 }
 \seealso{
 \code{\link[=fair]{fair()}}, \code{\link[=fairdf]{fairdf()}}, \code{\link[=suplrn]{suplrn()}}, \code{\link[=lgtreg]{lgtreg()}}, \code{\link[=rfor]{rfor()}}.

@@ -271,5 +271,4 @@ Research}, 53(6), 4138-4156. \doi{10.1111/1475-6773.12993}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }

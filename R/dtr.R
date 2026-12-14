@@ -374,7 +374,6 @@ insphs <- function(temp = seq(0.05, 1.8, length.out = 20),
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' colarr(a = 0.3, e = 0.2, bg = c(0.5, 0.1, 0.01))
 #' @export

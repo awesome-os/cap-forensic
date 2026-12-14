@@ -211,7 +211,6 @@ grprr <- function(
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [grprr()], [sirex()].
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' d <- data.frame(age = rep(c("18-29", "30-49", "50+"), 2),

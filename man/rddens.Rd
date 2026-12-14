@@ -123,7 +123,6 @@ Econometrics}, 142(2), 698-714. \doi{10.1016/j.jeconom.2007.05.005}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=rdloc]{rdloc()}}

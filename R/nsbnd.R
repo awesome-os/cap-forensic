@@ -131,7 +131,6 @@ nsbnd <- function(pobs, a, b) {
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' # the same ppv and fnr, different base rates: different fpr
 #' impfpr(p = c(a = 0.3, b = 0.5), ppv = 0.6, fnr = 0.25)

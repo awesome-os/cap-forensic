@@ -139,7 +139,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and
 #'   Machine Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [oaxbd()] for the Oaxaca-Blinder split of a gap in means,
 #'   [medpth()] for direct and indirect effects.
 #' @examplesIf isTRUE(getOption("crimlab.examples"))

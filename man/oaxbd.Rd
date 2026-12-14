@@ -161,5 +161,4 @@ regression models. \emph{The Stata Journal}, 8(4), 453-479.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }

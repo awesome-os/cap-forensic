@@ -112,5 +112,4 @@ Chapman and Hall/CRC, New York, ch. 10. \doi{10.1201/9780429027192}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }

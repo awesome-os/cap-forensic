@@ -81,7 +81,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and
 #'   Machine Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [fdrep()], whose target distribution is also built from
 #'   within-group quantiles.
 #' @examplesIf isTRUE(getOption("crimlab.examples"))

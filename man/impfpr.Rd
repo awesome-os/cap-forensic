@@ -65,5 +65,4 @@ Settings}. Springer, Cham. \doi{10.1007/978-3-030-02272-3}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }

@@ -268,7 +268,6 @@ to identify intervention targets for reducing disparities.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and
 Machine Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=clrsmp]{clrsmp()}} for Kitagawa's split, \code{\link[=gelbd]{gelbd()}}, \code{\link[=dagcol]{dagcol()}}.

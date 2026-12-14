@@ -242,7 +242,6 @@ drftpsi <- function(x, y, bins = 10L, eps = 1e-6) {
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [drfthomog()], [stats::chisq.test()].
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' ref <- c(a = 50, b = 30, c = 20)

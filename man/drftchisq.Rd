@@ -84,7 +84,6 @@ Philosophical Magazine and Journal of Science}, 50(302), 157-175.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=drfthomog]{drfthomog()}}, \code{\link[stats:chisq.test]{stats::chisq.test()}}.

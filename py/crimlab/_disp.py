@@ -330,8 +330,7 @@ def outtst(q: Vec, t: float, w: Vec | None = None) -> Vector:
     <https://doi.org/10.1214/17-AOAS1058>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -553,8 +552,7 @@ def impfpr(p: Vec, ppv: Vec, fnr: Vec) -> Vector | list[float]:
     <https://doi.org/10.1007/978-3-030-02272-3>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 

@@ -110,7 +110,6 @@ values: an alternative approach. \emph{Biometrika}, 38(3-4), 330-336.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=calaud]{calaud()}}, \code{\link[=fair]{fair()}}, \code{\link[stats:oneway.test]{stats::oneway.test()}}.

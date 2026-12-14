@@ -220,7 +220,6 @@ orrisk <- function(or, rate, share) {
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' outtst(q = c(0.1, 0.5, 0.9), t = 0.3)
 #' @export

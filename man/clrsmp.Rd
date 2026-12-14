@@ -100,5 +100,4 @@ two rates. \emph{Journal of the American Statistical Association}, 50(272),
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }

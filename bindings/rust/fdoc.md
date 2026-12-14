@@ -2312,7 +2312,7 @@ K., Kaye, D. H. and Tackett, M. (eds.), *Handbook of Forensic Statistics*, chapt
 Chapman and Hall/CRC, Boca Raton. <https://doi.org/10.1201/9780367527709-2>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ mnarsn
 Sensitivity of a mean to outcomes missing not at random.
 
@@ -3692,7 +3692,7 @@ illustrated in the case of the binomial. *Biometrika*, 26(4), 404-413.
 <https://doi.org/10.1093/biomet/26.4.404>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ ltnsq
 Latin and Graeco-Latin squares.
 
@@ -6321,7 +6321,7 @@ outcome tests for discrimination. *The Annals of Applied Statistics*, 11(3), 119
 <https://doi.org/10.1214/17-AOAS1058>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ dspbm
 Benchmark decomposition of a disparity.
 
@@ -7456,7 +7456,7 @@ American Statistical Association*, 50(272), 1168-1194.
 <https://doi.org/10.1080/01621459.1955.10501299>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ expbnd
 Rates and disparities when exposure is measured by a proxy.
 
@@ -7795,7 +7795,7 @@ decisions and machine predictions. *The Quarterly Journal of Economics*, 133(1),
 <https://doi.org/10.1093/qje/qjx032>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ losbnd
 Mean time in custody from completed and current stays.
 
@@ -7989,7 +7989,7 @@ Berk, R. (2019). *Machine Learning Risk Assessments in Criminal Justice Settings
 Springer, Cham. <https://doi.org/10.1007/978-3-030-02272-3>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ sqrtlw
 Square-root law of response distance.
 
@@ -8175,7 +8175,7 @@ sentencing decisions. *Federal Sentencing Reporter*, 27(4), 222-228.
 <https://doi.org/10.1525/fsr.2015.27.4.222>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ fairdf
 Differences between groups in a risk tool's decisions.
 
@@ -8329,7 +8329,7 @@ sentencing decisions. *Federal Sentencing Reporter*, 27(4), 222-228.
 <https://doi.org/10.1525/fsr.2015.27.4.222>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ tmpaud
 Disparity metrics over time and place.
 
@@ -8488,7 +8488,7 @@ awareness. *Proceedings of the 3rd Innovations in Theoretical Computer Science C
 214-226. <https://doi.org/10.1145/2090236.2090255>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ nsbnd
 A true base rate behind a noisily recorded one.
 
@@ -8839,7 +8839,7 @@ Jann, B. (2008). The Blinder-Oaxaca decomposition for linear regression models. 
 Journal*, 8(4), 453-479. <https://doi.org/10.1177/1536867X0800800401>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ tlvc
 Two-level model for multivariate trace evidence.
 
@@ -12980,7 +12980,7 @@ Hernan, M. A. and Robins, J. M. (2020). *Causal Inference: What If*. Boca Raton:
 and Hall/CRC. <https://miguelhernan.org/whatifbook>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ crsev
 Severity-weighted crime index.
 
@@ -14072,7 +14072,7 @@ approaches to eyewitness evidence. In Banks, D., Kafadar, K., Kaye, D. H. and Ta
 <https://doi.org/10.1201/9780367527709-21>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ rfor
 Random forest for regression and probabilities.
 
@@ -17631,7 +17631,7 @@ method based on the gamma distribution. *Statistics in Medicine*, 16(7), 791-801
 <https://doi.org/10.1002/(SICI)1097-0258(19970415)16:7%3C791::AID-SIM500%3E3.0.CO;2-%23>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ sirex
 Indirect standardisation: standardised ratios with shrinkage.
 
@@ -17793,7 +17793,7 @@ Bergsma, W. (2013). A bias-correction for Cramer's V and Tschuprow's T. *Journal
 Korean Statistical Society*, 42(3), 323-328. <https://doi.org/10.1016/j.jkss.2012.10.002>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ calaud
 Calibration audit of a predictive-policing ranking.
 
@@ -17971,7 +17971,7 @@ Welch, B. L. (1951). On the comparison of several mean values: an alternative ap
 *Biometrika*, 38(3-4), 330-336. <https://doi.org/10.1093/biomet/38.3-4.330>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ jmono
 Do judges' leniency rankings hold? Monotonicity checks.
 
@@ -19864,7 +19864,7 @@ difference-in-differences analysis. *Health Services Research*, 53(6), 4138-4156
 <https://doi.org/10.1111/1475-6773.12993>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ evtst
 An event study: the effect period by period around adoption.
 
@@ -20715,7 +20715,7 @@ Burlig, F., Preonas, L. and Woerman, M. (2020). Panel data and experimental desi
 <https://doi.org/10.1016/j.jdeveco.2020.102458>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ wystep
 Westfall-Young stepdown p-values.
 
@@ -22422,7 +22422,7 @@ Hoffman, M. D. and Gelman, A. (2014). The No-U-Turn sampler: adaptively setting 
 lengths in Hamiltonian Monte Carlo. *Journal of Machine Learning Research*, 15, 1593-1623.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ ltrlrng
 Search theory for search and rescue planning.
 
@@ -37189,7 +37189,7 @@ have arisen from random sampling. *The London, Edinburgh, and Dublin Philosophic
 and Journal of Science*, 50(302), 157-175. <https://doi.org/10.1080/14786440009463897>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ drftpsi
 Population stability index and Jensen-Shannon divergence (C backend).
 
@@ -41506,7 +41506,7 @@ Hernan, M. A. and Robins, J. M. (2020). *Causal Inference: What If*. Boca Raton:
 and Hall/CRC. <https://miguelhernan.org/whatifbook>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ gologt
 The generalised ordered logit.
 
@@ -41876,7 +41876,7 @@ Biecek, P. and Burzykowski, T. (2021). *Explanatory Model Analysis*. Chapman and
 New York, ch. 10. <https://doi.org/10.1201/9780429027192>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ xppdp
 Partial dependence of a prediction function on one input.
 
@@ -42228,7 +42228,7 @@ experiments in analysis of variance. *The Annals of Mathematical Statistics*, 33
 482-497. <https://doi.org/10.1214/aoms/1177704575>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ pwranv
 Power of the one-way analysis of variance.
 
@@ -44751,7 +44751,7 @@ Lee, D. S. and Lemieux, T. (2010). Regression discontinuity designs in economics
 of Economic Literature*, 48(2), 281-355. <https://doi.org/10.1257/jel.48.2.281>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ rddens
 The density test of McCrary at a cutoff.
 
@@ -44825,7 +44825,7 @@ design: a density test. *Journal of Econometrics*, 142(2), 698-714.
 <https://doi.org/10.1016/j.jeconom.2007.05.005>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ expgmm
 Exponential-mean GMM for a count with an endogenous exposure.
 
@@ -52870,8 +52870,7 @@ comparison of policies, see `fairfr()`.
 ### References
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org/>, ch. 3 (separation,
-pp. 56-60).
+Limitations and Opportunities*. MIT Press. Ch. 3 (separation, pp. 56-60).
 
 Berk, R. (2019). *Machine Learning Risk Assessments in Criminal Justice Settings*.
 Springer. <https://doi.org/10.1007/978-3-030-02272-3>
@@ -52996,8 +52995,7 @@ a fairness constraint is not provided.
 ### References
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org/>, ch. 3 (credit
-scoring, pp. 67-71).
+Limitations and Opportunities*. MIT Press. Ch. 3 (credit scoring, pp. 67-71).
 
 Berk, R. (2019). *Machine Learning Risk Assessments in Criminal Justice Settings*.
 Springer. <https://doi.org/10.1007/978-3-030-02272-3>
@@ -54592,7 +54590,7 @@ Kleinberg, J. and Raghavan, M. (2021). Algorithmic monoculture and social welfar
 <https://doi.org/10.1073/pnas.2018340118>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org/>
+Limitations and Opportunities*. MIT Press.
 @@ lckbox
 A lock-box hold-out by decision-maker and time, and a random split.
 
@@ -55290,7 +55288,7 @@ settings. *Proceedings on Privacy Enhancing Technologies*, 2015(1), 92-112.
 <https://doi.org/10.1515/popets-2015-0007>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org/>
+Limitations and Opportunities*. MIT Press.
 @@ lrfpp
 Likelihood ratio of a reported match with a laboratory error rate.
 
@@ -58330,7 +58328,7 @@ Gelbach, J. B. (2016). When do covariates matter? And which ones, and how much? 
 Labor Economics*, 34(2), 509-543. <https://doi.org/10.1086/683668>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ medpth
 Controlled and natural direct and indirect effects of a group.
 
@@ -58516,7 +58514,7 @@ intervention targets for reducing disparities. *Epidemiology*, 29(6), 825-835.
 <https://doi.org/10.1097/ede.0000000000000901>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ cfair
 Counterfactual fairness of a score under a linear causal model.
 
@@ -58628,7 +58626,7 @@ Pearl, J. (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambr
 Cambridge University Press. <https://doi.org/10.1017/CBO9780511803161>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ ldasrc
 Search for a less discriminatory alternative among candidate models.
 
@@ -58726,7 +58724,7 @@ concerns, and solutions. *Proceedings of the 2022 ACM Conference on Fairness,
 Accountability, and Transparency*, 850-863. <https://doi.org/10.1145/3531146.3533149>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ fbloop
 Runaway feedback in predictive policing: the urn model.
 
@@ -58811,7 +58809,7 @@ Lum, K. and Isaac, W. (2016). To predict and serve? *Significance*, 13(5), 14-19
 <https://doi.org/10.1111/j.1740-9713.2016.00960.x>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ rcours
 Recourse for a linear or points score.
 
@@ -58894,7 +58892,7 @@ Ustun, B., Spangher, A. and Liu, Y. (2019). Actionable recourse in linear classi
 <https://doi.org/10.1145/3287560.3287566>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ roemer
 Roemer's equality of opportunity.
 
@@ -58979,7 +58977,7 @@ Roemer, J. E. (1998). *Equality of Opportunity*. Cambridge, MA: Harvard Universi
 <https://doi.org/10.4159/9780674042872>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ fdrep
 Repair of features so that groups share one distribution.
 
@@ -59060,7 +59058,7 @@ International Conference on Knowledge Discovery and Data Mining*, 259-268.
 <https://doi.org/10.1145/2783258.2783311>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ ladrbd
 The Ladder leaderboard.
 
@@ -59115,7 +59113,7 @@ competitions. *Proceedings of the 32nd International Conference on Machine Learn
 37, 1006-1014.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-Limitations and Opportunities*. MIT Press. <https://fairmlbook.org>
+Limitations and Opportunities*. MIT Press.
 @@ plcvol
 Placement volatility of each person-year.
 

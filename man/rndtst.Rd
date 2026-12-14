@@ -251,7 +251,6 @@ fiducial limits illustrated in the case of the binomial.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=blkprm]{blkprm()}} for the test within blocks with its own draws;

@@ -208,7 +208,6 @@ ones, and how much? \emph{Journal of Labor Economics}, 34(2), 509-543.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and
 Machine Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=oaxbd]{oaxbd()}} for the Oaxaca-Blinder split of a gap in means,

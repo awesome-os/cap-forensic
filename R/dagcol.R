@@ -118,7 +118,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [colarr()] for the bias of conditioning on a collider.
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' # offending and mental illness both raise the chance of arrest; a study

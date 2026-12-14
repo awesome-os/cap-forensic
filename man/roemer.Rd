@@ -128,7 +128,6 @@ MA: Harvard University Press. \doi{10.4159/9780674042872}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and
 Machine Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=fdrep]{fdrep()}}, whose target distribution is also built from

@@ -3498,7 +3498,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -5456,7 +5455,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -9522,7 +9520,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -11166,7 +11163,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -11677,7 +11673,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -11980,7 +11975,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -12248,7 +12242,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -12466,7 +12459,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -12691,7 +12683,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -13217,7 +13208,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -19883,7 +19873,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -21521,7 +21510,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -26790,7 +26778,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -27039,7 +27026,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -27311,7 +27297,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -30185,7 +30170,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -31509,7 +31493,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -34348,7 +34331,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -57572,7 +57554,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -64468,7 +64449,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -65041,7 +65021,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    * </pre>
    *
    * @param args the named arguments, a JSON object
@@ -65589,7 +65568,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -69364,7 +69342,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -69468,7 +69445,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -81093,8 +81069,8 @@ public final class Fns {
    * References:
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
-   * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org/&gt;, ch. 3 (separation, pp. 56-60).
+   * Machine Learning: Limitations and Opportunities_. MIT Press. Ch. 3
+   * (separation, pp. 56-60).
    *
    * Berk, R. (2019). _Machine Learning Risk Assessments in Criminal
    * Justice Settings_. Springer.
@@ -81271,8 +81247,8 @@ public final class Fns {
    * References:
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
-   * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org/&gt;, ch. 3 (credit scoring, pp. 67-71).
+   * Machine Learning: Limitations and Opportunities_. MIT Press. Ch. 3
+   * (credit scoring, pp. 67-71).
    *
    * Berk, R. (2019). _Machine Learning Risk Assessments in Criminal
    * Justice Settings_. Springer.
@@ -83553,7 +83529,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org/&gt;
    *
    * See Also:
    *
@@ -84594,7 +84569,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org/&gt;
    *
    * See Also:
    *
@@ -88801,7 +88775,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -89039,7 +89012,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -89199,7 +89171,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -89343,7 +89314,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -89466,7 +89436,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -89592,7 +89561,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -89709,7 +89677,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -89825,7 +89792,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *
@@ -89905,7 +89871,6 @@ public final class Fns {
    *
    * Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
    * Machine Learning: Limitations and Opportunities_. MIT Press.
-   * &lt;https://fairmlbook.org&gt;
    *
    * See Also:
    *

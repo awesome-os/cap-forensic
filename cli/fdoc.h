@@ -3217,7 +3217,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -5065,7 +5064,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -8881,7 +8879,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"dspbm",
     "dspbm: Benchmark decomposition of a disparity\n"
@@ -10375,7 +10372,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"expbnd",
     "expbnd: Rates and disparities when exposure is measured by a proxy\n"
@@ -10826,7 +10822,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"losbnd",
     "losbnd: Mean time in custody from completed and current stays\n"
@@ -11089,7 +11084,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"sqrtlw",
     "sqrtlw: Square-root law of response distance\n"
@@ -11337,7 +11331,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"fairdf",
     "fairdf: Differences between groups in a risk tool's decisions\n"
@@ -11545,7 +11538,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"tmpaud",
     "tmpaud: Disparity metrics over time and place\n"
@@ -11750,7 +11742,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"nsbnd",
     "nsbnd: A true base rate behind a noisily recorded one\n"
@@ -12226,7 +12217,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"tlvc",
     "tlvc: Two-level model for multivariate trace evidence\n"
@@ -18172,7 +18162,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"crsev",
     "crsev: Severity-weighted crime index\n"
@@ -19660,7 +19649,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"rfor",
     "rfor: Random forest for regression and probabilities\n"
@@ -24559,7 +24547,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -24788,7 +24775,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -25040,7 +25026,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -27684,7 +27669,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"evtst",
     "evtst: An event study: the effect period by period around adoption\n"
@@ -28938,7 +28922,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"wystep",
     "wystep: Westfall-Young stepdown p-values\n"
@@ -31557,7 +31540,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"ltrlrng",
     "ltrlrng: Search theory for search and rescue planning\n"
@@ -52601,7 +52583,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -58757,7 +58738,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -59280,7 +59260,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
   },
   {"xppdp",
     "xppdp: Partial dependence of a prediction function on one input\n"
@@ -59788,7 +59767,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -63333,7 +63311,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -63427,7 +63404,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -74270,8 +74246,8 @@ static const Fdoc fdoc[] = {
     "References:\n"
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
-    "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org/>, ch. 3 (separation, pp. 56-60).\n"
+    "Machine Learning: Limitations and Opportunities_. MIT Press. Ch. 3\n"
+    "(separation, pp. 56-60).\n"
     "\n"
     "Berk, R. (2019). _Machine Learning Risk Assessments in Criminal\n"
     "Justice Settings_. Springer.\n"
@@ -74438,8 +74414,8 @@ static const Fdoc fdoc[] = {
     "References:\n"
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
-    "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org/>, ch. 3 (credit scoring, pp. 67-71).\n"
+    "Machine Learning: Limitations and Opportunities_. MIT Press. Ch. 3\n"
+    "(credit scoring, pp. 67-71).\n"
     "\n"
     "Berk, R. (2019). _Machine Learning Risk Assessments in Criminal\n"
     "Justice Settings_. Springer.\n"
@@ -76590,7 +76566,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org/>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -77571,7 +77546,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org/>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -81468,7 +81442,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -81696,7 +81669,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -81846,7 +81818,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -81980,7 +81951,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -82093,7 +82063,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -82209,7 +82178,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -82316,7 +82284,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -82422,7 +82389,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"
@@ -82492,7 +82458,6 @@ static const Fdoc fdoc[] = {
     "\n"
     "Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and\n"
     "Machine Learning: Limitations and Opportunities_. MIT Press.\n"
-    "<https://fairmlbook.org>\n"
     "\n"
     "See Also:\n"
     "\n"

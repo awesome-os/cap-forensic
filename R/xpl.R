@@ -342,7 +342,6 @@ print.xppdp <- function(x, ...) {
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' set.seed(3)
 #' x <- cbind(prior = rpois(100, 2), age = runif(100, 18, 60))

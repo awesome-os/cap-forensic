@@ -3098,7 +3098,6 @@ Boca Raton. <https://doi.org/10.1201/9780367527709-2>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -4902,7 +4901,6 @@ _Biometrika_, 26(4), 404-413.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -8618,7 +8616,6 @@ of Applied Statistics_, 11(3), 1193-1216.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ dspbm
 Description:
 
@@ -10052,7 +10049,6 @@ rates. _Journal of the American Statistical Association_, 50(272),
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ expbnd
 Description:
 
@@ -10479,7 +10475,6 @@ _The Quarterly Journal of Economics_, 133(1), 237-293.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ losbnd
 Description:
 
@@ -10726,7 +10721,6 @@ Justice Settings_. Springer, Cham.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ sqrtlw
 Description:
 
@@ -10966,7 +10960,6 @@ risk to inform sentencing decisions. _Federal Sentencing Reporter_,
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ fairdf
 Description:
 
@@ -11170,7 +11163,6 @@ risk to inform sentencing decisions. _Federal Sentencing Reporter_,
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ tmpaud
 Description:
 
@@ -11367,7 +11359,6 @@ Innovations in Theoretical Computer Science Conference_, 214-226.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ nsbnd
 Description:
 
@@ -11823,7 +11814,6 @@ regression models. _The Stata Journal_, 8(4), 453-479.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ tlvc
 Description:
 
@@ -17481,7 +17471,6 @@ If_. Boca Raton: Chapman and Hall/CRC.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ crsev
 Description:
 
@@ -18909,7 +18898,6 @@ Hall/CRC, Boca Raton. <https://doi.org/10.1201/9780367527709-21>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ rfor
 Description:
 
@@ -23660,7 +23648,6 @@ distribution. _Statistics in Medicine_, 16(7), 791-801.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -23881,7 +23868,6 @@ Tschuprow's T. _Journal of the Korean Statistical Society_, 42(3),
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -24125,7 +24111,6 @@ alternative approach. _Biometrika_, 38(3-4), 330-336.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -26677,7 +26662,6 @@ Research_, 53(6), 4138-4156.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ evtst
 Description:
 
@@ -27903,7 +27887,6 @@ experimental design. _Journal of Development Economics_, 144,
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ wystep
 Description:
 
@@ -30434,7 +30417,6 @@ _Journal of Machine Learning Research_, 15, 1593-1623.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ ltrlrng
 Description:
 
@@ -50606,7 +50588,6 @@ Philosophical Magazine and Journal of Science_, 50(302), 157-175.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -56466,7 +56447,6 @@ If_. Boca Raton: Chapman and Hall/CRC.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -56969,7 +56949,6 @@ Analysis_. Chapman and Hall/CRC, New York, ch. 10.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 @@ xppdp
 Description:
 
@@ -57461,7 +57440,6 @@ _The Annals of Mathematical Statistics_, 33(2), 482-497.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -60914,7 +60892,6 @@ in economics. _Journal of Economic Literature_, 48(2), 281-355.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -61004,7 +60981,6 @@ Econometrics_, 142(2), 698-714.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -71543,8 +71519,8 @@ policies, see 'fairfr()'.
 References:
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
-Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org/>, ch. 3 (separation, pp. 56-60).
+Machine Learning: Limitations and Opportunities_. MIT Press. Ch. 3
+(separation, pp. 56-60).
 
 Berk, R. (2019). _Machine Learning Risk Assessments in Criminal
 Justice Settings_. Springer.
@@ -71707,8 +71683,8 @@ provided.
 References:
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
-Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org/>, ch. 3 (credit scoring, pp. 67-71).
+Machine Learning: Limitations and Opportunities_. MIT Press. Ch. 3
+(credit scoring, pp. 67-71).
 
 Berk, R. (2019). _Machine Learning Risk Assessments in Criminal
 Justice Settings_. Springer.
@@ -73807,7 +73783,6 @@ social welfare. _Proceedings of the National Academy of Sciences_,
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org/>
 
 See Also:
 
@@ -74764,7 +74739,6 @@ Enhancing Technologies_, 2015(1), 92-112.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org/>
 
 See Also:
 
@@ -78537,7 +78511,6 @@ and how much? _Journal of Labor Economics_, 34(2), 509-543.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -78761,7 +78734,6 @@ _Epidemiology_, 29(6), 825-835.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -78907,7 +78879,6 @@ Pearl, J. (2009). _Causality: Models, Reasoning, and Inference_
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -79037,7 +79008,6 @@ ACM Conference on Fairness, Accountability, and Transparency_,
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -79146,7 +79116,6 @@ Lum, K. and Isaac, W. (2016). To predict and serve? _Significance_,
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -79258,7 +79227,6 @@ Accountability, and Transparency_, 10-19.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -79361,7 +79329,6 @@ Harvard University Press. <https://doi.org/10.4159/9780674042872>
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -79463,7 +79430,6 @@ Conference on Knowledge Discovery and Data Mining_, 259-268.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 
@@ -79529,7 +79495,6 @@ International Conference on Machine Learning_, PMLR 37, 1006-1014.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). _Fairness and
 Machine Learning: Limitations and Opportunities_. MIT Press.
-<https://fairmlbook.org>
 
 See Also:
 

@@ -199,8 +199,7 @@ def flgcmp(a: Any, b: Any, y: Any, top: Any = None, obs: Any = None, w: Any = No
     <https://doi.org/10.1073/pnas.2018340118>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org/
-    <https://fairmlbook.org/>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -1231,8 +1230,7 @@ def prxaud(x: Any, y: Any, grp: Any, drop: Any = None, lrn: Any = "forest", nfol
     <https://doi.org/10.1515/popets-2015-0007>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org/
-    <https://fairmlbook.org/>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 

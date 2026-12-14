@@ -168,7 +168,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' set.seed(1)
 #' g <- rep(c("a", "b"), each = 200)
@@ -364,7 +363,6 @@ tmpaud <- function(pred, grp = NULL, period = NULL, city = NULL,
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' x <- c(1, 2, 2.5, 6)
 #' h <- c(0.10, 0.20, 0.60, 0.65)

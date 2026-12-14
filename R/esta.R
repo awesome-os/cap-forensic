@@ -168,7 +168,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [grprr()] for rates and proportions of groups and their
 #'   ratios; [svypci()] for a proportion from a complex survey;
 #'   [exptrnd()] for the Cochran-Armitage test of a trend in proportions

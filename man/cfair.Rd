@@ -182,7 +182,6 @@ ed.). Cambridge: Cambridge University Press.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and
 Machine Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=medpth]{medpth()}}, \code{\link[=dagcol]{dagcol()}}, \code{\link[=xpcp]{xpcp()}}.

@@ -170,7 +170,6 @@ Boca Raton: Chapman and Hall/CRC. \url{https://miguelhernan.org/whatifbook}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=colarr]{colarr()}} for the bias of conditioning on a collider.

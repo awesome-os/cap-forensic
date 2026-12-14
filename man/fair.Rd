@@ -183,5 +183,4 @@ inform sentencing decisions. \emph{Federal Sentencing Reporter}, 27(4), 222-228.
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and Machine
 Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }

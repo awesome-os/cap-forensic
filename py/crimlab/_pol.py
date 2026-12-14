@@ -91,8 +91,7 @@ def clrsmp(clra: Vec, reca: Vec, clrb: Vec, recb: Vec) -> Record:
     <https://doi.org/10.1080/01621459.1955.10501299>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 

@@ -166,7 +166,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [rddens()], [ivfe()]
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' set.seed(5)
@@ -323,7 +322,6 @@ summary.rdloc <- function(object, ...) object[["coef"]]
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @seealso [rdloc()]
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' set.seed(6)

@@ -159,7 +159,6 @@ Transparency}, 850-863. \doi{10.1145/3531146.3533149}
 
 Barocas, S., Hardt, M. and Narayanan, A. (2023). \emph{Fairness and
 Machine Learning: Limitations and Opportunities}. MIT Press.
-\url{https://fairmlbook.org}
 }
 \seealso{
 \code{\link[=fairdf]{fairdf()}}, \code{\link[=suplrn]{suplrn()}}.

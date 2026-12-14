@@ -178,8 +178,7 @@ def fair(score: Any, y: Any, grp: Any, cut: Any = 0.5, base: Any = 1, conf: Any 
     <https://doi.org/10.1525/fsr.2015.27.4.222>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -387,8 +386,7 @@ def fairdf(pred: Any, grp: Any = None, y: Any = None, base: Any = None, conf: An
     <https://doi.org/10.1525/fsr.2015.27.4.222>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -600,8 +598,7 @@ def lipaud(h: Any, d: Any = None, pairs: Any = None, lip: Any = 1) -> Any:
     <https://doi.org/10.1145/2090236.2090255>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -1101,8 +1098,7 @@ def oaxbd(y: Any, x: Any, grp: Any, ref: Any = 1, conf: Any = 0.95) -> Any:
     <https://doi.org/10.1177/1536867X0800800401>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -7593,8 +7589,7 @@ def colarr(a: Any, e: Any, bg: Any) -> Any:
     <https://miguelhernan.org/whatifbook>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -9188,8 +9183,7 @@ def lgtreg(x: Any, y: Any, tol: Any = 1e-10, maxit: Any = 50, w: Any = None) -> 
     <https://doi.org/10.1201/9780367527709-21>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -11999,8 +11993,7 @@ def ctabx(row: Any, col: Any = None, w: Any = None, agg: Any = None, correct: An
     <https://doi.org/10.1016/j.jkss.2012.10.002>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -12191,8 +12184,7 @@ def dastd(x: Any, n: Any, strat: Any, grp: Any = None, std: Any = None, ref: Any
     <https://doi.org/10.1002/(SICI)1097-0258(19970415)16:7%3C791::AID-SIM500%3E3.0.CO;2-%23>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -12559,8 +12551,7 @@ def didfe(y: Any, unit: Any, time: Any, trt: Any, adj: Any = None, clus: Any = N
     <https://doi.org/10.1111/1475-6773.12993>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -15960,8 +15951,7 @@ def scrdsp(score: Any, group: Any = None, ref: Any = None, conf: Any = 0.95) -> 
     <https://doi.org/10.1093/biomet/38.3-4.330>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -17952,8 +17942,7 @@ def wcbx(y: Any, unit: Any, time: Any, trt: Any = None, adj: Any = None, clus: A
     <https://doi.org/10.1016/j.jdeveco.2020.102458>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -19153,8 +19142,7 @@ def thrtst(stops: Any, srch: Any, hits: Any, grp: Any, area: Any = None, off: An
     15, 1593-1623.
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -32372,8 +32360,7 @@ def drftchisq(obs: Any, expd: Any) -> Any:
     <https://doi.org/10.1080/14786440009463897>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -40653,8 +40640,7 @@ def dagcol(from_: Any, to: Any, triple: Any = None, x: Any = None, y: Any = None
     <https://miguelhernan.org/whatifbook>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -43223,8 +43209,7 @@ def rdloc(data: Any, y: Any, run: Any, cut: Any = 0, trt: Any = None, bw: Any = 
     `https://doi.org/10.1257/jel.48.2.281 <https://doi.org/10.1257/jel.48.2.281>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -43331,8 +43316,7 @@ def rddens(r: Any, cut: Any = 0, b: Any = None, h: Any = None, level: Any = 0.95
     <https://doi.org/10.1016/j.jeconom.2007.05.005>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -48369,8 +48353,7 @@ def xpcp(x: Any, f: Any, v: Any, newx: Any = None, y: Any = None, grid: Any = 20
     <https://doi.org/10.1201/9780429027192>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -48903,8 +48886,7 @@ def blkprm(data: Any, y: Any, d: Any, block: Any, stat: Any = None, alt: Any = N
     <https://doi.org/10.1214/aoms/1177704575>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -53491,8 +53473,7 @@ def smlci(x: Any, n: Any = None, expo: Any = None, method: Any = None,
     <https://doi.org/10.1201/9780367527709-2>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
@@ -55357,8 +55338,7 @@ def rndtst(y: Any, tr: Any, block: Any = None, stat: Any = "diff", alt: Any = "t
     <https://doi.org/10.1093/biomet/26.4.404>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 

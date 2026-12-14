@@ -77,7 +77,6 @@
 #'
 #'   Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine
 #'   Learning: Limitations and Opportunities*. MIT Press.
-#'   <https://fairmlbook.org>
 #' @examplesIf isTRUE(getOption("crimlab.examples"))
 #' # both types clear better in B, yet the aggregate falls
 #' clrsmp(clra = c(minor = 90, serious = 20), reca = c(100, 50),

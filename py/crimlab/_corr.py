@@ -255,8 +255,7 @@ def sellab(y: Vec, rel: Any, rule: Any, w: Vec | None = None, per: str = "releas
     <https://doi.org/10.1093/qje/qjx032>`__
 
     Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning:
-    Limitations and Opportunities*. MIT Press. `https://fairmlbook.org
-    <https://fairmlbook.org>`__
+    Limitations and Opportunities*. MIT Press.
 
     .. rdoc end
 
