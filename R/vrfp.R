@@ -1126,10 +1126,18 @@ print.vrfpol <- function(x, ...) {
 #' header read reached the end inside a quote.
 #' @noRd
 .vpquiet <- function(expr) {
-  withCallingHandlers(expr, warning = function(w) {
-    m <- conditionMessage(w)
-    if (grepl("incomplete final line", m, fixed = TRUE)) {
-      m <- "EOF within quoted string"
+  acc <- new.env(parent = emptyenv())
+  acc$warn <- NULL
+  out <- withCallingHandlers(expr, warning = function(w) {
+    # Raise after read.csv() has returned: leaving its C parser from this
+    # handler strands the parser's malloc'd buffers.
+    if (is.null(acc$warn)) acc$warn <- conditionMessage(w)
+    invokeRestart("muffleWarning")
+  })
+  if (!is.null(acc$warn)) {
+    warn <- acc$warn
+    if (grepl("incomplete final line", warn, fixed = TRUE)) {
+      warn <- "EOF within quoted string"
     }
     stop(
       sprintf(
@@ -1137,11 +1145,12 @@ print.vrfpol <- function(x, ...) {
           "could not be read cleanly (%s): no rows are used from a file ",
           "the parser stopped part-way through"
         ),
-        m
+        warn
       ),
       call. = FALSE
     )
-  })
+  }
+  out
 }
 
 # ---- the text report ---------------------------------------------------------
