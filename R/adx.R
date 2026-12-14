@@ -423,8 +423,8 @@ auditc <- function(x, sex = NULL) {
     }
   }
   full <- ncol(m) == 10L
-  c3 <- as.numeric(rowSums(m[, 1:3, drop = FALSE]))
-  total <- if (full) as.numeric(rowSums(m)) else rep(NA_real_, n)
+  c3 <- .adxsum(m[, 1:3, drop = FALSE])
+  total <- if (full) .adxsum(m) else rep(NA_real_, n)
   zone <- c("low", "hazardous", "harmful", "dependence")[
     findInterval(total, c(0, 8, 16, 20))
   ]
@@ -452,7 +452,7 @@ dast10 <- function(x) {
     .ckstop(fn, "item %d must be 0 (no) or 1 (yes)", min(bad[, "col"]))
   }
   m[, 3L] <- 1 - m[, 3L]
-  total <- as.numeric(rowSums(m))
+  total <- .adxsum(m)
   data.frame(
     total = total,
     level = c("none", "low", "moderate", "substantial", "severe")[
@@ -468,7 +468,7 @@ cudit <- function(x) {
   fn <- "cudit"
   m <- .adxmat(x, 8L, "8 columns (the CUDIT-R)", fn)
   .adxrng(m, 8L, fn)
-  total <- as.numeric(rowSums(m))
+  total <- .adxsum(m)
   data.frame(
     total = total,
     level = c("low", "hazardous", "disorder")[
@@ -502,7 +502,7 @@ canast <- function(x) {
     }
     m[, j] <- w[[j]][v + 1L]
   }
-  total <- as.numeric(rowSums(m))
+  total <- .adxsum(m)
   data.frame(
     total = total,
     level = c("low", "moderate", "high")[findInterval(total, c(0, 4, 27))],
@@ -656,6 +656,14 @@ lrdg <- function(drinks, sex, f = 2, m = 3) {
     .ckstop(fn, "`x` must be a numeric matrix or data frame of %s", what)
   }
   matrix(as.numeric(x), nrow(x), ncol(x))
+}
+
+#' Row totals that keep a missing answer NA on every platform.
+#' @noRd
+.adxsum <- function(m) {
+  total <- as.numeric(rowSums(m))
+  total[is.nan(total)] <- NA_real_
+  total
 }
 
 #' Items scored 0 to 4, the items `two` 0, 2 or 4, or the refusal of fn
