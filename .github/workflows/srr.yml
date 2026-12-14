@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       # srr_report() renders its report with rmarkdown
       - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: ./.github/actions/setup-r-retry
         with:
           use-public-rspm: true
       # srr 1.1.0 or later: 1.0.0.4 fails on the current standards

@@ -161,7 +161,7 @@ jobs:
             sleep 30
           done
           brew list --versions qpdf pkgconfig checkbashisms ghostscript
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: ./.github/actions/setup-r-retry
         with:
           r-version: ${{ matrix.r }}
           install-r: ${{ matrix.os != 'macos-15-intel' }}
