@@ -354,10 +354,17 @@ add("lrpost", "base R", c(1e3, 1e5, 1e6), "ratios",
     o / (1 + o)
   }, identity, identity)
 add("dbsrch", "base R", 1, "calls", function(n) list(),
-  dbsrch(1e-6, 1e5, 3e7),
-  c(np = 1e-6 * 1e5, any = -expm1(1e5 * log1p(-1e-6)),
-    post = 1 / (1 + (3e7 - 1e5) * 1e-6)),
-  identity, identity)
+  dbsrch(1e-6, 1e5, 3e7), {
+    # every field: the prior and searched share give both likelihood
+    # ratios and their factor, not only the posterior
+    a <- 1 / 3e7
+    d <- 1e5 / 3e7
+    c(np = 1e-6 * 1e5, any = -expm1(1e5 * log1p(-1e-6)),
+      post = 1 / (1 + (3e7 - 1e5) * 1e-6),
+      lrs = (1 - a) / ((1 - d) * 1e-6), lrd = a / (d * 1e-6),
+      fac = (a / (1 - a)) / (d / (1 - d)),
+      pair = 1 - prod(1 - (1:(1e5 - 1)) * 1e-6))
+  }, identity, identity)
 add("tipplt", "base R", c(1e3, 1e5, 1e6), "ratios", lrs, tipplt(s, d), {
   f <- function(x) {
     x <- sort(log10(x))
