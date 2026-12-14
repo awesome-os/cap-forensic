@@ -1,5 +1,5 @@
 name = "crimlab"
-version = "0.1.0"
+version = "0.1.1"
 keywords = ["math", "Lrn", "Road", "Spc", "Mds", "Que", "Svc", "Voi", "Lft", "Dft", "Ref2", "Intg", "Hld", "Lft2", "Dft2", "Dct", "Ipf", "Runs", "Str", "Proc", "Eck", "Det", "Tpt", "Erl", "Tpm", "Eck2", "Rud", "Eck3", "Tpm2", "Rud2"]
 defaultTargets = ["Crimlab", "Lrn", "Road", "Spc", "Mds", "Que", "Svc", "Voi", "Lft", "Dft", "Ref2", "Intg", "Hld", "Lft2", "Dft2", "Dct", "Ipf", "Runs", "Str", "Proc", "Eck", "Det", "Tpt", "Erl", "Tpm", "Eck2", "Rud", "Eck3", "Tpm2", "Rud2"]
 

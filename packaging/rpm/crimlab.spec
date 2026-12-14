@@ -3,7 +3,7 @@
 # Fedora and EPEL RPM (COPR builds it from the repository through
 # .copr/Makefile, which sets Version from DESCRIPTION).
 Name:           crimlab
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Statistical Toolkit for Criminology and Sociolegal Research: library and command
 License:        GPL-3.0-or-later
@@ -60,6 +60,10 @@ make -C cli check WERROR=
 %{_libdir}/libcrimlab.so
 
 %changelog
+* Sun Dec 13 2026 rootcoder007 <278967282+rootcoder007@users.noreply.github.com> - 0.1.1-1
+- Refuse queue counts past the solver's integer range before conversion, in R and every binding
+- Refuse an empty name for a missing panel column before its lookup
+
 * Thu Dec 10 2026 rootcoder007 <278967282+rootcoder007@users.noreply.github.com> - 0.1.0-1
 - Small counts and missing outcomes; more estimators of a treatment effect from given scores; negative binomial regression
 - Sampling designs, a state-space smoother, splines and the disparity between judges; experiments and trials; tests of transactions

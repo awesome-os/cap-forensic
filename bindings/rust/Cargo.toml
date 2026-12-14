@@ -2,7 +2,7 @@
 # Copyright 2026 Vansh Singh Ruhela (rootcoder007)
 [package]
 name = "crimlab"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.73"
 description = "Statistical Toolkit for Criminology and Sociolegal Research: the crimlab C++ kernels, compiled in, called by name with JSON"

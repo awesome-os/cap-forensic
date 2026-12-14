@@ -1,3 +1,10 @@
+# crimlab 0.1.1
+
+* `erltr()` and `erlmap()` refuse `days`, and `erlmap()` refuses `np`,
+  past the solver's integer range before conversion, in R and every binding.
+* An empty name for a missing panel column is refused by the JSON path,
+  as R already does, instead of reaching an out-of-range lookup.
+
 # crimlab 0.1.0
 
 * Arguments that were required in 0.0.1 are optional (calls that give

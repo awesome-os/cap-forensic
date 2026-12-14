@@ -1,3 +1,11 @@
+crimlab (0.1.1-1) unstable; urgency=medium
+
+  * Refuse queue counts past the solver's integer range before conversion,
+    in R and every binding.
+  * Refuse an empty name for a missing panel column before its lookup.
+
+ -- rootcoder007 <278967282+rootcoder007@users.noreply.github.com>  Sun, 13 Dec 2026 15:27:31 -0500
+
 crimlab (0.1.0-1) unstable; urgency=medium
 
   * Small counts and missing outcomes; more estimators of a treatment
