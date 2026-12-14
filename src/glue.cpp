@@ -836,6 +836,10 @@ SEXP C_clab_r_vcx(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP, SEXP, SEXP, SEXP, SEXP);
 SEXP C_clab_r_runlen(SEXP, SEXP, SEXP, SEXP);
 // Custody filesystem metadata (bcust.cpp).
 SEXP C_clab_r_custtyp(SEXP);
+SEXP C_clab_r_odcopen(SEXP, SEXP, SEXP);
+SEXP C_clab_r_odcread(SEXP, SEXP);
+SEXP C_clab_r_odcput(SEXP, SEXP, SEXP);
+SEXP C_clab_r_odcend(SEXP);
 // One-pass summaries (bskch.cpp).
 SEXP C_clab_r_sha256(SEXP);
 SEXP C_clab_r_json(SEXP);
@@ -1335,6 +1339,10 @@ static const R_CallMethodDef calls[] = {
     {"C_clab_r_hif", fn<&C_clab_r_hif>(), 4},
     {"C_clab_r_concidx", fn<&C_clab_r_concidx>(), 2},
     {"C_clab_r_custtyp", fn<&C_clab_r_custtyp>(), 1},
+    {"C_clab_r_odcopen", fn<&C_clab_r_odcopen>(), 3},
+    {"C_clab_r_odcread", fn<&C_clab_r_odcread>(), 2},
+    {"C_clab_r_odcput", fn<&C_clab_r_odcput>(), 3},
+    {"C_clab_r_odcend", fn<&C_clab_r_odcend>(), 1},
     {"C_clab_r_sha256", fn<&C_clab_r_sha256>(), 1},
     {"C_clab_r_json", fn<&C_clab_r_json>(), 1},
     {"C_clab_r_dfmt", fn<&C_clab_r_dfmt>(), 1},

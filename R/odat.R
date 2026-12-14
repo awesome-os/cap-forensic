@@ -22,6 +22,9 @@
 #' Tables are kept in `tools::R_user_dir("crimlab",` `"cache")`. A kept
 #' file is used again only while its SHA-256 is the one the manifest lists
 #' now; otherwise, or with `refresh = TRUE`, the table is downloaded again.
+#' On POSIX, the cache folder is held open while a table is read or written,
+#' so replacing its name does not redirect that work. Windows uses the
+#' previous path-based handling, without that protection against path swaps.
 #'
 #' The file is read as CSV (RFC 4180): fields separated by commas, a field
 #' in double quotes may hold commas, line breaks and doubled quotes, lines
@@ -198,9 +201,8 @@ odtab <- function(
     want <- dw$want
     dir <- file.path(tools::R_user_dir("crimlab", "cache"), d[["db"]])
     path <- file.path(dir, paste0(d[["table"]], ".csv.gz"))
-    if (file.exists(dir) || .odlnk(dir)) .oddir(dir, fn)
     # the kept file is read once: the bytes hashed are the bytes used
-    b <- if (!refresh && file.exists(path)) .odraw(path, fn)
+    b <- if (!refresh) .odcget(dir, basename(path), fn)
     if (is.null(b) || .odsum(b) != want) {
       b <- .odfetch(d, want, base, dir, path, fn)
     }
@@ -256,17 +258,6 @@ odls <- function(
     )
   }
   list(d = d, want = want)
-}
-
-#' Two normalised paths are one: with forward slashes, and on Windows
-#' without regard to case, as its file systems have it.
-#' @noRd
-.odsame <- function(a, b) {
-  if (.Platform$OS.type == "windows") {
-    a <- tolower(a)
-    b <- tolower(b)
-  }
-  identical(a, b)
 }
 
 #' The service's address: one http(s):// or file:// address, without the
@@ -382,6 +373,63 @@ odls <- function(
   .ckstop(fn, "no folder of the user's own could be made in %s", dir)
 }
 
+#' An open cache directory handle, or NULL when a read finds no cache.
+#' POSIX walks every component without following links, creates missing
+#' directories with mkdirat(), and pins the result. The Windows fallback
+#' retains R's old path handling and is not protected against path swaps.
+#' @noRd
+.odcopen <- function(dir, create, fn) {
+  if (.Platform$OS.type != "windows") {
+    return(.Call(C_clab_r_odcopen, dirname(dir), basename(dir), create))
+  }
+  if (!dir.exists(dir)) {
+    if (!create) return(NULL)
+    if (!dir.create(dir, recursive = TRUE, showWarnings = FALSE)) {
+      .ckstop(fn, "the cache folder %s cannot be made", dir)
+    }
+  }
+  .oddir(dir, fn)
+  dir
+}
+
+#' The bytes of name in an open cache handle, or NULL when there is no file.
+#' @noRd
+.odcread <- function(h, name, fn) {
+  if (.Platform$OS.type != "windows") {
+    return(.Call(C_clab_r_odcread, h, name))
+  }
+  path <- file.path(h, name)
+  if (!file.exists(path)) return(NULL)
+  .odraw(path, fn)
+}
+
+#' The cached table's bytes, or NULL when there is no cached file. The bytes
+#' returned are the bytes hashed and read, even if a name is swapped later.
+#' @noRd
+.odcget <- function(dir, name, fn) {
+  h <- .odcopen(dir, FALSE, fn)
+  if (is.null(h)) return(NULL)
+  on.exit(.odcclose(h), add = TRUE)
+  .odcread(h, name, fn)
+}
+
+#' The verified download from, kept as name in an open cache handle. POSIX
+#' copies and renames relative to that handle. Windows is not race-safe.
+#' @noRd
+.odcput <- function(h, from, name, fn) {
+  if (.Platform$OS.type != "windows") {
+    return(.Call(C_clab_r_odcput, h, from, name))
+  }
+  .odput(from, file.path(h, name), fn)
+}
+
+#' Release a cache handle; its native finalizer is also a backstop.
+#' @noRd
+.odcclose <- function(h) {
+  if (.Platform$OS.type != "windows") .Call(C_clab_r_odcend, h)
+  invisible(NULL)
+}
+
 #' The folder the parts of ranged downloads are kept in between calls:
 #' option crimlab.dl.dir, else "dl" in the user's cache folder. It is the
 #' user's own and closed to others (0700), checked before every use, so
@@ -468,20 +516,12 @@ odls <- function(
 #' kept copy.
 #' @noRd
 .odfetch <- function(d, want, base, dir, path, fn) {
-  if (!dir.exists(dir) && !dir.create(dir, recursive = TRUE,
-                                      showWarnings = FALSE)) {
-    .ckstop(fn, "the cache folder %s cannot be made", dir)
-  }
-  .oddir(dir, fn)
-  # the private folder where it really is: when dir was swapped for a
-  # link as it was made, it is in the link's target, and is removed
-  # there and refused
-  pd <- normalizePath(.odpriv(dir, fn), winslash = "/", mustWork = TRUE)
+  # Download into this call's private R temporary folder. Only verified
+  # bytes cross into the persistent cache, through descriptor-relative IO.
+  pd <- .odpriv(tempdir(), fn)
   on.exit(unlink(pd, recursive = TRUE), add = TRUE)
-  if (!.odsame(pd, file.path(normalizePath(dirname(dir), winslash = "/"),
-                             basename(dir), basename(pd)))) {
-    .ckstop(fn, "the cache folder %s changed while it was used", dir)
-  }
+  h <- .odcopen(dir, TRUE, fn)
+  on.exit(.odcclose(h), add = TRUE)
   tmp <- file.path(pd, "part")
   key <- d[["key"]]
   url <- .odurl(d, base)
@@ -507,7 +547,7 @@ odls <- function(
       substr(if (is.na(want)) "none" else want, 1L, 12L)
     )
   }
-  if (!.odkeep(tmp, path)) {
+  if (!.odcput(h, tmp, basename(path), fn)) {
     .ckstop(fn, "the download could not be kept in %s", dir)
   }
   invisible(b)

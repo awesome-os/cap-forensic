@@ -20,6 +20,9 @@
   past the solver's integer range before conversion, in R and every binding.
 * An empty name for a missing panel column is refused by the JSON path,
   as R already does, instead of reaching an out-of-range lookup.
+* `odtab()` keeps its POSIX cache folder open while a verified table is read or
+  written, so replacing its name cannot redirect that work. Windows retains
+  the previous path-based handling.
 
 # crimlab 0.1.0
 

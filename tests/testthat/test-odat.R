@@ -48,6 +48,75 @@ test_that("odtab() uses the bytes it checked, not the file read again", {
   })
 })
 
+# Run code while a canary symlink replaces an already-opened cache path.
+odcswap <- function(dir, canary, code) {
+  moved <- paste0(dir, ".real")
+  stopifnot(
+    file.rename(dir, moved),
+    file.symlink(canary, dir)
+  )
+  on.exit({
+    unlink(dir)
+    stopifnot(file.rename(moved, dir))
+  }, add = TRUE)
+  code
+}
+
+test_that("odtab() writes through its handle after a cache path swap", {
+  skip_on_os("windows")
+  d <- odfix()
+  odrun(d, {
+    dir <- file.path(tools::R_user_dir("crimlab", "cache"), "db1")
+    canary <- tempfile("od-canary-")
+    dir.create(canary)
+    put <- .odcput
+    local_mocked_bindings(.odcput = function(h, from, name, fn) {
+      odcswap(dir, canary, put(h, from, name, fn))
+    }, .package = "crimlab")
+    x <- odtab("db1/t1")
+    expect_length(list.files(canary, all.files = TRUE, no.. = TRUE), 0L)
+    # the verified download is genuinely kept, not fetched again
+    served <- file.path(d, "db1", "t1.csv.gz")
+    expect_true(file.rename(served, paste0(served, ".bak")))
+    expect_identical(odtab("db1/t1"), x)
+  })
+})
+
+test_that("odtab() reads through its handle after a cache path swap", {
+  skip_on_os("windows")
+  d <- odfix()
+  odrun(d, {
+    x <- odtab("db1/t1")
+    served <- file.path(d, "db1", "t1.csv.gz")
+    expect_true(file.rename(served, paste0(served, ".bak")))
+    dir <- file.path(tools::R_user_dir("crimlab", "cache"), "db1")
+    canary <- tempfile("od-canary-")
+    dir.create(canary)
+    secret <- file.path(canary, "t1.csv.gz")
+    writeLines("canary", secret)
+    get <- .odcread
+    local_mocked_bindings(.odcread = function(h, name, fn) {
+      odcswap(dir, canary, get(h, name, fn))
+    }, .package = "crimlab")
+    expect_identical(odtab("db1/t1"), x)
+    expect_identical(readLines(secret), "canary")
+  })
+})
+
+test_that("odtab() does not create a child through a parent symlink", {
+  skip_on_os("windows")
+  d <- odfix()
+  odrun(d, {
+    cache <- tools::R_user_dir("crimlab", "cache")
+    dir.create(dirname(cache), recursive = TRUE)
+    canary <- tempfile("od-canary-")
+    dir.create(canary)
+    stopifnot(file.symlink(canary, cache))
+    expect_error(odtab("db1/t1", refresh = TRUE), "cache folder")
+    expect_length(list.files(canary, all.files = TRUE, no.. = TRUE), 0L)
+  })
+})
+
 test_that("odtab() never uses a file that does not match the manifest", {
   d <- odfix()
   odgz(file.path(d, "db1", "t1.csv.gz"), c("Case_ID", "9"))
