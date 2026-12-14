@@ -461,9 +461,12 @@ odls <- function(
 }
 
 #' Whether path is a symbolic link (Sys.readlink() gives NA for a name
-#' that is not there).
+#' that is not there, and has no readlink system call on Windows).
 #' @noRd
 .odlnk <- function(path) {
+  if (.Platform$OS.type == "windows") {
+    return(identical(.custtyp(path.expand(path)), 3L))
+  }
   l <- Sys.readlink(path)
   !is.na(l) && nzchar(l)
 }
