@@ -42,8 +42,12 @@ jxref <- function(mode, empty = FALSE) {
                "source(a[3])"), wrapper)
   installed <- system.file(package = "crimlab")
   lib <- if (nzchar(installed)) dirname(installed) else ""
-  use_installed <- if (nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")) &&
-                         nzchar(lib)) "1" else "0"
+  use_installed <- if (nzchar(lib) &&
+                       normalizePath(installed) != normalizePath(root)) {
+    "1"
+  } else {
+    "0"
+  }
   args <- c(shQuote(wrapper), shQuote(fake), shQuote(root),
             shQuote(script), shQuote(data), shQuote(tmp), shQuote(lib),
             shQuote(use_installed))
