@@ -291,7 +291,10 @@ test_that("results print and summarise", {
     "smixm: spatial linear mixed model by REML, 30 points"
   )
   expect_identical(summary(m)$term, c("a", "b"))
-  expect_named(sglmx(k$v, k$p[, 1], k$p)$coef, "z1")
+  expect_warning(
+    expect_named(sglmx(k$v, k$p[, 1], k$p)$coef, "z1"),
+    "likelihood is largest at the upper end"
+  )
   expect_named(sglmx(k$v, as.data.frame(zz), k$p)$coef, c("a", "b"))
   expect_identical(nrow(bkrig(k$p, v = k$v, blocks = list(k$p[1:3, ]))), 1L)
 })
