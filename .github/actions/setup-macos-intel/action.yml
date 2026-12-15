@@ -17,9 +17,19 @@ runs:
         fetch() {
           local url=$1 file=$2 sha=$3
           echo "Downloading $url"
-          curl --fail --location --show-error \
-            --retry 3 --retry-all-errors --connect-timeout 20 --max-time 600 \
-            --output "$file" "$url"
+          local attempt
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if curl --fail --location --show-error \
+              --connect-timeout 20 --max-time 600 \
+              --speed-time 30 --speed-limit 1024 \
+              --continue-at - --output "$file" "$url"; then
+              break
+            fi
+            if [ "$attempt" -eq 8 ]; then
+              return 1
+            fi
+            sleep $((attempt * 5))
+          done
           printf '%s  %s\n' "$sha" "$file" | shasum -a 256 -c -
         }
         checkpkg() {
