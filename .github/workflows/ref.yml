@@ -95,19 +95,42 @@ jobs:
               error = function(e) message(p, ": ", conditionMessage(e))
             )
           }
+          # two passes: a binary installed before one of its dependencies can
+          # report itself unavailable after unpacking
+          for (pass in 1:2) {
+            ok <- vapply(c(cran, uni), requireNamespace, NA, quietly = TRUE)
+            if (all(ok)) break
+            for (p in names(ok)[!ok]) {
+              tryCatch(
+                utils::install.packages(p, repos = if (p %in% uni) rep else
+                  getOption("repos")),
+                error = function(e) message(p, ": ", conditionMessage(e))
+              )
+            }
+          }
           if (!requireNamespace("euroformix", quietly = TRUE)) {
+            # the tarball URL needs no GitHub API token
             tryCatch({
               utils::install.packages("remotes", repos = getOption("repos"))
-              remotes::install_github("oyvble/euroformix@v4.2.6",
-                                      upgrade = "never")
+              remotes::install_url(
+                "https://github.com/oyvble/euroformix/archive/refs/tags/v4.2.6.tar.gz",
+                upgrade = "never", dependencies = TRUE
+              )
             }, error = function(e) message("euroformix: ",
                                            conditionMessage(e)))
           }
           ok <- vapply(c(cran, uni, "euroformix"), requireNamespace, NA,
                        quietly = TRUE)
           for (p in names(ok)) {
-            cat(p, if (ok[[p]]) format(packageVersion(p)) else
-              "NOT INSTALLED", "\n")
+            if (ok[[p]]) {
+              cat(p, format(packageVersion(p)), "\n")
+            } else {
+              why <- tryCatch({
+                loadNamespace(p)
+                "namespace loads but was not found"
+              }, error = function(e) conditionMessage(e))
+              cat(p, "NOT INSTALLED:", why, "\n")
+            }
           }
           if (!ok[["testthat"]]) stop("testthat did not install")
       - name: crimlab
