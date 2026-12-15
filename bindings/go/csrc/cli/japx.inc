@@ -1902,7 +1902,12 @@ bool windiv(Ctx &c, Val &out) {
         if (!ok2[i]) continue;
         const double s = asec(dir[i], width, start, paper);
         if (std::isnan(s)) continue;
-        ++tab[zz(gk.c[i])][zz(sat<int>(s) - 1)];
+        // sat() maps a non-finite or out-of-range sector to INT_MIN/INT_MAX;
+        // subtracting 1 from INT_MIN is the overflow UBSan caught. Reject the
+        // sector before the subtraction, as a missing direction is rejected.
+        const int si = sat<int>(s);
+        if (si < 1 || si > nb) continue;
+        ++tab[zz(gk.c[i])][zz(si - 1)];
         hit[zz(gk.c[i])] = 1;
       }
       dir.assign(ng, NA);
