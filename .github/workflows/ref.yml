@@ -41,7 +41,7 @@ jobs:
           - {os: ubuntu-24.04, r: devel}
           - {os: ubuntu-24.04-arm, r: release}
           - {os: macos-latest, r: release}
-          - {os: macos-15-intel, r: release}
+          - {os: macos-15-intel, r: '4.6.2'}
           - {os: windows-latest, r: release}
     env:
       NOT_CRAN: "true"
@@ -52,10 +52,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: rootcoder007/crimlab/.github/actions/setup-r-retry@47829c1c9141f3c6721d14d2dd3fb5512e68079a
+      - uses: ./.github/actions/setup-macos-intel
+        if: matrix.os == 'macos-15-intel'
+      - uses: ./.github/actions/setup-r-retry
         with:
           r-version: ${{ matrix.r }}
           use-public-rspm: true
+          install-r: ${{ matrix.os != 'macos-15-intel' }}
       # sf, spdep, igraph and fs (R-devel builds it from source) link these
       # where no binary is served
       - name: System libraries

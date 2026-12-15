@@ -1,0 +1,94 @@
+name: Install macOS Intel R and utilities
+description: Install pinned CRAN R and tools without Homebrew on macos-15-intel.
+
+runs:
+  using: composite
+  steps:
+    - name: Install macOS Intel R and utilities without Homebrew
+      shell: bash
+      run: |
+        # shellcheck shell=bash
+        set -euo pipefail
+        work="$RUNNER_TEMP/crimlab-macos-intel"
+        tools="$RUNNER_TEMP/crimlab-macos-intel-tools"
+        mkdir -p "$work" "$tools/bin"
+        cd "$work"
+
+        fetch() {
+          local url=$1 file=$2 sha=$3
+          echo "Downloading $url"
+          curl --fail --location --show-error \
+            --retry 3 --retry-all-errors --connect-timeout 20 --max-time 600 \
+            --output "$file" "$url"
+          printf '%s  %s\n' "$sha" "$file" | shasum -a 256 -c -
+        }
+        checkpkg() {
+          local pkg=$1
+          pkgutil --check-signature "$pkg"
+          spctl --assess --verbose=2 --type install "$pkg"
+        }
+
+        # CRAN also publishes SHA1 a93eca903bb78fcfe67d851e24e0b83e54112db0.
+        fetch https://cran.r-project.org/bin/macosx/big-sur-x86_64/base/R-4.6.2-x86_64.pkg \
+          R-4.6.2-x86_64.pkg aa9b1dba09cc69710571ad93efba26a9bcb5a0098543dadc4bb8e419a423195e
+        printf '%s  %s\n' a93eca903bb78fcfe67d851e24e0b83e54112db0 \
+          R-4.6.2-x86_64.pkg | shasum -a 1 -c -
+        # This is the compiler used by CRAN R 4.6.2 and pinned setup-r.
+        fetch https://github.com/R-macos/gcc-14-branch/releases/download/gcc-14.2-darwin-r2.1/gfortran-14.2-universal.pkg \
+          gfortran-14.2-universal.pkg ec462d465f093eeee0623d2b5d327bd1038313b985034b766462957e36d7aadd
+        fetch https://tug.org/~bvoisin/Ghostscript-10.08.1.pkg \
+          Ghostscript-10.08.1.pkg dcf16b8f44276135dcbd6a5bf4270d4abc0f255f3503cd0198d41c3919614fd5
+        # Digest from qpdf's cosign-signed release manifest (ejb@ql.org).
+        # The zip itself is not Apple Developer ID signed or notarized.
+        fetch https://github.com/qpdf/qpdf/releases/download/v12.4.3/qpdf-12.4.3-bin-macos-x86_64.zip \
+          qpdf-12.4.3-bin-macos-x86_64.zip 0cb25c87144b084f4b964c032490c89d4af174cd6fde58204194250726f29778
+        fetch https://sources.debian.org/data/main/d/devscripts/2.26.18/scripts/checkbashisms.pl \
+          checkbashisms.pl 7ffec5f4f3282d7551b7f1dd103d84ea6034bb1f177efdce2cebc60bfd72c088
+
+        checkpkg gfortran-14.2-universal.pkg
+        checkpkg R-4.6.2-x86_64.pkg
+        checkpkg Ghostscript-10.08.1.pkg
+        sudo installer -dumplog -pkg "$work/gfortran-14.2-universal.pkg" -target /
+        sudo installer -dumplog -pkg "$work/R-4.6.2-x86_64.pkg" -target /
+        sudo installer -dumplog -pkg "$work/Ghostscript-10.08.1.pkg" -target /
+
+        unzip -q qpdf-12.4.3-bin-macos-x86_64.zip -d "$tools/qpdf"
+        (cd "$tools/qpdf" && xattr -r -d com.apple.quarantine bin lib 2>/dev/null || true)
+        # The raw Debian source has placeholders; these are the same version
+        # and taint-mode substitutions used by the previous formula.
+        sed -e 's/###VERSION###/2.26.18/' \
+          -e 's|^#!/usr/bin/perl$|#!/usr/bin/perl -T|' checkbashisms.pl \
+          > "$tools/bin/checkbashisms"
+        chmod +x "$tools/bin/checkbashisms"
+        ln -sf /Library/Frameworks/R.framework/Resources/bin/R "$tools/bin/R"
+        ln -sf /Library/Frameworks/R.framework/Resources/bin/Rscript "$tools/bin/Rscript"
+        # pkgconf provides pkg-config; retain the image's alias when present.
+        command -v pkgconf
+        if ! command -v pkg-config >/dev/null; then
+          ln -sf "$(command -v pkgconf)" "$tools/bin/pkg-config"
+        fi
+
+        export PATH="$tools/bin:$tools/qpdf/bin:/opt/gfortran/bin:$PATH"
+        printf '%s\n' "$tools/bin" "$tools/qpdf/bin" /opt/gfortran/bin >> "$GITHUB_PATH"
+        echo "PATH=$PATH"
+        for tool in R Rscript qpdf gs checkbashisms pkg-config; do
+          command -v "$tool"
+        done
+        test "$(command -v qpdf)" = "$tools/qpdf/bin/qpdf"
+        test -x /opt/gfortran/bin/gfortran
+        # shellcheck disable=SC2016
+        Rscript -e 'stopifnot(as.character(getRversion()) == "4.6.2", R.version$arch == "x86_64", normalizePath(R.home()) == "/Library/Frameworks/R.framework/Versions/4.6-x86_64/Resources"); cat(R.version.string, "\n"); cat(R.home(), "\n")'
+        qpdf --version
+        test "$(gs --version)" = "10.08.1"
+        gs --version
+        checkbashisms --version
+        pkg-config --version
+        /opt/gfortran/bin/gfortran --version
+        R CMD config CC
+        R CMD config CXX17
+        R CMD config FC
+        R CMD config FLIBS
+        printf '%s\n' 'subroutine crimlab_probe(x)' '  integer, intent(inout) :: x' \
+          '  x = x + 1' 'end subroutine crimlab_probe' > probe.f90
+        R CMD SHLIB probe.f90 -o probe.so
+        test -s probe.so
