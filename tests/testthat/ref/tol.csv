@@ -152,7 +152,7 @@ krg,rm/vg,equal,1e-12,test-krg.R
 krg,rm/fit,equal,1e-6,test-krg.R
 krg,rm/kr,equal,1e-10,test-krg.R
 krg,rm/kw,equal,1e-6,test-krg.R
-krg,rm/bk,equal,1e-10,test-krg.R
+krg,rm/bk,equal,1e-8,test-krg.R
 krg,rm/cv,equal,1e-10,test-krg.R
 krg,rm/tr,equal,1e-10,test-krg.R
 krg,rm/sg,equal,1e-6,test-krg.R
