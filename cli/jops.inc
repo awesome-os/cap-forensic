@@ -453,7 +453,11 @@ inline bool erllag(Ctx &c, Erl &e, int lg) {
       return k * cum[n] + cum[ji] + (r - j * L) * l[ji];
     };
     for (std::size_t i = 0; i < n; ++i) {
-      const double s0 = static_cast<double>(i) * L - 1 / mu;
+      // The pattern repeats every tl, and 1 / mu can be so large that
+      // (i * L - 1 / mu) + L == (i * L - 1 / mu) in double. Wrap the start
+      // into one cycle first; the interval difference is unchanged.
+      double s0 = std::fmod(static_cast<double>(i) * L - 1 / mu, tl);
+      if (s0 < 0) s0 += tl;
       const double avg = (f(s0 + L) - f(s0)) / L;
       if (lg == 1) {
         out[i] = avg;
@@ -467,7 +471,12 @@ inline bool erllag(Ctx &c, Erl &e, int lg) {
       }
       bool up = v.size() > 1;
       for (std::size_t k = 1; k < v.size(); ++k) up = up && v[k] > v[k - 1];
-      out[i] = lg == 3 && up ? avg : *std::max_element(v.begin(), v.end());
+      // With a very small mu, 1 / mu can exceed the period grid's precision:
+      // s0 + L == s0 and no period is collected. The interval average is then
+      // the only defined rate; dereferencing max_element() on an empty v is UB.
+      out[i] = ((lg == 3 && up) || v.empty())
+                   ? avg
+                   : *std::max_element(v.begin(), v.end());
     }
   } else {
     const double ex = std::exp(-mu * L);
