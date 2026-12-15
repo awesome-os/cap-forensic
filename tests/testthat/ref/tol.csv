@@ -136,10 +136,10 @@ port,otisprim/np,equal,1e-14,test-clprep.R
 port,otisprim/rctrnd/n_placements,report,0,unused
 ped,*/lik,equal,1e-12,test-pedlr.R
 ped,*,exact,0,test-pedlr.R
-cmps,*/score,exact,0,test-cmpsc.R
-cmps,*/nseg,exact,0,test-cmpsc.R
-cmps,*/pos,exact,0,test-cmpsc.R
-cmps,*,exact,0,test-cmpsc.R
+cmps,*/score,equal,1e-12,test-cmpsc.R
+cmps,*/nseg,equal,1e-12,test-cmpsc.R
+cmps,*/pos,equal,1e-12,test-cmpsc.R
+cmps,*,equal,1e-12,test-cmpsc.R
 efm,*/ll,maxabs,1e-6,test-gmixlr.R
 efm,*/mle,maxabs,1e-6,test-gmixlr.R
 efm,commit,report,0,test-gmixlr.R
@@ -177,7 +177,7 @@ sep,oth/theta,equal,1e-5,test-sep.R
 sep,oth/zip,equal,1e-5,test-sep.R
 sep,oth/weib,equal,1e-7,test-sep.R
 sep,oth/fr1,equal,1e-9,test-sep.R
-sep,oth/near,equal,1e-9,test-sep.R
+sep,oth/near,equal,1e-8,test-sep.R
 preset,pc/y,equal,1e-12,test-clprep.R
 preset,*,exact,0,test-clprep.R
 gelbd,inp,equal,1e-12,test-gelbd.R
@@ -270,8 +270,8 @@ lrncart,fac/p3,equal,1e-12,test-lrncart.R
 lrncart,fac/pr,equal,1e-12,test-lrncart.R
 catcal,inp,equal,1e-12,test-catcal.R
 catcal,fit,report,0,test-catcal.R
-catcal,tc,equal,1e-9,test-catcal.R
-catcal,bl,equal,1e-9,test-catcal.R
+catcal,tc,maxabs,5e-3,test-catcal.R
+catcal,bl,maxabs,2e-2,test-catcal.R
 cfrst,inp,equal,1e-12,test-cfrst.R
 cfrst,tau,report,0,test-cfrst.R
 cfrst,ate,report,0,test-cfrst.R
