@@ -53,7 +53,7 @@ jobs:
   valgrind:
     name: valgrind (every 32nd file from ${{ matrix.part }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
