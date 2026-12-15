@@ -68,6 +68,10 @@ jobs:
           sudo apt-get install -y -qq libgdal-dev libgeos-dev libproj-dev \
             libudunits2-dev libsqlite3-dev libglpk-dev libxml2-dev libssl-dev \
             libuv1-dev
+      # geoR depends on tcltk, whose macOS build links /opt/X11/lib/libX11
+      - name: XQuartz for tcltk
+        if: runner.os == 'macOS'
+        run: brew install --cask xquartz
       # one at a time, so that one that fails leaves the others (R-devel
       # builds them from source: 25 to 29 minutes); rmorie and
       # rmoriebricklayer come from r-universe, the rest from CRAN
