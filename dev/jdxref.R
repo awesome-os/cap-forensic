@@ -5,7 +5,7 @@
 # https://github.com/nzhagen/jcamp. The files state no licence and are not
 # distributed with the package. Values agree when they differ by at most 1e-6 of
 # the largest.
-if (nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")) &&
+if (identical(Sys.getenv("CRIMLAB_USE_INSTALLED"), "1") &&
     requireNamespace("crimlab", quietly = TRUE)) {
   # R CMD check has the package installed: do not drag pkgload into the
   # R-devel sanitizer, whose loadNamespace() internals it cannot extract.

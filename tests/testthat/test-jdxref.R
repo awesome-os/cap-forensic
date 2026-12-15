@@ -35,11 +35,18 @@ jxref <- function(mode, empty = FALSE) {
                "                 type = \"source\", quiet = TRUE)",
                ".libPaths(c(lib, .libPaths()))",
                "library(readJDX)",
+               "if (nzchar(a[6])) .libPaths(c(a[6], .libPaths()))",
+               "Sys.setenv(CRIMLAB_USE_INSTALLED = a[7])",
                "setwd(a[2])",
                "commandArgs <- function(trailingOnly = FALSE) a[4]",
                "source(a[3])"), wrapper)
+  installed <- system.file(package = "crimlab")
+  lib <- if (nzchar(installed)) dirname(installed) else ""
+  use_installed <- if (nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")) &&
+                         nzchar(lib)) "1" else "0"
   args <- c(shQuote(wrapper), shQuote(fake), shQuote(root),
-            shQuote(script), shQuote(data), shQuote(tmp))
+            shQuote(script), shQuote(data), shQuote(tmp), shQuote(lib),
+            shQuote(use_installed))
   out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"), args,
                                   stdout = TRUE, stderr = TRUE,
                                   env = paste0("JDXREF_MODE=", mode)))
