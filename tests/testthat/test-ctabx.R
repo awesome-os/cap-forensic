@@ -345,7 +345,7 @@ test_that("the interval of Cramer's V is right and quick at any total", {
     expect_lt(s$v, s$vhi)
     expect_lt(s$vhi - s$vlo, 8 / sqrt(n))
   })[["elapsed"]]
-  expect_lt(t, 1)
+  if (Sys.getenv("CRIMLAB_MEMCHECK") != "1") expect_lt(t, 1)
   # a wider level, a wider interval; a 3 x 3 table of 1e9 counts alike
   w9 <- c(3, 1, 1, 1, 3, 1, 1, 1, 3) * 1e8
   a <- rep(c("a", "b", "c"), 3)
@@ -368,7 +368,9 @@ test_that("the exact interval of the odds ratio is quick for large counts", {
   t0 <- proc.time()[["elapsed"]]
   s <- ctabx(c("a", "a", "b", "b"), c("x", "y", "x", "y"),
              w = c(3, 2, 2, 3) * 1e5, exact = TRUE)$stat
-  expect_lt(proc.time()[["elapsed"]] - t0, 3)
+  if (Sys.getenv("CRIMLAB_MEMCHECK") != "1") {
+    expect_lt(proc.time()[["elapsed"]] - t0, 3)
+  }
   expect_lt(s$orlo, 2.25)
   expect_gt(s$orhi, 2.25)
 })
