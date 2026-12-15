@@ -29,12 +29,17 @@ jxref <- function(mode, empty = FALSE) {
                "}"), file.path(fake, "R", "readJDX.R"))
   wrapper <- file.path(tmp, "run.R")
   writeLines(c("a <- commandArgs(TRUE)",
-               "pkgload::load_all(a[1], quiet = TRUE)",
+               "lib <- file.path(a[5], \"lib\")",
+               "dir.create(lib)",
+               "install.packages(a[1], lib = lib, repos = NULL, type = \"source\",",
+               "                 quiet = TRUE)",
+               ".libPaths(c(lib, .libPaths()))",
+               "library(readJDX)",
                "setwd(a[2])",
                "commandArgs <- function(trailingOnly = FALSE) a[4]",
                "source(a[3])"), wrapper)
   args <- c(shQuote(wrapper), shQuote(fake), shQuote(root),
-            shQuote(script), shQuote(data))
+            shQuote(script), shQuote(data), shQuote(tmp))
   out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"), args,
                                   stdout = TRUE, stderr = TRUE,
                                   env = paste0("JDXREF_MODE=", mode)))

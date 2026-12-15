@@ -5,7 +5,14 @@
 # https://github.com/nzhagen/jcamp. The files state no licence and are not
 # distributed with the package. Values agree when they differ by at most 1e-6 of
 # the largest.
-pkgload::load_all(".", quiet = TRUE)
+if (nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")) &&
+    requireNamespace("crimlab", quietly = TRUE)) {
+  # R CMD check has the package installed: do not drag pkgload into the
+  # R-devel sanitizer, whose loadNamespace() internals it cannot extract.
+  library(crimlab)
+} else {
+  pkgload::load_all(".", quiet = TRUE)
+}
 fs <- list.files(commandArgs(TRUE)[1L], "\\.(jdx|dx)$", recursive = TRUE,
                  full.names = TRUE, ignore.case = TRUE)
 fs <- fs[!duplicated(tools::md5sum(fs))]

@@ -38,7 +38,7 @@ jobs:
         run: apt-get update && apt-get install -y --no-install-recommends libuv1-dev pkg-config
       - name: Test dependencies
         run: |
-          RDscript -e 'install.packages(c("testthat", "pkgload"), repos = "https://cloud.r-project.org"); for (p in c("testthat", "pkgload")) if (!requireNamespace(p, quietly = TRUE)) stop("could not install ", p)'
+          RDscript -e 'install.packages("testthat", repos = "https://cloud.r-project.org"); if (!requireNamespace("testthat", quietly = TRUE)) stop("could not install testthat")'
       - name: Install under the sanitizers
         shell: bash
         run: |
