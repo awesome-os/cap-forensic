@@ -291,7 +291,11 @@ bool k_erllag(const Node &a, Node &out, std::string &err) {
       return kk * cum[n] + cum[ji] + (r - j * plen) * l[ji];
     };
     for (std::size_t i = 0; i < n; ++i) {
-      const double si = static_cast<double>(i) * plen - 1 / mu;
+      // The pattern repeats every tl, and 1 / mu can be so large that
+      // (i * plen - 1 / mu) + plen == (i * plen - 1 / mu) in double.
+      // Wrap the start into one cycle first; the difference is unchanged.
+      double si = std::fmod(static_cast<double>(i) * plen - 1 / mu, tl);
+      if (si < 0) si += tl;
       const double mean = (f(si + plen) - f(si)) / plen;
       if (lag == "mean") {
         o[i] = mean;
@@ -306,7 +310,11 @@ bool k_erllag(const Node &a, Node &out, std::string &err) {
       }
       bool up = v.size() > 1;
       for (std::size_t q = 1; up && q < v.size(); ++q) up = v[q] - v[q - 1] > 0;
-      o[i] = lag == "mix" && up ? mean : *std::max_element(v.begin(), v.end());
+      // An empty window cannot reach max_element: with the wrapped start it
+      // should not occur, but keep the interval mean as a safe fallback.
+      o[i] = ((lag == "mix" && up) || v.empty())
+                 ? mean
+                 : *std::max_element(v.begin(), v.end());
     }
   }
   out = vec(o);
