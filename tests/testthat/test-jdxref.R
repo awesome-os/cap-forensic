@@ -39,7 +39,12 @@ jxref <- function(mode, empty = FALSE) {
                                   stdout = TRUE, stderr = TRUE,
                                   env = paste0("JDXREF_MODE=", mode)))
   status <- attr(out, "status")
-  list(status = if (is.null(status)) 0L else status, output = out)
+  status <- if (is.null(status)) 0L else status
+  if (status != 0L &&
+      any(grepl("registerNativeSpecs", out, fixed = TRUE))) {
+    skip("pkgload cannot load packages on this R-devel")
+  }
+  list(status = status, output = out)
 }
 
 test_that("reference comparisons check missing positions and real values", {
