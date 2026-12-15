@@ -1309,6 +1309,8 @@ bool etsfit(Ctx &c, Val &out) {
     if (v < bv) bi = i;
   }
   if (!anyf) return ckstop(c, "no candidate model could be fitted to `y`");
+  if (!(h <= 1e6) || !(nsim <= 1e7))
+    return ckstop(c, "`h` and `nsim` must be at most 1000000 and 10000000");
   return etsout(c, y, fits, bi, ic, static_cast<std::size_t>(h), level, static_cast<std::size_t>(nsim), seed, per,
                 out);
 }
