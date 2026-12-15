@@ -43,7 +43,7 @@ jxref <- function(mode, empty = FALSE) {
   installed <- system.file(package = "crimlab")
   lib <- if (nzchar(installed)) dirname(installed) else ""
   use_installed <- if (nzchar(lib) &&
-                       normalizePath(installed) != normalizePath(root)) {
+                         normalizePath(installed) != normalizePath(root)) {
     "1"
   } else {
     "0"
