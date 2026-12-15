@@ -32,7 +32,7 @@ jobs:
   ref:
     name: ${{ matrix.os }} (${{ matrix.r }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 150
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -72,12 +72,20 @@ jobs:
       # builds them from source: 25 to 29 minutes); rmorie and
       # rmoriebricklayer come from r-universe, the rest from CRAN
       - name: Reference packages
-        timeout-minutes: 45
+        timeout-minutes: 90
         shell: Rscript {0}
         run: |
           cran <- c("testthat", "circular", "DescTools", "geosphere",
                     "geepack", "MASS", "sandwich", "sf", "spatstat.geom",
-                    "spatstat.explore", "spdep", "igraph", "locfdr")
+                    "spatstat.explore", "spdep", "igraph", "locfdr",
+                    "changepoint", "class", "cmprsk", "cmpsR", "deSolve",
+                    "e1071", "earth", "ebal", "fields", "forecast", "gbm",
+                    "geoR", "glmmTMB", "glmnet", "grf", "gstat", "lme4",
+                    "lpSolve", "metafor", "nnet", "pROC", "pedmut",
+                    "pedprobr", "pedtools", "prodlim", "pscl", "quadprog",
+                    "quantreg", "queueing", "randomForest", "rpart",
+                    "sampling", "sp", "surveillance", "survey", "survival",
+                    "tseries")
           uni <- c("rmorie", "rmoriebricklayer")
           rep <- c("https://rootcoder007.r-universe.dev", getOption("repos"))
           for (p in c(cran, uni)) {
@@ -87,7 +95,16 @@ jobs:
               error = function(e) message(p, ": ", conditionMessage(e))
             )
           }
-          ok <- vapply(c(cran, uni), requireNamespace, NA, quietly = TRUE)
+          if (!requireNamespace("euroformix", quietly = TRUE)) {
+            tryCatch({
+              utils::install.packages("remotes", repos = getOption("repos"))
+              remotes::install_github("oyvble/euroformix@v4.2.6",
+                                      upgrade = "never")
+            }, error = function(e) message("euroformix: ",
+                                           conditionMessage(e)))
+          }
+          ok <- vapply(c(cran, uni, "euroformix"), requireNamespace, NA,
+                       quietly = TRUE)
           for (p in names(ok)) {
             cat(p, if (ok[[p]]) format(packageVersion(p)) else
               "NOT INSTALLED", "\n")
