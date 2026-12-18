@@ -1,6 +1,0 @@
-# Written by dev/ref/gelbd.R with sandwich 3.1.2.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.5023155d95e94p+6, 0x1.8ecbf53bbe40ep+4, 0x1.c8p+5
-), hc1 = c(0x1.d12fab3842915p-3, 0x1.f803bac71045ep-3), cl1 = c(0x1.ef4e686433ab2p-3, 
-0x1.eccc8d9d2c46dp-3), pkgs = c(sandwich = "3.1.2"))

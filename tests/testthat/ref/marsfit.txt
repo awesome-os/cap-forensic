@@ -1,5 +1,0 @@
-# Written by dev/ref/marsfit.R with earth 5.3.6.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.db163d972p+6, 0x1.e7445c5eb3e29p+6), rss = 0x1.912c54287b419p-3, 
-    nterm = 4L, pkgs = c(earth = "5.3.6"))

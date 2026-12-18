@@ -1,8 +1,0 @@
-# Written by dev/ref/kmr.R with survival 3.8.6.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(wt = list(surv = c(0x1.45d1745d1745dp-1, 0x1.45d1745d1745dp-1, 
-0x0p+0, 0x1.8p-1, 0x0p+0), nrisk = c(0x1.6p+3, 0x1.cp+2, 0x1.4p+2, 
-0x1p+2, 0x1.8p+1)), na = c(0x1.5555555555555p-3, 0x1.7777777777778p-2, 
-0x1.6666666666666p-1, 0x1.6666666666666p-1, 0x1.b333333333333p+0, 
-0x1.5555555555555p-1, 0x1.5555555555555p-1), pkgs = c(survival = "3.8.6"))

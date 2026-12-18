@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-forensic",
+  "name": "Awesome-OS Forensic Statistics & Evidence Capsule Capability",
+  "version": "0.0.0-ta9454a9c.dd301cc4.059fd9e1.0",
+  "license": "GPL-3.0-or-later",
+  "author": "awesome-os",
+  "description": "Cleaned C++17 forensic & sociolegal statistics library (libcrimlab) covering likelihood ratios, DNA genotypes, toxicology/eyewitness, disparities, spatial crime analysis, and oversight reports, with post-quantum ML-DSA-65 evidence capsule sealing via io.github.awesome-os.cap-noqtis.",
+  "kinds": [
+    "library",
+    "forensics",
+    "statistics"
+  ],
+  "isolation": "native-abi",
+  "provides": [
+    "forensic.families",
+    "forensic.cmakeArgs",
+    "forensic.sealCapsule",
+    "forensic.verifyCapsule"
+  ],
+  "requires": [
+    "io.github.awesome-os.cap-noqtis"
+  ],
+  "entryPoints": {
+    "main": "cap/index.mts",
+    "capability": "cap/capability.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "a9454a9c",
+    "signature": "dd301cc4",
+    "impl": "059fd9e1"
+  }
+}

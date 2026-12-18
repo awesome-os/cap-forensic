@@ -1,6 +1,0 @@
-# Written by dev/ref/synthc.R with quadprog 1.5.8.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.a7a04acbf748p+10, 0x1.941cf2e6d8fbep+7), w = c(0x1.ffddc03633ee4p-1, 
-0x1.11fe4e60a24p-12, -0x1.c8b9b1611ca86p-56, -0x1.21cddf0af516dp-48, 
-0x0p+0, 0x0p+0, -0x1.407fbc679bb66p-52), pkgs = c(quadprog = "1.5.8"))

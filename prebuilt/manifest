@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/cap-forensic (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-ta9454a9c.dd301cc4.059fd9e1.0
+abi=a9454a9c
+signature=dd301cc4
+impl=059fd9e1
+version=0.0.0-ta9454a9c.dd301cc4.059fd9e1.0
+release=https://github.com/awesome-os/cap-forensic/releases/download/v0.0.0-ta9454a9c.dd301cc4.059fd9e1.0
+source_commit=ade7f84ad47bd8f52591c3c62a63096a5c5facef
+win32_x86_64=bf1b08a684a23bc856cb4c3dad7499a1e7104347b0420a23d0612e4d4d7d8f6c
+linux_x86_64=bf1b08a684a23bc856cb4c3dad7499a1e7104347b0420a23d0612e4d4d7d8f6c
+linux_aarch64=bf1b08a684a23bc856cb4c3dad7499a1e7104347b0420a23d0612e4d4d7d8f6c
+darwin_arm64=bf1b08a684a23bc856cb4c3dad7499a1e7104347b0420a23d0612e4d4d7d8f6c

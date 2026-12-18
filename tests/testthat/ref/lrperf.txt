@@ -1,4 +1,0 @@
-# Written by dev/ref/lrperf.R with pROC 1.19.0.1.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(se = 0x1.accf235d6222p-4, pkgs = c(pROC = "1.19.0.1"))

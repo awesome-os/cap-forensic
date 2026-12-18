@@ -1,5 +1,0 @@
-# Written by dev/ref/svyrat.R with survey 4.5.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.168p+9, 0x1.16a683616cd9cp+8), total = 0x1.194774dea271p+12, 
-    se = 0x1.e1ad08ac90cd5p+5, pkgs = c(survey = "4.5"))

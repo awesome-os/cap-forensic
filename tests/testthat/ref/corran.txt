@@ -1,5 +1,0 @@
-# Written by dev/ref/corran.R with MASS 7.3.65.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = 0x1.0ac399999999ap+15, cor = c(0x1.8f7bbba314addp-3, 
-0x1.24b6fafa3dd16p-3), pkgs = c(MASS = "7.3.65"))

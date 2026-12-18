@@ -1,5 +1,0 @@
-# Written by dev/ref/nstlgt.R with nnet 7.3.20.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = -0x1.06d916872b021p+4, ll = -0x1.7a7c6965c9f5ap+8, 
-    pkgs = c(nnet = "7.3.20"))

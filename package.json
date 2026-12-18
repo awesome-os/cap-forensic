@@ -1,0 +1,16 @@
+{
+  "name": "@awesome-os/cap-forensic",
+  "version": "0.0.0-ta9454a9c.dd301cc4.059fd9e1.0",
+  "type": "module",
+  "description": "Awesome-OS Forensic Statistics (libcrimlab C++17) & Post-Quantum Evidence Capsule Capability",
+  "exports": {
+    ".": "./cap/index.mts",
+    "./capability": "./cap/capability.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/forensic.test.mts",
+    "build:native": "node scripts/build-native.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack"
+  },
+  "license": "GPL-3.0-or-later"
+}

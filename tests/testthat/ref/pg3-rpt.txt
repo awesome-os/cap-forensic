@@ -1,5 +1,0 @@
-# Written by dev/ref/pg3-rpt.R with survey 4.5.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.22p+8, 0x1.88p+8, 0x1.8f89068eecp+8), rs1 = 0x1.e10bc5d4e48f2p-1, 
-    pkgs = c(survey = "4.5"))

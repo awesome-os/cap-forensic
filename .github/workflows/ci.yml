@@ -1,0 +1,48 @@
+name: CI — Forensic Statistics & Evidence Capsule Capability
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capability-ci:
+    uses: awesome-os/.github/.github/workflows/capability-ci.yml@main
+
+  native-clang-build:
+    name: Native C++17 libcrimlab.so (Clang++ + LLD + ccache)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: awesome-os/buildchain
+          path: .buildchain
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Clang + LLD + CMake + ccache
+        run: sudo apt-get update && sudo apt-get install -y clang lld cmake ccache
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-cap-forensic-${{ runner.os }}-${{ hashFiles('CMakeLists.txt', 'src/*.h', 'src/*.cpp', 'cli/*.h', 'cli/*.cpp', 'cli/*.inc') }}
+          restore-keys: |
+            ccache-cap-forensic-${{ runner.os }}-
+      - name: Build libcrimlab.so and verify ELF64 + SHA-256
+        run: |
+          node scripts/build-native.mts
+          ccache -s
+      - name: Run Capability Tests
+        run: npm test
+      - name: Upload Native Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cap-forensic-elf64
+          path: dist/

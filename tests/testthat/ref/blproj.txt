@@ -1,8 +1,0 @@
-# Written by dev/ref/blproj.R with sandwich 3.1.2.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = 0x1.622f18e070478p+6, hc3 = structure(c(0x1.016afb6ea145fp-2, 
-0x1.2dfa440738be7p-4, -0x1.5a670e422375bp-3, 0x1.2dfa440738be6p-4, 
-0x1.8f15151fdee6bp-3, -0x1.e24f5a385ff2dp-5, -0x1.5a670e422375dp-3, 
--0x1.e24f5a385ff2dp-5, 0x1.c4db06014205cp-3), dim = c(3L, 3L)), 
-    pkgs = c(sandwich = "3.1.2"))

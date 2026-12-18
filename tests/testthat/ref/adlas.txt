@@ -1,6 +1,0 @@
-# Written by dev/ref/adlas.R with glmnet 5.1.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(-0x1.6e52b222523a8p+3, -0x1.0b1d4cdfce3c3p+3), coef = c(-0x1.e9a4129241c66p-4, 
-0x1.1efa12d4cca45p+0, 0x1.b94abcd609b8cp-2, 0x1.b62cc54c89f42p-4, 
-0x0p+0), pkgs = c(glmnet = "5.1"))

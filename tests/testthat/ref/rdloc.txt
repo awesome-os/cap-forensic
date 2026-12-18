@@ -1,5 +1,0 @@
-# Written by dev/ref/rdloc.R with sandwich 3.1.2.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.273de3344c32bp+11, 0x1.69dep+15), hc1 = 0x1.b9440c9a8de19p-5, 
-    cr1 = 0x1.06fa33fe3e5ecp-4, pkgs = c(sandwich = "3.1.2"))

@@ -1,5 +1,0 @@
-# Written by dev/ref/fcacc.R with forecast 9.0.2.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = 0x1.76b3fb96ee965p+11, acc = c(0x1.8e5746e2fd03p-1, 
-0x1.5ec1adb549eep-1), pkgs = c(forecast = "9.0.2"))

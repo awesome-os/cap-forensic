@@ -1,5 +1,0 @@
-# Written by dev/ref/erlq.R with queueing 0.2.12.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(wq = 0x1.e526482965da1p-3, lq = 0x1.a8817f24391edp+0, sl = 0x1.a6c300b323cc2p-1, 
-    pkgs = c(queueing = "0.2.12"))

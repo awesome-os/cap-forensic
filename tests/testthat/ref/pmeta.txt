@@ -1,5 +1,0 @@
-# Written by dev/ref/pmeta.R with metafor 5.0.1.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(est = 0x1.5afab20263ad7p-2, tau2 = 0x1.8600287696fe3p-6, 
-    pkgs = c(metafor = "5.0.1"))

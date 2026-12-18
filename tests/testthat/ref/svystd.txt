@@ -1,7 +1,0 @@
-# Written by dev/ref/svystd.R with survey 4.5.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.58p+6, 0x1.20b97ec54b9p+14), est = c(0x1.09fe71bbb7679p-1, 
-0x1.1fdcea41ac888p-1, 0x1.d7f8fe1d48203p-2), se = c(0x1.1093cb788b91dp-5, 
-0x1.548a93ee469c9p-4, 0x1.f1dedc0e59939p-5), cmp = c(-0x1.e01f2ad135778p-5, 
-0x1.1bcd3818a7113p-4), pkgs = c(survey = "4.5"))

@@ -1,6 +1,0 @@
-# Written by dev/ref/clgt.R with survival 3.8.6.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.ebf851eb851ebp+8, 0x1.244p+10, 0x1.ep+5), est = c(-0x1.b65f97bd02dc5p-1, 
-0x1.3fc075da91252p-3), se = c(0x1.69244f1828e14p-3, 0x1.2a09d067a766fp-4
-), pkgs = c(survival = "3.8.6"))

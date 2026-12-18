@@ -1,9 +1,0 @@
-# Written by dev/ref/ratetc.R with grf 2.6.1.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(inp = c(0x1.8f6630751p+7, 0x1.aa57ca980cbfcp+8), AUTOC = c(0x1.014a7bb5d376ep-1, 
-0x1.9a223a826f951p-4), toc = c(0x1.6acd9662f59fp+0, 0x1.8bdd27cb038acp-1, 
-0x1.6743450cc956p-1, 0x1.418fc44e8e12ep-1, 0x1.b831ff081c808p-2, 
-0x1.47ae05f22e594p-2, 0x1.7749eca06ff9p-3, 0x1.646655cab0fdp-4, 
-0x1.bf686eff082p-5, 0x0p+0), QINI = c(0x1.24ca0a811096dp-3, 0x1.0e413f54ab3b3p-5
-), round = 0x1.0628051aa3afap-1, pkgs = c(grf = "2.6.1"))

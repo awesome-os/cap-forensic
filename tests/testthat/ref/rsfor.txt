@@ -1,4 +1,0 @@
-# Written by dev/ref/rsfor.R with survival 3.8.6.
-# On R version 4.6.1 (2026-06-24), x86_64-redhat-linux-gnu, Fedora Linux 44 (KDE Plasma Desktop Edition).
-# Do not edit: run the generator again.
-list(chisq = 0x1.93129daf2438p+1, pkgs = c(survival = "3.8.6"))
